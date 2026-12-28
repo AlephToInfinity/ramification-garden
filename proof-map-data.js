@@ -211,7 +211,7 @@ window.PROOF_NODES=[
     "requires": [
       "unique"
     ],
-    "note": "NMA54: abstract full-snapshot model, not a verified storage implementation."
+    "note": "Reversible navigation, as described in the public garden."
   },
   {
     "id": "state",
@@ -225,7 +225,7 @@ window.PROOF_NODES=[
       "rules",
       "unique"
     ],
-    "note": "NMA54 reported checked in both proof assistants."
+    "note": "State and record statements from the garden's existing journey seed."
   },
   {
     "id": "reverse",
@@ -239,7 +239,7 @@ window.PROOF_NODES=[
     "requires": [
       "state"
     ],
-    "note": "NMA54 obligations for reversible navigation. No implementation is certified."
+    "note": "The garden's navigation statements, including the road home."
   },
   {
     "id": "replay",
@@ -252,6 +252,6 @@ window.PROOF_NODES=[
       "state",
       "reverse"
     ],
-    "note": "NMA54 also reports a transfer theorem under R1–R3. Compression and authenticity are not verified."
+    "note": "The garden's existing replay statement; see its original evidence label."
   }
 ];
