@@ -173,7 +173,7 @@ window.GARDEN={
    "kind": "proof map",
    "a": "proof-garden",
    "b": "hypercube-multiplicity",
-   "why": "The newer general product formula is nested as a written proof, with formal checking pending."
+   "why": "The general open law is checked in Lean and its real-point bridge in Rocq. The fixed-frame law and the test from binary digits are still written proofs."
   },
   {
    "kind": "proof map",
@@ -185,7 +185,7 @@ window.GARDEN={
    "kind": "formal refinement",
    "a": "sixteen-doors-proof",
    "b": "hypercube-multiplicity",
-   "why": "The four-dimensional open spectrum alone is now checked in Lean, while the general formula remains written proof."
+   "why": "The four-dimensional list was checked in Lean first, from a finite table. The general open law was checked afterwards and gives the same list."
   },
   {
    "kind": "shared binary argument",
@@ -2223,7 +2223,7 @@ window.GARDEN={
    "tagline": "The complete open four-dimensional spectrum.",
    "status": "Lean-only discrete theorem; higher-dimensional real-limit bridge separately checked in Rocq.",
    "body": "In the sixteen-corner open hypercube, the number of lawful endless roads at a point is one of twelve counts, including zero. Claude checked this case in Lean. Every count occurs when all first doors are open. The upper restriction also holds when any one first door is closed. This confirms the four-dimensional line of our earlier written spectrum, not the general formula. A later all-dimensional theorem proves the general formula and completeness for every optional first-door closure.",
-   "question": "Can the fixed-frame comparison and the novel binary recognition step be formally checked next?",
+   "question": "Can the fixed-frame comparison and the binary recognition step be formally checked next?",
    "formulas": [
     {
      "id": "sixteen.bound",
