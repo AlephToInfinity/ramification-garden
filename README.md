@@ -21,8 +21,8 @@ A project by a simple gardener, with ChatGPT, Claude and Grok.
 | `style.css` | One look for the whole garden |
 | `proofs/way-back/` | The machine-checked proof that one exact point has only one finite address, in Lean and Rocq. Start with its README |
 | `proofs/endless-roads/` | The machine-checked proof about endless roads, in Lean and Rocq. Start with its README |
-| `proofs/sixteen-doors/` | Scope review of the Lean-only four-dimensional open spectrum and arbitrary-dimensional empty centre; higher-dimensional real bridge is written |
-| `proofs/general-hypercube/` | The exact all-dimensional alternating-frame spectrum, minimum dimension and binary recognition theorem (written proof, exact tests, formalization plan) |
+| `proofs/sixteen-doors/` | Scope review of the Lean-only four-dimensional open spectrum and arbitrary-dimensional empty centre; real bridge separately checked in Rocq |
+| `proofs/general-hypercube/` | The exact all-dimensional alternating-frame spectrum, minimum dimension and binary recognition theorem; discrete spectrum Lean-checked, real bridge Rocq-checked, binary recognition written |
 | `LICENSE`, `LICENSE-CC-BY-4.0.txt` | How you may reuse everything here. See below |
 | `tests/` | Run `node tests/test.js` |
 
@@ -32,7 +32,7 @@ There is nothing to install or build. Open `index.html`, or serve the folder.
 
 - Within one mode, folded or open, one exact point has at most one finite address, meaning a road that ends. This is machine-checked in Lean and Rocq. No human mathematician has reviewed it.
 - Endless roads can meet: at most two at one place when folded, at most four when open, never exactly three. Also machine-checked, and also not reviewed by a human mathematician.
-- For the sixteen-corner open hypercube, the complete spectrum with all first doors open and the bound with an optional closed first door have Lean-only discrete proofs. No lawful infinite road reaches the centre in any positive dimension; the real-limit bridge is a written proof. The general product law and cube spectrum remain written proofs. The new minimum-dimension theorem classifies every count for any optional closed first door; see `proofs/general-hypercube/`. Arbitrary-dimensional Lean/Rocq verification is pending.
+- For the open corner hypercube, the discrete all-dimensional product law, admissibility spectrum and optional closed first-door completeness are machine-checked in Lean; equality of real limits and the discrete meeting criterion is separately checked in Rocq. The sixteen-door finite-table and empty-centre theorems are retained. Binary recognition, factor uniqueness and δ as a single arithmetic function remain written proofs, as does the fixed-frame law. See `proofs/general-hypercube/formal-review.md`.
 - The other formulas carry their own labels, from "definition" to "tested, not proved".
 - Whether nested geometry helps people or AIs remember better is not known. No test so far has shown that it does.
 
