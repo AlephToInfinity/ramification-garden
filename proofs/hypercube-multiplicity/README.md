@@ -4,6 +4,8 @@
 
 **Standing:** written mathematical proof, exact witness checks, independent AI review of cube examples. Not yet verified in Lean/Rocq or reviewed by a human mathematician. No novelty claim. This is a separate model, not a change to the original four-door garden or a proof of non-crossing spheres.
 
+**Follow-on theorem:** [The Hypercube Multiplicity Theorem](../general-hypercube/README.md) gives the exact minimum dimension of each possible count, a binary recognition test, and constructive witnesses for every optional first-door closure. It is a written proof with exact tests; general formal verification remains pending.
+
 ## 1. The model
 
 Let D ≥ 1 be the dimension, and use the 2^D corners of the cube {-1,+1}^D as doors. An infinite raw address is l₁,l₂,… with lᵢ₊₁ ≠ lᵢ. All first doors may be open, or one specified first door may be closed.
