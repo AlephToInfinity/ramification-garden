@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Grow a tree</title>
+<meta name="claude:search" content="Grow your own tree from four Hebrew letters. Every bud opens into three. Tap a leaf to light its road home, make the wind blow, and share your tree as a link.">
+<meta name="description" content="Grow your own tree from four Hebrew letters. Every bud opens into three. Tap a leaf to light its road home, make the wind blow, and share your tree as a link.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<nav id="nav" aria-label="Garden"><div><a href="index.html">Home</a><a href="garden.html">Garden</a><a href="walk.html">Walk</a><a href="play.html">Play</a><a href="tree.html" aria-current=page>Tree</a></div></nav>
+<style>#top{padding-block:16px 8px}#top p{color:var(--soft);margin-top:6px}#tree{display:block;width:100%;height:min(108vw,54vh,600px);min-height:320px;touch-action:manipulation;cursor:pointer}
+#say{min-height:58px;padding-block:10px 6px;font-size:18px}#road{display:flex;gap:5px;direction:rtl;min-height:52px;margin-bottom:12px;align-items:center}#road span{flex:0 1 44px;height:46px;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;font:26px/1 "Frank Ruhl Libre",serif}#road .on{border-color:var(--gold);background:var(--soil);color:var(--gold)}#road .h{flex:none;padding-inline:9px;font:600 16px Assistant,sans-serif;color:var(--sage)}
+.row+.row{margin-top:10px}section p{margin-block:10px 14px;color:var(--soft)}</style>
+<main><div class="wrap" id="top"><h1>Grow a tree</h1><p>One rule, again and again: every bud opens into three.</p></div>
+<canvas id="tree" role="img" aria-label="Your tree"></canvas>
+<div class="wrap"><p id="say" aria-live="polite"></p><div id="road" role="img" hidden></div>
+<div class="row" role="group" aria-label="What a tap does"><button id="mg" aria-pressed="true">Grow</button><button id="mr" aria-pressed="false">Road home</button></div>
+<div class="row"><button id="all" class="main">Grow every bud</button><button id="pick" class="main" hidden>Pick a leaf for me</button><button id="undo">Undo</button></div>
+<div class="row"><button id="exact" aria-pressed="false">Exact shape</button><button id="wind">Wind</button><button id="new">New seed</button></div></div></main>
+<section class="wrap" style="margin-top:36px"><h2>Keep your tree</h2><p>The link holds the whole tree, so whoever opens it sees the same one. Nothing is saved anywhere else.</p><div class="row"><button id="link">Copy my tree's link</button><button id="pic">Save a picture</button></div><label for="box" id="boxl" hidden style="margin-top:14px">Copying was blocked. Select this and copy it:</label><textarea id="box" rows="4" readonly hidden></textarea></section>
+<section class="wrap"><h2>How it grows</h2><p>Home is the pale dot at the top of the trunk. Three of its doors are open. The fourth, ד, is closed at home, so we planted the trunk there.</p><p>Each branch is one letter, and you can't use the same letter twice in a row. That leaves three choices at every bud, so a tree six letters tall has up to 729 leaves. Those are the same 729 roads as <a href="play.html">Hide and Seek</a>. Each leaf takes its colour from its last letter.</p><p>The tree shape is bent to look like a tree. “Exact shape” shows where the letters really land when the circles are open, turned so the trunk points down.</p></section>
+<section class="wrap"><h2>How a leaf finds its way home</h2><p>When you tap a leaf, the page takes only its exact point and works out the letters from the last one back to the first. It isn't told which branches you grew. See <a href="garden.html#decode">The way back from a point</a>.</p></section>
+<footer id="foot">The Ramification Garden<br>Everything keeps a road home.</footer>
+<script src="letters.js"></script><script src="tree.js"></script><script>{
+const $=i=>document.getElementById(i),cv=$('tree'),cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const HUE={'א':'#e0ba6c','ב':'#c3dbb0','ג':'#e3a3ae','ד':'#a9cfe0'};
+let open=new Set(['']),born=new Map(),past=[],mode='grow',t=0,goalT=0,gust=0,lit=null,litAt=0,raf=0,last=0,tips=[],W=0,H=0;
+const say=x=>$('say').textContent=x,ease=x=>1-(1-x)**3,mix=(a,b,k)=>a+(b-a)*k;
+const pt=w=>{const p=place(w,'open');return`(${p.x}, ${p.y}) / ${p.den}`.replace(/-/g,'−')};
+const wob=w=>{let h=7;for(const c of w)h=(h*31+c.charCodeAt(0))%997;return h/997-.5};// a small fixed unevenness, so it looks grown
+const R=Math.PI/180;
+// Every branch, from home outward. k=0 is the tree shape, k=1 is the exact shape.
+function layout(k,now,windy){const out=[];
+ (function go(w,x,y,a,len,pm,s){if(!open.has(w))return;const b=born.get(w),g=b===undefined||still?1:ease(Math.min(1,Math.max(0,(now-b)/700)));
+  for(const q of doors(w)){const[u,v]=D[q.at(-1)],m=[Number(s[0]*u),Number(s[1]*v)],side=Math.sign(pm[1]*-m[0]+pm[0]*m[1]),j=wob(q),d=q.length;
+   let an=a+side*mix(34+j*16,90,k)*R+(side?0:mix(j*16,0,k)*R);if(windy)an+=gust*Math.sin(now/420+d*.7+x)*.05*(1-k);
+   const l=len*mix(.74+j*.12,d===1?1:.5,k),X=x+Math.cos(an)*l*g,Y=y+Math.sin(an)*l*g;
+   out.push({w:q,x0:x,y0:y,x:X,y:Y,a:an,l:l*g,g,d});go(q,X,Y,an,l,m,turn('open',u,s))}
+ })('',0,0,90*R,1.5,[-1,0],[1n,1n]);return out}
+const lerpC=(a,b,k)=>'rgb('+a.map((v,i)=>Math.round(mix(v,b[i],k)))+')';
+function draw(now){const k=ease(t),fit=layout(k,now,false),N=gust>.01?layout(k,now,true):fit;
+ let x0=-1.3,x1=1.3,y1=1.4;for(const n of fit){x0=Math.min(x0,n.x);x1=Math.max(x1,n.x);y1=Math.max(y1,n.y)}let y0=-1.5;for(const n of fit)y0=Math.min(y0,n.y);
+ const pad=24,S=Math.min((W-2*pad)/(2*Math.max(-x0,x1)),(H-2*pad-6)/(y1-y0)),ox=W/2,oy=H-pad-6+y0*S,X=x=>ox+x*S,Y=y=>oy-y*S;
+ const bg=cx.createRadialGradient(W/2,H*.45,10,W/2,H*.45,Math.max(W,H)*.62);bg.addColorStop(0,'#14382d');bg.addColorStop(1,'#071a15');cx.fillStyle='#071a15';cx.fillRect(0,0,W,H);cx.fillStyle=bg;cx.fillRect(0,0,W,H);
+ cx.lineCap='round';const gy=Y(-1.5);cx.strokeStyle='#3d6153';cx.lineWidth=2;cx.beginPath();cx.moveTo(ox-46,gy);cx.quadraticCurveTo(ox,gy-9,ox+46,gy);cx.stroke();
+ const wide=d=>Math.max(1,Math.min(15,S*.17)*.62**d),path=lit===null?'':lit,on=n=>path&&path.startsWith(n.w),dim=path?.38:1;
+ const line=(a,b,c,d,w,col)=>{cx.strokeStyle=col;cx.lineWidth=w;cx.beginPath();cx.moveTo(a,b);cx.lineTo(c,d);cx.stroke()};
+ cx.globalAlpha=path?.6:1;line(ox,gy,X(0),Y(0),wide(0),'#8d7350');cx.globalAlpha=dim;
+ for(const n of N)line(X(n.x0),Y(n.y0),X(n.x),Y(n.y),wide(n.d),lerpC([141,115,80],[126,158,112],n.d/6));
+ tips=[];for(const n of N)if(!open.has(n.w)){const px=X(n.x),py=Y(n.y),r=Math.max(2,Math.min(10,n.l*S*.3))*n.g,c=HUE[n.w.at(-1)];tips.push({w:n.w,x:px,y:py});
+  cx.globalAlpha=n.w===path?1:dim;cx.fillStyle=c;cx.save();cx.translate(px,py);cx.rotate(-n.a);
+  if(n.d===DEPTH&&r>2.4){for(let i=0;i<5;i++){cx.rotate(R*72);cx.beginPath();cx.ellipse(r*.75,0,r*.7,r*.42,0,0,7);cx.fill()}cx.fillStyle='#f3ecd9';cx.beginPath();cx.arc(0,0,r*.34,0,7);cx.fill()}
+  else{cx.beginPath();cx.moveTo(-r*.2,0);cx.quadraticCurveTo(r*.7,-r*.95,r*1.9,0);cx.quadraticCurveTo(r*.7,r*.95,-r*.2,0);cx.fill()}cx.restore()}
+ cx.globalAlpha=1;
+ if(path){const far=still?path.length:Math.min(path.length,(now-litAt)/420),row=N.filter(on).sort((a,b)=>b.d-a.d);
+  row.forEach((n,i)=>{const f=Math.max(0,Math.min(1,far-i));if(f)line(X(n.x),Y(n.y),X(mix(n.x,n.x0,f)),Y(mix(n.y,n.y0,f)),Math.max(3,wide(n.d)*.8),'#e0ba6c')});
+  cx.font='500 21px "Frank Ruhl Libre",serif';cx.textAlign='center';cx.textBaseline='middle';
+  row.forEach((n,i)=>{if(far<i+1||n.l*S<26)return;const mx=X((n.x+n.x0)/2)+Math.sin(n.a)*17,my=Y((n.y+n.y0)/2)+Math.cos(n.a)*17;cx.lineWidth=5;cx.strokeStyle='#071a15';cx.strokeText(n.w.at(-1),mx,my);cx.fillStyle='#f3ecd9';cx.fillText(n.w.at(-1),mx,my)});
+  if(row[0]){cx.strokeStyle='#e3a3ae';cx.lineWidth=2;cx.beginPath();cx.arc(X(row[0].x),Y(row[0].y),15,0,7);cx.stroke()}
+  if(far>=path.length){cx.strokeStyle='#e0ba6c';cx.lineWidth=2;cx.beginPath();cx.arc(X(0),Y(0),13,0,7);cx.stroke()}
+  const got=Math.floor(far);[...$('road').querySelectorAll('[data-i]')].forEach(e=>{const i=+e.dataset.i,o=i>=path.length-got;if(o&&!e.textContent){e.textContent=path[i];e.className='on'}})}
+ cx.fillStyle='#f3ecd9';cx.beginPath();cx.arc(X(0),Y(0),Math.max(5,wide(0)*.55),0,7);cx.fill()}
+function tick(now){raf=0;const dt=Math.min(50,now-last||16);last=now;const step=dt/900;t=still?goalT:t<goalT?Math.min(goalT,t+step):Math.max(goalT,t-step);gust=still?0:gust*Math.exp(-dt/1500);
+ draw(now);let busy=t!==goalT||gust>.01||(lit&&now-litAt<lit.length*420+60&&!still);for(const[w,b]of born)if(now-b<760)busy=true;else born.delete(w);if(busy)run()}
+const run=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+const wake=()=>{last=performance.now();run()};
+const buds=()=>[...open].flatMap(doors).filter(w=>!open.has(w)),tall=()=>Math.max(0,...[...open].map(w=>w.length+1));
+const count=()=>{const n=open.size?buds().length:0;return`${n} ${n===1?'leaf':'leaves'}, ${tall()} ${tall()===1?'letter':'letters'} tall.`};
+function ui(){const g=mode==='grow';$('mg').setAttribute('aria-pressed',g);$('mr').setAttribute('aria-pressed',!g);$('all').hidden=!g;$('pick').hidden=g;$('all').disabled=!buds().some(w=>w.length<DEPTH);$('undo').disabled=!past.length;$('exact').setAttribute('aria-pressed',goalT===1);$('road').hidden=lit===null;cv.setAttribute('aria-label','Your tree: '+count());wake()}
+const store=()=>history.replaceState(null,'','#tree-'+encodeTree(open));
+function grow(ws){past.push(new Set(open));const now=performance.now();ws.forEach((w,i)=>{open.add(w);born.set(w,now+(ws.length>1?Math.random()*260:0))});lit=null;store();ui();say(buds().some(w=>w.length<DEPTH)?count():`${count()} Fully grown!`)}
+function light(w){// only the exact point goes in
+ const p=place(w,'open'),b=wayBack(p,'open');lit=b.word;litAt=performance.now();$('road').innerHTML='<span class="h">Home</span>'+[...lit].map((c,i)=>`<span data-i="${i}"></span>`).join('');$('road').setAttribute('aria-label','The road from home: '+[...lit].join(', '));ui();say(`This leaf is at ${pt(w)}. That point alone is enough to find the road home.`)}
+cv.onclick=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,m=34;for(const q of tips){const d=Math.hypot(q.x-x,q.y-y);if(d<m&&(mode!=='grow'||q.w.length<DEPTH||!best)){m=d;best=q}}
+ if(!best)return;if(mode==='road')light(best.w);else if(best.w.length<DEPTH)grow([best.w]);else say('That branch is fully grown. Choose “Road home” to follow it back.')};
+$('all').onclick=()=>grow(buds().filter(w=>w.length<DEPTH));
+$('pick').onclick=()=>{const b=buds();light(b[Math.floor(Math.random()*b.length)])};
+$('undo').onclick=()=>{open=past.pop();born.clear();lit=null;store();ui();say(count())};
+$('new').onclick=()=>{past.push(new Set(open));open=new Set(['']);born.clear();born.set('',performance.now());lit=null;mode='grow';store();ui();say('A new seed. Tap a bud to open it.')};
+$('mg').onclick=()=>{mode='grow';lit=null;ui();say(`Tap a bud to open it. ${count()}`)};$('mr').onclick=()=>{mode='road';ui();say('Tap any leaf to see its road home.')};
+$('exact').onclick=()=>{goalT=goalT?0:1;ui()};$('wind').onclick=()=>{if(still)say('Wind is off because your device asks for less motion.');else if(goalT)say('The exact shape stands still. Go back to the tree shape for wind.');gust=1;wake()};
+$('link').onclick=async()=>{const b=$('link'),s=location.href.split('#')[0]+'#tree-'+encodeTree(open);$('box').hidden=$('boxl').hidden=true;try{await navigator.clipboard.writeText(s);b.textContent='Copied';setTimeout(()=>b.textContent="Copy my tree's link",1300)}catch{$('box').value=s;$('box').hidden=$('boxl').hidden=false;$('boxl').style.display='block';$('box').select()}};
+$('pic').onclick=()=>cv.toBlob(async b=>{const f=new File([b],'my-tree.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch{}}else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-tree.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}});
+function show(){const m=/^#tree-([\w-]{1,200})$/.exec(location.hash),o=m&&decodeTree(m[1]);open=o&&o.has('')?o:new Set(['']);past=[];lit=null;born.clear();const n=performance.now();for(const w of open)born.set(w,n+w.length*380);ui();say(open.size>1?`A tree with ${count()}`:'Tap a bud to open it.')}
+addEventListener('hashchange',show);new ResizeObserver(()=>{const r=cv.getBoundingClientRect(),d=Math.min(3,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);draw(performance.now());wake()}).observe(cv);show();
+window.__t={layout,tips:()=>tips,open:()=>open,lit:()=>lit};
+}</script></body></html>

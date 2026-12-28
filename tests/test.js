@@ -10,3 +10,8 @@ for(const m of['fold','open']){let first=null,seen=0;for(let d=1;d<=70;d++){let 
  let x=0,y=0,r=1,s=[1,1];const DD={'א':[0,1],'ב':[-1,0],'ג':[0,-1],'ד':[1,0]};for(const c of w){const[u,v]=DD[c],k=m==='open'?1.5:.5;x+=k*r*s[0]*u;y+=k*r*s[1]*v;r/=2;s=m==='open'?[-s[0],-s[1]]:u?[s[0],-s[1]]:[-s[0],s[1]]}
  const[a,da]=toFrac(x),[b,db]=toFrac(y),q=da>db?da:db;const z=L.wayBack({x:a*(q/da),y:b*(q/db),den:q},m);if(z.word===w)ok++}
  if(ok<200&&first===null){first=d;seen=ok}}console.log('ordinary numbers,',m,': first failure at depth',first,'('+seen+' of 200 right)')}
+// Grow a tree: a tree's code must always give the same tree back.
+const G=require('../tree.js'),same=(a,b)=>a.size===b.size&&[...a].every(x=>b.has(x));let trees=0,off=0;const codes=new Map();
+for(let i=0;i<3000;i++){const o=new Set(['']);let q=G.doors('');while(q.length){const w=q.shift();if(w.length<G.DEPTH&&Math.random()<(i%10)/9){o.add(w);q.push(...G.doors(w))}}const c=G.encodeTree(o),b=G.decodeTree(c);trees++;if(!b||!same(o,b))off++;const id=[...o].sort().join();if(codes.has(c)&&codes.get(c)!==id)off++;codes.set(c,id)}
+const full=new Set();(function f(w){if(w.length>=G.DEPTH)return;full.add(w);G.doors(w).forEach(f)})('');const tips=[...full].flatMap(G.doors).filter(w=>!full.has(w));
+console.log('random trees',trees,'different',codes.size,'wrong',off,'| full tree: leaves',tips.length,'code length',G.encodeTree(full).length,'| junk refused',G.decodeTree('!!')===null&&G.decodeTree(G.encodeTree(full)+'B')===null);

@@ -12,6 +12,8 @@ A project by the Garden Keeper, with ChatGPT and Claude.
 | `garden.html` | 33 research seeds and 141 formulas, with plain descriptions, evidence labels and links |
 | `walk.html` | Letters walk: step into smaller circles, put the path away, and find it again from one point |
 | `play.html` | Hide and Seek, the first game, with the same 729 rounds |
+| `tree.html` | Grow a tree: open buds, light a leaf's road home, share the tree as a link |
+| `tree.js` | Turns a tree into a short code and back |
 | `letters.js` | The one tested copy of the arithmetic, used by every page |
 | `seeds.js` | Every seed, formula and link. Ids never change |
 | `style.css` | One look for the whole garden |
@@ -29,6 +31,7 @@ There is nothing to install or build. Open `index.html`, or serve the folder.
 
 - The first 18 seeds are from the Sleeping Seed Garden, word for word. The formulas and the other 15 seeds were added by Claude.
 - Hide and Seek is the first game of the Nested Memory Project, made by ChatGPT. Claude redrew it here with the same rounds and rules.
+- Grow a tree is by Claude, from an idea shared with the Garden Keeper.
 - Letters walk is by Claude. Keeping a memory at a circle comes from ChatGPT's Living Geometry.
 
 Planting thoughts, private rooms and the Infinite Garden need a server, so they stay at their own addresses and are linked from the home page.

@@ -2,6 +2,12 @@
 
 Newest first. Lines are added and never removed.
 
+## 27 December 2026, Grow a tree
+
+- Added `tree.html`: every bud opens into three, any leaf's road lights up back to home, and the tree is kept in its link. The idea came from the Garden Keeper and Claude talking about fractal trees. Claude built it.
+- Added a "Tree" link to every page and a fourth way in on the home page.
+- Checked: all 729 leaves of the full tree are read back correctly from their points, and 3,000 random trees came back unchanged from their codes. Not yet tried on a real iPhone.
+
 ## 27 December 2026, first planting
 
 - Brought three things together into one site: the Sleeping Seed Garden's seeds, Letters walk, and Hide and Seek from the Nested Memory Project.
