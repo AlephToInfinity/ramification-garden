@@ -2,9 +2,9 @@
 ## Exact hypercube multiplicity formula — reference 1.0
 28 December 2026 | Ramification Garden | Beyond four doors → The arithmetic of endless roads
 
-**Standing:** written mathematical proof, exact witness checks, independent AI review of cube examples. Not yet verified in Lean/Rocq or reviewed by a human mathematician. No novelty claim. This is a separate model, not a change to the original four-door garden or a proof of non-crossing spheres.
+**Original standing (before the follow-on theorem):** written mathematical proof, exact witness checks, independent AI review of cube examples. See the status update below for subsequent Lean and Rocq results. No human mathematical review. No novelty claim. This is a separate model, not a change to the original four-door garden or a proof of non-crossing spheres.
 
-**Follow-on theorem:** [The Hypercube Multiplicity Theorem](../general-hypercube/README.md) gives the exact minimum dimension of each possible count, a binary recognition test, and constructive witnesses for every optional first-door closure. It is a written proof with exact tests; general formal verification remains pending.
+**Follow-on theorem:** [The Hypercube Multiplicity Theorem](../general-hypercube/README.md) gives the exact minimum dimension of each possible count, a binary recognition test, and constructive witnesses for every optional first-door closure. The open existential product law and spectrum are now checked in Lean; the real bridge separately in Rocq. Binary recognition, factor uniqueness and the fixed-frame model remain written. See the [formal verification review](../general-hypercube/formal-review.md).
 
 ## 1. The model
 
