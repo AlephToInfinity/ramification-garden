@@ -1,16 +1,18 @@
-# The Garden of Proofs — prototype 0.1
+# The Garden of Proofs — prototype 0.2
 
 28 December 2026. A new branch of the Ramification Garden. No previous geometry or proof was changed.
 
 ## Structure
 
-19 stable records, 54 existing formula records, 20 curated directional reading prerequisites. The canonical formula descriptions and evidence are read from seeds.js, not duplicated. The root's three doors lead to finite geometry, infinite geometry and reversible memory. Each proof-map address uses the existing four-letter rules: no repeated adjacent letter; ד closed at home. Addresses are permanent assignments for this prototype, not mathematical theorem identifiers. The root and every ancestor exist. The coordinate calculation and inverse use letters.js unchanged. Exact fractions are retained; rendered coordinates are rounded. Unplanted doors are not records. Sideways edges are manually selected reading prerequisites, not a full formal dependency graph, and do not assert that the cited theorem invokes every linked result in its proof term.
+21 stable records, 58 formula records, 23 curated directional reading prerequisites. The canonical formula descriptions and evidence are read from seeds.js, not duplicated. The root's three doors lead to finite geometry, infinite geometry and reversible memory. Each proof-map address uses the existing four-letter rules: no repeated adjacent letter; ד closed at home. Addresses are permanent assignments for this prototype, not mathematical theorem identifiers. The root and every ancestor exist. The coordinate calculation and inverse use letters.js unchanged. Exact fractions are retained; rendered coordinates are rounded. Unplanted doors are not records. Sideways edges are manually selected reading prerequisites, not a full formal dependency graph, and do not assert that the cited theorem invokes every linked result in its proof term.
+
+The new empty-centre node is `בדבא`; the dimension-four spectrum is `בדגב`. Older addresses are unchanged.
 
 ## Evidence
 
 - NMA53: public `proofs/way-back` has Lean/Rocq sources, verification scripts and logs. The specific frame/twin results are Rocq-only; area/counting has written proof only.
 - Infinite roads: public `proofs/endless-roads` gives theorem names and scope. The real-point bridge and convergence bound are Rocq-only; dimension and rarity are not machine-checked. The machine-checked never-three result is for the square.
-- Hypercube: public `proofs/hypercube-multiplicity` contains written proof and exact examples. Lean/Rocq check is pending as of this version. No novelty claim.
+- Hypercube: public `proofs/hypercube-multiplicity` contains written proof and exact examples. The general law and cube remain written proofs. The separate four-dimensional open spectrum and arbitrary-dimensional empty centre have Lean-only discrete proofs, reviewed in `proofs/sixteen-doors/README.md`. The real-limit bridge in higher dimension remains written. No novelty claim.
 - Reversible journeys: only the existing public garden formula cards are indexed. No additional verification claim is made by this map.
 
 ## Experiment proposal (not yet performed)
