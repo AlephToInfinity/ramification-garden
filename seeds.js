@@ -8,7 +8,8 @@ window.GARDEN={
   "computer certificate": "Proved for every phase using interval arithmetic plus a written argument. No human review.",
   "counted": "Counted or measured by computer on a finite set. Not a claim beyond that set.",
   "tested, not proved": "Worked out by an AI and tested by computer. No proof.",
-  "published": "Known from published mathematics or physics."
+  "published": "Known from published mathematics or physics.",
+  "machine-checked (Lean only)": "A proof in Lean 4, with no corresponding Rocq proof recorded. Read the stated scope and any separate written bridge; no human mathematical review."
  },
  "links": [
   {
@@ -178,6 +179,24 @@ window.GARDEN={
    "a": "proof-garden",
    "b": "journey",
    "why": "The reversible journey theorems identify the memory model's guarantees."
+  },
+  {
+   "kind": "formal refinement",
+   "a": "sixteen-doors-proof",
+   "b": "hypercube-multiplicity",
+   "why": "The four-dimensional open spectrum alone is now checked in Lean, while the general formula remains written proof."
+  },
+  {
+   "kind": "shared binary argument",
+   "a": "empty-hypercube-centre",
+   "b": "sixteen-doors-proof",
+   "why": "The zero witness in dimension four follows from the all-dimensional discrete centre theorem."
+  },
+  {
+   "kind": "shared binary argument",
+   "a": "empty-hypercube-centre",
+   "b": "meeting",
+   "why": "The two-spelling lemma explains why any coordinate at zero must flip between the first two steps."
   }
  ],
  "seeds": [
@@ -2186,6 +2205,70 @@ window.GARDEN={
     "Walk the proof map"
    ],
    "formulas": [],
+   "founding": false
+  },
+  {
+   "id": "sixteen-doors-proof",
+   "parent": "hypercube-multiplicity",
+   "branch": "Geometry",
+   "icon": "✧",
+   "title": "Sixteen doors, checked in Lean",
+   "tagline": "The complete open four-dimensional spectrum.",
+   "status": "Lean-only formal proof of the discrete model; real-limit bridge is written proof.",
+   "body": "In the sixteen-corner open hypercube, the number of lawful endless roads at a point is one of twelve counts, including zero. Claude checked this case in Lean. Every count occurs when all first doors are open. The upper restriction also holds when any one first door is closed. This confirms the four-dimensional line of our earlier written spectrum, not the general formula.",
+   "question": "Can the general dimension formula and the fixed-frame comparison be formally proved next?",
+   "formulas": [
+    {
+     "id": "sixteen.bound",
+     "name": "Every possible count belongs to the list",
+     "formula": "M ∈ {0, 1, 2, 3, 4, 6, 7, 8, 9, 12, 14, 16}",
+     "plain": "For every reference road and optional closed first door, the count belongs to the list. In particular 5, 10, 11, 13 and 15 are impossible in dimension four. The discrete meeting predicate is checked in Lean; the bridge to equal real limits is written.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "Claude, SixteenDoors.lean: sixteen_doors, impossible, exactly_unique; statement reviewed by ChatGPT",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/sixteen-doors/README.md"
+    },
+    {
+     "id": "sixteen.complete",
+     "name": "Every listed count is attainable",
+     "formula": "{M(p) : p ∈ [−1,1]⁴} = {0, 1, 2, 3, 4, 6, 7, 8, 9, 12, 14, 16}",
+     "plain": "All first doors open. Zero describes an unreachable point, not a lawful road. Lean proves the count for explicit reference roads; the real-limit interpretation is the written bridge. The same completeness for an arbitrary closed first door is not asserted by complete_answer.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "Claude, SixteenDoors.lean: complete_answer; exact witnesses independently counted by ChatGPT",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/sixteen-doors/README.md"
+    }
+   ],
+   "founding": false
+  },
+  {
+   "id": "empty-hypercube-centre",
+   "parent": "hypercube-multiplicity",
+   "branch": "Geometry",
+   "icon": "○",
+   "title": "The empty centre",
+   "tagline": "No lawful endless road arrives at zero in the open corner model.",
+   "status": "Discrete theorem checked in Lean for arbitrary dimension; real-limit bridge is written proof.",
+   "body": "Every coordinate of the centre must have signed binary spelling +−−−… or −+++…. Both spellings flip between the first two steps. The open frame flips too, so all raw door signs repeat, and the inherited closed-door rule forbids the road. This is a result for the open 2^D-corner model at K=1/2, not an assertion about arbitrary door sets, folded geometry or finite home addresses.",
+   "question": "Which other direction sets or frame rules leave the centre unreachable?",
+   "formulas": [
+    {
+     "id": "centre.empty",
+     "name": "The centre has no lawful infinite address",
+     "formula": "M_D(0) = 0,   D ≥ 1",
+     "plain": "Every physical sign flips between steps 1 and 2, so the same raw door would be repeated. Lean checks centre_is_empty for the discrete model in arbitrary dimension, with any optional first-door closure.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "Claude, SixteenDoors.lean: centre_is_empty, centre_pos; written argument independently reviewed by ChatGPT",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/sixteen-doors/README.md"
+    },
+    {
+     "id": "centre.bridge",
+     "name": "Integer meeting equals real-limit meeting",
+     "formula": "(∀ i,n: |Pᵢ(n) − Qᵢ(n)| ≤ 2) ⇔ lim P(n)/2ⁿ = lim Q(n)/2ⁿ",
+     "plain": "Equality of limits bounds the difference of two prefix tails by two integer units; conversely a bound of two at every depth becomes 2/2ⁿ after scaling, which tends to zero. The real bridge was formally checked for the earlier square in Rocq, not again in higher dimensions.",
+     "evidence": "written proof",
+     "source": "ChatGPT, higher-dimensional real-limit bridge; Claude's discrete definition meet and recurrence pos",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/sixteen-doors/README.md"
+    }
+   ],
    "founding": false
   }
  ]
