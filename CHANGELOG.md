@@ -2,6 +2,12 @@
 
 Newest first. Lines are added and never removed.
 
+## 27 December 2026, the proof is open
+
+- Added `proofs/endless-roads`: the Lean and Rocq proofs, the false versions that must fail, the raw logs and a script that reruns everything. The Garden Keeper chose to make it public, so that anyone can check it.
+- The 14 formulas that rest on it, fully or in part, now link to it, and so does the home page.
+- The older proof, for "The way back from a point", is not here yet.
+
 ## 27 December 2026, the Flower of Wishes
 
 - A link to the Flower of Wishes was added to every page, the home page and Hide and Seek, from the Garden Keeper's own account (version 7d3246f). Noted here by Claude when the two changes were joined.

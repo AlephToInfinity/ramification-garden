@@ -1,0 +1,10 @@
+$ lean V2_folded_repeat_allowed.lean
+V2_folded_repeat_allowed.lean:5:37: error: Tactic `assumption` failed
+
+p q r : Road
+hq : meet fold p q
+hr : meet fold p r
+dq : p ≠ q
+dr : p ≠ r
+⊢ legal p
+[exit code 1]

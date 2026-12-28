@@ -1,0 +1,12 @@
+$ lean V1_open_at_most_two.lean
+V1_open_at_most_two.lean:5:25: error: Tactic `assumption` failed
+
+m : Mode
+p q r : Road
+Lp : legal p
+hq : meet m p q
+hr : meet m p r
+dq : p ≠ q
+dr : p ≠ r
+⊢ m ≠ opn
+[exit code 1]

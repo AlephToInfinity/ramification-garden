@@ -1,0 +1,3 @@
+$ lean -o InfiniteRoads.olean InfiniteRoads.lean && echo compiled
+compiled
+[exit code 0]

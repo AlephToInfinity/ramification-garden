@@ -18,6 +18,7 @@ A project by the Garden Keeper, with ChatGPT and Claude.
 | `letters.js` | The one tested copy of the arithmetic, used by every page |
 | `seeds.js` | Every seed, formula and link. Ids never change |
 | `style.css` | One look for the whole garden |
+| `proofs/endless-roads/` | The machine-checked proof about endless roads, in Lean and Rocq. Start with its README |
 | `tests/` | Run `node tests/test.js` |
 
 There is nothing to install or build. Open `index.html`, or serve the folder.

@@ -1,0 +1,10 @@
+$ lean V3_open_exactly_three.lean
+V3_open_exactly_three.lean:4:82: error: unsolved goals
+s : Road
+h : ¬s 0 = D ∧ ∀ (n : Nat), ¬s (n + 1) = s n
+k : ∀ (n : Nat), (X opn o1 n - X opn s n).natAbs + (Y opn o1 n - Y opn s n).natAbs ≤ 2
+a : ¬s = o1
+b : ¬s = o2
+c : ¬s = o3
+⊢ False
+[exit code 1]

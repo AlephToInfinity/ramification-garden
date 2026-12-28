@@ -1,0 +1,3 @@
+$ coqc -w -deprecated Roads.v && coqc -w -deprecated Meetings.v && coqc -w -deprecated RoadsReal.v && echo compiled
+compiled
+[exit code 0]

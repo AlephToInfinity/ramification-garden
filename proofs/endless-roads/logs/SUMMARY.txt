@@ -1,0 +1,19 @@
+00_versions                      expected ok   exit 0   PASS
+10_lean_compile                  expected ok   exit 0   PASS
+11_lean_axioms                   expected ok   exit 0   PASS
+12_lean_no_sorry                 expected fail exit 1   PASS
+13_lean_export                   expected ok   exit 0   PASS
+14_leanchecker                   expected ok   exit 0   PASS
+15_con_leche                     expected ok   exit 0   PASS
+16_con_ron                       expected ok   exit 0   PASS
+20_false_V1                      expected fail exit 1   PASS
+21_false_V2                      expected fail exit 1   PASS
+22_false_V3                      expected fail exit 1   PASS
+23_refutations                   expected ok   exit 0   PASS
+30_rocq_compile                  expected ok   exit 0   PASS
+31_rocq_axioms                   expected ok   exit 0   PASS
+32_rocq_no_admitted              expected fail exit 1   PASS
+33_coqchk                        expected ok   exit 0   PASS
+40_tables                        expected ok   exit 0   PASS
+41_same_as_the_garden            expected ok   exit 0   PASS
+ALL CHECKS AS EXPECTED

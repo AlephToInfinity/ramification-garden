@@ -1,0 +1,3 @@
+$ (cd l && lean --run Table.lean) > lean_table.txt && (cd r && coqc Table.v) > rocq_table.txt && wc -l lean_table.txt
+10920 lean_table.txt
+[exit code 0]

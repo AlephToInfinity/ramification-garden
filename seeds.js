@@ -275,7 +275,8 @@ window.GARDEN={
      "formula": "folded: never the same direction twice in a row.   open: never straight back",
      "plain": "The closed letter always stands for exactly one direction. The way the frame turns decides which.",
      "evidence": "machine-checked",
-     "source": "Infinite Addresses 009, GPT-032; found separately by Claude"
+     "source": "Infinite Addresses 009, GPT-032; found separately by Claude",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/endless-roads"
     },
     {
      "id": "letters.states",
@@ -1813,7 +1814,8 @@ window.GARDEN={
      "formula": "up first:  y − |x| ≥ 2⁻ᵈ > 0",
      "plain": "The bigger coordinate, with its sign, is the first direction. The other three directions work the same way.",
      "evidence": "machine-checked",
-     "source": "Infinite Addresses 006, GPT-011 and GPT-013"
+     "source": "Infinite Addresses 006, GPT-011 and GPT-013",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/endless-roads"
     },
     {
      "id": "first-door.suffix",
@@ -1821,7 +1823,8 @@ window.GARDEN={
      "formula": "C(w′) = R⁻¹(2 C(αw′) − v)",
      "plain": "α is the first letter, v its direction and R its turn. Double, subtract, turn back, and you have the rest of the road.",
      "evidence": "machine-checked",
-     "source": "Infinite Addresses 006, GPT-015 and GPT-022"
+     "source": "Infinite Addresses 006, GPT-015 and GPT-022",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/endless-roads"
     },
     {
      "id": "first-door.whole",
@@ -1829,7 +1832,8 @@ window.GARDEN={
      "formula": "I(αw′) = 2ᵈ⁻¹ v + R I(w′)",
      "plain": "I is the point times 2ᵈ. No fractions are needed.",
      "evidence": "machine-checked",
-     "source": "Infinite Addresses 007, GPT-023"
+     "source": "Infinite Addresses 007, GPT-023",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/endless-roads"
     },
     {
      "id": "first-door.end",
@@ -1837,7 +1841,8 @@ window.GARDEN={
      "formula": "C(w) = 0  only for the empty word",
      "plain": "So the reader stops by itself. Nobody has to say how long the road was.",
      "evidence": "machine-checked",
-     "source": "Infinite Addresses 007, GPT-024 and GPT-025"
+     "source": "Infinite Addresses 007, GPT-024 and GPT-025",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/endless-roads"
     },
     {
      "id": "first-door.check",
@@ -1887,7 +1892,8 @@ window.GARDEN={
      "formula": "after d letters, within κ / 2ᵈ",
      "plain": "Each letter halves how far there is left to go. (Measured across plus up.) (Checked in Rocq only.)",
      "evidence": "machine-checked",
-     "source": "Formula addendum 001, GPT-005"
+     "source": "Formula addendum 001, GPT-005",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/endless-roads"
     },
     {
      "id": "endless.dimension",
@@ -1903,7 +1909,8 @@ window.GARDEN={
      "formula": "K folded = K with a frame that never turns",
      "plain": "Folded or without turning, the rule is never the same direction twice. The same places are reached, spelled with different letters.",
      "evidence": "machine-checked",
-     "source": "Infinite Addresses 009, GPT-033; found separately by Claude"
+     "source": "Infinite Addresses 009, GPT-033; found separately by Claude",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/endless-roads"
     }
    ],
    "founding": false
@@ -1955,7 +1962,8 @@ window.GARDEN={
      "formula": "+ − − − …  =  − + + + …",
      "plain": "Just as 0.999… = 1. This is the only way two different roads can reach the same place.",
      "evidence": "machine-checked",
-     "source": "Infinite Addresses 008; Claude, Infinite Roads That Meet"
+     "source": "Infinite Addresses 008; Claude, Infinite Roads That Meet",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/endless-roads"
     },
     {
      "id": "meeting.folded",
@@ -1963,7 +1971,8 @@ window.GARDEN={
      "formula": "most roads to one place = 2,   dim M = 0",
      "plain": "M is the set of meeting places. Folded, there are endlessly many, but they could be listed one by one: first, second, third… (The “at most two” and the list are machine-checked. The dimension is a written proof.)",
      "evidence": "written proof",
-     "source": "Infinite Addresses 009, GPT-035 and GPT-037; found separately by Claude"
+     "source": "Infinite Addresses 009, GPT-035 and GPT-037; found separately by Claude",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/endless-roads"
     },
     {
      "id": "meeting.folded-example",
@@ -1971,7 +1980,8 @@ window.GARDEN={
      "formula": "א(דאבג)…  and  ב(גבאד)…  →  (−1/3, 1/3)",
      "plain": "The letters in brackets repeat forever.",
      "evidence": "machine-checked",
-     "source": "Infinite Addresses 011, GPT-041"
+     "source": "Infinite Addresses 011, GPT-041",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/endless-roads"
     },
     {
      "id": "meeting.open",
@@ -1979,7 +1989,8 @@ window.GARDEN={
      "formula": "most roads to one place = 4,   dim M = 1",
      "plain": "Open, the meeting places include whole line pieces. (The “at most four” and a whole line of meetings are machine-checked. The dimension is a written proof.)",
      "evidence": "written proof",
-     "source": "Infinite Addresses 009, GPT-038 to GPT-040; found separately by Claude"
+     "source": "Infinite Addresses 009, GPT-038 to GPT-040; found separately by Claude",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/endless-roads"
     },
     {
      "id": "meeting.open-example",
@@ -1987,7 +1998,8 @@ window.GARDEN={
      "formula": "אדג(דב)…,  אדב(אג)…,  בגד(גא)…,  בגא(בד)…  →  (−9/8, 9/8)",
      "plain": "All four are legal, and all four arrive.",
      "evidence": "machine-checked",
-     "source": "Infinite Addresses 011, GPT-043; found separately by Claude"
+     "source": "Infinite Addresses 011, GPT-043; found separately by Claude",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/endless-roads"
     },
     {
      "id": "meeting.three",
@@ -1995,7 +2007,8 @@ window.GARDEN={
      "formula": "folded: 1 or 2.   open: 1, 2 or 4",
      "plain": "When both diagonals have two spellings, the choices either cancel or multiply. They never leave three.",
      "evidence": "machine-checked",
-     "source": "Claude, Infinite Roads That Meet; reviewed in Infinite Addresses 012, GPT-046"
+     "source": "Claude, Infinite Roads That Meet; reviewed in Infinite Addresses 012, GPT-046",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/endless-roads"
     },
     {
      "id": "meeting.everywhere",
@@ -2003,7 +2016,8 @@ window.GARDEN={
      "formula": "M is dense in K",
      "plain": "Any road that stops can be continued in two ways that meet again. So as close as you like to every place, there is a meeting. The meeting places are few, but they are not far apart.",
      "evidence": "machine-checked",
-     "source": "Claude, after a correction in Infinite Addresses 014"
+     "source": "Claude, after a correction in Infinite Addresses 014",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/endless-roads"
     },
     {
      "id": "meeting.rare",

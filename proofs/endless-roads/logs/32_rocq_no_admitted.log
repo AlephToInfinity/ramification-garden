@@ -1,0 +1,2 @@
+$ grep -nE "Admitted|admit\b|Axiom|Parameter|Conjecture|Hypothesis|Unset|Abort" Roads.v Meetings.v RoadsReal.v
+[exit code 1]
