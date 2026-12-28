@@ -12,7 +12,7 @@ The new empty-centre node is `בדבא`; the dimension-four spectrum is `בדג�
 
 - NMA53: public `proofs/way-back` has Lean/Rocq sources, verification scripts and logs. The specific frame/twin results are Rocq-only; area/counting has written proof only.
 - Infinite roads: public `proofs/endless-roads` gives theorem names and scope. The real-point bridge and convergence bound are Rocq-only; dimension and rarity are not machine-checked. The machine-checked never-three result is for the square.
-- Hypercube: public `proofs/hypercube-multiplicity` contains written proof and exact examples. The general law and cube remain written proofs. The new child at בדבג gives the exact minimum-dimension theorem, unchanged spectrum under any one first-door closure, and direct binary recognition; see `proofs/general-hypercube/README.md`. The separate four-dimensional open spectrum and arbitrary-dimensional empty centre have Lean-only discrete proofs, reviewed in `proofs/sixteen-doors/README.md`. The real-limit bridge in higher dimension remains written. No novelty claim.
+- Hypercube: at בדבג the exact all-dimensional discrete open spectrum and optional closure theorem are checked in Lean. The real-limit bridge is separately checked in Rocq. Binary recognition, factor uniqueness and δ as a single arithmetic function remain written, as does the fixed-frame model. Read `proofs/general-hypercube/formal-review.md`; the independent sixteen-door table and empty-centre proof are preserved. No novelty claim.
 - Reversible journeys: only the existing public garden formula cards are indexed. No additional verification claim is made by this map.
 
 ## Experiment proposal (not yet performed)
