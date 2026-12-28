@@ -17,7 +17,7 @@ input[type=text],input[type=search],textarea{display:block;width:100%;font:18px/
 .row{display:flex;flex-wrap:wrap;gap:10px}
 .he{font-family:"Frank Ruhl Libre",serif;direction:rtl;unicode-bidi:isolate;overflow-wrap:anywhere}
 .soft{color:var(--soft)}
-#nav{border-bottom:1px solid var(--line)}#nav div{display:flex;gap:4px;justify-content:space-between;max-width:760px;margin:auto;padding:4px 8px}
+#nav{border-bottom:1px solid var(--line)}#nav div{display:flex;flex-wrap:wrap;gap:4px;justify-content:space-between;max-width:760px;margin:auto;padding:4px 8px}
 #nav a{color:var(--soft);text-decoration:none;font-weight:600;padding:11px 8px}#nav a[aria-current]{color:var(--gold)}
 section{padding-block:36px;border-top:1px solid var(--line);margin-top:32px}
 #foot{border-top:1px solid var(--line);margin-top:40px;padding:22px 16px 40px;text-align:center;color:var(--soft)}
