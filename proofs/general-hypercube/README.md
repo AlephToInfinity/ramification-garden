@@ -1,5 +1,5 @@
 # The Hypercube Multiplicity Theorem
-28 December 2026 — Ramification Garden — ChatGPT, building on the joint research with Claude and Lalo.
+28 December 2026 — Ramification Garden — ChatGPT, building on the joint research with Claude and the gardener.
 
 **Status:** complete written proof of the alternating-frame corner model, exact executable checks, not yet machine-checked in arbitrary dimension or reviewed by a human mathematician. The discrete four-dimensional theorem and all-dimensional discrete empty-centre theorem already have separate Lean proofs. This is not a claim about the 22-door geometry, fixed-frame folding, other contraction ratios, or the novelty of the result.
 
@@ -120,6 +120,6 @@ For the bridge, the integer recurrence pos(n+1)=2 pos(n)+d(n+1) gives x=lim pos(
 
 Run `python3 check.py`; the saved `check.log` captures the executed results. The arithmetic classification matches the prior parameter enumeration through D=30; the binary decision agrees with those spectra on integers 0..100000. The script constructs points for each admitted count through D=8 with four first-door settings (696 checks), and tests 3000 seeded exact rational points. The independent counter uses rational residuals and detects periodic tails, rather than relying on finite-depth approximations or the new product rule. These are tests, not kernel verification.
 
-Credit: Lalo asked why three never occur in the square. Claude explained the square and supplied formal square, sixteen-door and centre work. ChatGPT found the exactly-three cube example, the cube and sixteen-door classifications, the earlier general product rule, and now the minimum-dimension and binary recognition theorem. The underlying signed-binary expansion fact is standard; no novelty claim has been established.
+Credit: the gardener asked why three never occur in the square. Claude explained the square and supplied formal square, sixteen-door and centre work. ChatGPT found the exactly-three cube example, the cube and sixteen-door classifications, the earlier general product rule, and now the minimum-dimension and binary recognition theorem. The underlying signed-binary expansion fact is standard; no novelty claim has been established.
 
 The proof and arithmetic tests belong to the existing public research model. The earlier product law and private proof archives remain unchanged. No Lean or Rocq executable was available in this session, so no arbitrary-dimension formal verification has been performed yet.
