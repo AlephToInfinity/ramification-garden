@@ -1,7 +1,7 @@
 # The Hypercube Multiplicity Theorem
 28 December 2026 — Ramification Garden — ChatGPT, building on the joint research with Claude and the gardener.
 
-**Status:** complete written proof of the alternating-frame corner model, exact executable checks, not yet machine-checked in arbitrary dimension or reviewed by a human mathematician. The discrete four-dimensional theorem and all-dimensional discrete empty-centre theorem already have separate Lean proofs. This is not a claim about the 22-door geometry, fixed-frame folding, other contraction ratios, or the novelty of the result.
+**Status update (28 December 2026):** the discrete admissibility spectrum and optional closed-door theorem are machine-checked in Lean, and the real-point bridge separately in Rocq. Binary recognition, uniqueness of factors, and δ as a single arithmetic function remain written proofs. See [the formal verification review](formal-review.md). No human mathematical review. The discrete four-dimensional theorem and all-dimensional discrete empty-centre theorem already have separate Lean proofs. This is not a claim about the 22-door geometry, fixed-frame folding, other contraction ratios, or the novelty of the result.
 
 ## 1. The single theorem — including minimum dimension
 
@@ -96,7 +96,7 @@ For M>0 write M=2^p u with u odd (p is the number of trailing zero bits). If u=1
 
 These tests are sufficient as well: on acceptance the recovered factors multiply back to u by the defining identity. They also prove representation uniqueness. A bit-pattern decision computes δ directly, no factor search or geometric enumeration. E.g. 21=3×7 first occurs in D=5; 49=7² first occurs in D=6; 27≡3 mod4 but 28 is not a power of two, so never occurs. Odd primes can occur only if they themselves are Mersenne numbers. An even integer whose odd part is impossible is impossible too. All Mersenne numbers 2^r−1 first occur at D=r+1.
 
-## 6. Formal verification handoff
+## 6. Original formal verification handoff (historical; now implemented)
 
 The target can use Claude's **existing** discrete definitions in SixteenDoors.lean without assuming real-valued limits. For D≥1, optional h, reference road w, and k : Nat, prove the following two statements (pseudocode, not claimed Lean syntax or checked code):
 
@@ -114,7 +114,7 @@ Here admissible is precisely the four finite rows of §1 (including 0/1). Also p
 3. Normalize the factors, respecting the D=1 and odd single-factor exceptions. Construct witness roads using §4 periodic sequences, confirm their pivot shapes and their actual lawful meeting lists.
 4. Combine into the single theorem. Verify D=4 as a regression against the already accepted complete_answer. Independently check real-limit bridge in arbitrary D if desired; the written proof is in the sixteen-door scope review.
 
-For the bridge, the integer recurrence pos(n+1)=2 pos(n)+d(n+1) gives x=lim pos(n)/2^n. Equal limits bound prefix differences by 2. Conversely the discrete bound at every depth shrinks to zero as 2/2^n. Coordinate-wise this gives equality of vector limits. This is written for arbitrary D, rather than newly machine-checked here.
+For the bridge, the integer recurrence pos(n+1)=2 pos(n)+d(n+1) gives x=lim pos(n)/2^n. Equal limits bound prefix differences by 2. Conversely the discrete bound at every depth shrinks to zero as 2/2^n. Coordinate-wise this gives equality of vector limits. This was the written bridge; Claude has since checked it in Rocq (see the formal verification review).
 
 ## 7. Reproduction and scope
 
@@ -122,4 +122,4 @@ Run `python3 check.py`; the saved `check.log` captures the executed results. The
 
 Credit: the gardener asked why three never occur in the square. Claude explained the square and supplied formal square, sixteen-door and centre work. ChatGPT found the exactly-three cube example, the cube and sixteen-door classifications, the earlier general product rule, and now the minimum-dimension and binary recognition theorem. The underlying signed-binary expansion fact is standard; no novelty claim has been established.
 
-The proof and arithmetic tests belong to the existing public research model. The earlier product law and private proof archives remain unchanged. No Lean or Rocq executable was available in this session, so no arbitrary-dimension formal verification has been performed yet.
+The proof and arithmetic tests belong to the existing public research model. The earlier product law and private proof archives remain unchanged. The original arithmetic-check session did not run Lean or Rocq. The subsequent formal proof and its audit are documented separately in the formal verification review.
