@@ -9,7 +9,8 @@ window.GARDEN={
   "counted": "Counted or measured by computer on a finite set. Not a claim beyond that set.",
   "tested, not proved": "Worked out by an AI and tested by computer. No proof.",
   "published": "Known from published mathematics or physics.",
-  "machine-checked (Lean only)": "A proof in Lean 4, with no corresponding Rocq proof recorded. Read the stated scope and any separate written bridge; no human mathematical review."
+  "machine-checked (Lean only)": "A proof in Lean 4, with no corresponding Rocq proof recorded. Read the stated scope and any separate written bridge; no human mathematical review.",
+  "machine-checked (Rocq only)": "A proof in Rocq (Coq); not a claim that the same theorem was checked in Lean. No human mathematical review."
  },
  "links": [
   {
@@ -2115,10 +2116,10 @@ window.GARDEN={
    "icon": "◇",
    "title": "The arithmetic of endless roads",
    "tagline": "How many roads can meet in any dimension?",
-   "status": "Written proof, exact examples; awaiting human and formal review",
+   "status": "Open spectrum machine-checked in Lean; real-point bridge machine-checked in Rocq; fixed-frame and binary recognition remain written proofs.",
    "body": "A square has four corners, a cube eight, and a D-dimensional hypercube has 2ᴰ. An endless road is a sequence of corners with no letter repeated immediately. In the open half-contraction model, the sign of every coordinate alternates with the frame. Binary spellings can meet, but the no-repeat rule removes some of them. This branch gives a general count of the roads that survive.",
    "question": "Which arithmetic restrictions survive when we leave the hypercube for other geometries?",
-   "note": "A new mathematical comparison, not a replacement for the four-letter garden. No novelty claim, no human review or proof-assistant verification of this theorem. The 22-door spectrum and compatibility with non-crossing spheres remain open.",
+   "note": "A mathematical comparison, not a replacement for the four-letter garden. No novelty claim or human review. The 22-door spectrum and compatibility with non-crossing spheres remain open.",
    "founding": false,
    "about_formulas": "These formulas concern the specified sign-vector hypercube at K = 1/2. All counts are positive multiplicities unless explicitly noted. A closed first door can be included; it does not change the spectrum across all points.",
    "formulas": [
@@ -2144,7 +2145,7 @@ window.GARDEN={
      "id": "hypercube.open",
      "name": "The open multiplicity formula",
      "formula": "M = 2ᶜ (2ʳ − e)(2ˢ − f)",
-     "plain": "Let a be the earliest pivot. r coordinates pivot at a, s at a+1, and c later. The no-repeat rule removes at most one combination in each of the first two groups (e,f = 0 or 1). These disjoint choices multiply.",
+     "plain": "Let a be the earliest pivot. r coordinates pivot at a, s at a+1, and c later. The no-repeat rule removes at most one combination in each of the first two groups (e,f = 0 or 1). These disjoint choices multiply. The existential product law for the count is now machine-checked in Lean as product_law; the original explicit pivot-group explanation is preserved here.",
      "evidence": "written proof",
      "source": "ChatGPT and Claude, Beyond Four Doors, 28 December 2026",
      "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/hypercube-multiplicity/README.md"
@@ -2153,7 +2154,7 @@ window.GARDEN={
      "id": "hypercube.conditions",
      "name": "Which parameters are allowed?",
      "formula": "k = r+s+c ≤ D; r ≥ 1; s,c ≥ 0; e,f ∈ {0,1}",
-     "plain": "Include M=1. If s=0 then f=0 for positive M; exclude k=D=r. When k=D, c=0 and s>0, f must be 1. Earlier fixed failures can give M=0. The written proof includes both necessity and realization.",
+     "plain": "Include M=1. If s=0 then f=0 for positive M; exclude k=D=r. When k=D, c=0 and s>0, f must be 1. Earlier fixed failures can give M=0. The written proof includes both necessity and realization. The equivalent compact admissibility conditions for the open spectrum are checked in Lean (law, complete_law_any_door).",
      "evidence": "written proof",
      "source": "ChatGPT and Claude, Beyond Four Doors, 28 December 2026",
      "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/hypercube-multiplicity/README.md"
@@ -2180,10 +2181,10 @@ window.GARDEN={
      "id": "hypercube.spectra",
      "name": "Multiplicity spectra",
      "formula": "D=2: 1,2,4   |   D=3: 1,2,3,4,6,8   |   D=4: 1,2,3,4,6,7,8,9,12,14,16",
-     "plain": "These are the complete positive spectra for the open hypercube model. Fixed-frame counts for D=2,3,4 are respectively {1,2}, {1,2,3,4}, {1,2,3,4,6,7,8}. The reference contains exact witness points and runnable code.",
-     "evidence": "written proof",
-     "source": "ChatGPT and Claude, Beyond Four Doors, 28 December 2026",
-     "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/hypercube-multiplicity/README.md"
+     "plain": "The displayed positive spectra in the alternating-frame model are now checked in Lean (square_answer, cube_answer, four_answer include zero as well). The fixed-frame comparison has separate written evidence.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "ChatGPT and Claude, Beyond Four Doors; Claude, HypercubeLaw.lean: square_answer, cube_answer, four_answer",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/general-hypercube/formal-review.md"
     },
     {
      "id": "hypercube.mersenne",
@@ -2220,15 +2221,15 @@ window.GARDEN={
    "icon": "✧",
    "title": "Sixteen doors, checked in Lean",
    "tagline": "The complete open four-dimensional spectrum.",
-   "status": "Lean-only formal proof of the discrete model; real-limit bridge is written proof.",
-   "body": "In the sixteen-corner open hypercube, the number of lawful endless roads at a point is one of twelve counts, including zero. Claude checked this case in Lean. Every count occurs when all first doors are open. The upper restriction also holds when any one first door is closed. This confirms the four-dimensional line of our earlier written spectrum, not the general formula.",
-   "question": "Can the general dimension formula and the fixed-frame comparison be formally proved next?",
+   "status": "Lean-only discrete theorem; higher-dimensional real-limit bridge separately checked in Rocq.",
+   "body": "In the sixteen-corner open hypercube, the number of lawful endless roads at a point is one of twelve counts, including zero. Claude checked this case in Lean. Every count occurs when all first doors are open. The upper restriction also holds when any one first door is closed. This confirms the four-dimensional line of our earlier written spectrum, not the general formula. A later all-dimensional theorem proves the general formula and completeness for every optional first-door closure.",
+   "question": "Can the fixed-frame comparison and the novel binary recognition step be formally checked next?",
    "formulas": [
     {
      "id": "sixteen.bound",
      "name": "Every possible count belongs to the list",
      "formula": "M ∈ {0, 1, 2, 3, 4, 6, 7, 8, 9, 12, 14, 16}",
-     "plain": "For every reference road and optional closed first door, the count belongs to the list. In particular 5, 10, 11, 13 and 15 are impossible in dimension four. The discrete meeting predicate is checked in Lean; the bridge to equal real limits is written.",
+     "plain": "For every reference road and optional closed first door, the count belongs to the list. In particular 5, 10, 11, 13 and 15 are impossible in dimension four. The discrete meeting predicate is checked in Lean; the bridge to equal real limits is now separately checked in Rocq.",
      "evidence": "machine-checked (Lean only)",
      "source": "Claude, SixteenDoors.lean: sixteen_doors, impossible, exactly_unique; statement reviewed by ChatGPT",
      "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/sixteen-doors/README.md"
@@ -2237,7 +2238,7 @@ window.GARDEN={
      "id": "sixteen.complete",
      "name": "Every listed count is attainable",
      "formula": "{M(p) : p ∈ [−1,1]⁴} = {0, 1, 2, 3, 4, 6, 7, 8, 9, 12, 14, 16}",
-     "plain": "All first doors open. Zero describes an unreachable point, not a lawful road. Lean proves the count for explicit reference roads; the real-limit interpretation is the written bridge. The same completeness for an arbitrary closed first door is not asserted by complete_answer.",
+     "plain": "All first doors open. Zero describes an unreachable point, not a lawful road. Lean proves the count for explicit reference roads; the real-limit interpretation is the separately Rocq-checked bridge. The same completeness for an arbitrary closed first door is not asserted by complete_answer. The later general_spectrum proves completeness for every optional closure.",
      "evidence": "machine-checked (Lean only)",
      "source": "Claude, SixteenDoors.lean: complete_answer; exact witnesses independently counted by ChatGPT",
      "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/sixteen-doors/README.md"
@@ -2252,7 +2253,7 @@ window.GARDEN={
    "icon": "○",
    "title": "The empty centre",
    "tagline": "No lawful endless road arrives at zero in the open corner model.",
-   "status": "Discrete theorem checked in Lean for arbitrary dimension; real-limit bridge is written proof.",
+   "status": "Discrete theorem checked in Lean for arbitrary dimension; real-limit bridge separately checked in Rocq.",
    "body": "Every coordinate of the centre must have signed binary spelling +−−−… or −+++…. Both spellings flip between the first two steps. The open frame flips too, so all raw door signs repeat, and the inherited closed-door rule forbids the road. This is a result for the open 2^D-corner model at K=1/2, not an assertion about arbitrary door sets, folded geometry or finite home addresses.",
    "question": "Which other direction sets or frame rules leave the centre unreachable?",
    "formulas": [
@@ -2269,10 +2270,10 @@ window.GARDEN={
      "id": "centre.bridge",
      "name": "Integer meeting equals real-limit meeting",
      "formula": "(∀ i,n: |Pᵢ(n) − Qᵢ(n)| ≤ 2) ⇔ lim P(n)/2ⁿ = lim Q(n)/2ⁿ",
-     "plain": "Equality of limits bounds the difference of two prefix tails by two integer units; conversely a bound of two at every depth becomes 2/2ⁿ after scaling, which tends to zero. The real bridge was formally checked for the earlier square in Rocq, not again in higher dimensions.",
-     "evidence": "written proof",
-     "source": "ChatGPT, higher-dimensional real-limit bridge; Claude's discrete definition meet and recurrence pos",
-     "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/sixteen-doors/README.md"
+     "plain": "Rocq proves meet_is_same_point for arbitrary finite D: if the two roads converge, the integer difference bound is equivalent to equality in all coordinates. every_road_arrives proves convergence and every_point_is_reached gives an unrestricted reference road for each cube point. Lean and Rocq definitions were matched by inspection and finite tests, not a formal cross-system equivalence.",
+     "evidence": "machine-checked (Rocq only)",
+     "source": "ChatGPT's geometric argument; Claude, SamePlace.v: meet_is_same_point, every_road_arrives, every_point_is_reached; reviewed by ChatGPT",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/general-hypercube/formal-review.md"
     }
    ],
    "founding": false
@@ -2284,9 +2285,9 @@ window.GARDEN={
    "icon": "✧",
    "title": "The Hypercube Multiplicity Theorem",
    "tagline": "The binary digits tell us which multiplicities exist and in which dimension.",
-   "status": "Written theorem, constructive witnesses and exact independent tests; general Lean/Rocq verification pending.",
+   "status": "All-dimensional discrete spectrum checked in Lean; real-point bridge checked separately in Rocq. Binary recognition and δ as a single function remain written proofs.",
    "body": "In the alternating-frame 2^D-corner model with shrink ratio 1/2, the earliest binary pivot and the next step contribute two disjoint restrictions. Every positive multiplicity is a power of two times at most two nontrivial Mersenne factors. The new theorem gives the exact minimum dimension and proves the same spectrum for every optional closed first door. The earlier fixed-frame and 22-door models are separate.",
-   "question": "Can the two independent finite choice filters and constructive witnesses be checked in Lean for arbitrary dimension?",
+   "question": "Can the binary recognition and uniqueness of the factor representation be machine-checked next?",
    "try": [
     "proof-map.html#general-theorem",
     "Walk to the theorem"
@@ -2296,16 +2297,16 @@ window.GARDEN={
      "id": "general.spectrum",
      "name": "The single classification",
      "formula": "M = 0, 1, 2^p, 2^p(2^r−1), or 2^p(2^r−1)(2^s−1)",
-     "plain": "For the alternating-frame corner model only; r,s≥2, p≥0. No other positive form can occur. The minimum-dimension conditions on the next card are necessary and sufficient.",
-     "evidence": "written proof",
-     "source": "ChatGPT, The Hypercube Multiplicity Theorem, 28 December 2026; builds on joint work with Claude and the gardener",
-     "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/general-hypercube/README.md"
+     "plain": "For D≥1 in the alternating-frame corner model, general_spectrum proves the equivalence, with natural-number exponents r,s≥2, p≥0 (r≤s without loss of generality), p≥1 in the pure-power row. The exact dimension thresholds are in admissible. Every reference place has a finite count. Binary recognition and factor uniqueness remain written proofs.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "ChatGPT's theorem; Claude, HypercubeLaw.lean: admissible, general_spectrum, general_bound, general_realize, every_place_counts; reviewed by ChatGPT",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/general-hypercube/formal-review.md"
     },
     {
      "id": "general.dimension",
      "name": "Minimum dimension",
      "formula": "δ(0)=δ(1)=1; δ(2^p)=max(2,p) (p≥1); δ(2^p(2^r−1))=r+max(p,1); δ(2^p(2^r−1)(2^s−1))=p+r+s",
-     "plain": "Every admitted number occurs precisely in dimensions D≥δ(M). Each nontrivial factor group needs its own coordinates; the single odd group needs one extra coordinate when p=0. These are exact first dimensions, not estimates.",
+     "plain": "The dimension thresholds for each existential row are machine-checked in Lean as admissible and general_spectrum. This card additionally treats δ as a single arithmetic function of the integer M, using uniqueness of the factor representation; that step is still a written proof.",
      "evidence": "written proof",
      "source": "ChatGPT, The Hypercube Multiplicity Theorem, 28 December 2026; builds on joint work with Claude and the gardener",
      "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/general-hypercube/README.md"
@@ -2314,16 +2315,16 @@ window.GARDEN={
      "id": "general.closed",
      "name": "Closing one first door leaves the spectrum unchanged",
      "formula": "{M_D,h(x)} = {M_D,none(x)}",
-     "plain": "For every individual optional closed corner h. The pointwise number may change; the set of possible counts across all points does not. The proof constructs witnesses with a common first door and reflects one coordinate if needed.",
-     "evidence": "written proof",
-     "source": "ChatGPT, The Hypercube Multiplicity Theorem, 28 December 2026; builds on joint work with Claude and the gardener",
-     "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/general-hypercube/README.md"
+     "plain": "For each optional closed first corner h and D≥1, the set of possible counts equals the all-open spectrum; the count at an individual point need not stay the same. Lean proves realization using common-first-door witnesses, reflection and complete_law_any_door.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "ChatGPT's statement; Claude, HypercubeLaw.lean: complete_law_any_door, close_any, general_spectrum",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/general-hypercube/formal-review.md"
     },
     {
      "id": "general.binary",
      "name": "Recognise admissible numbers from bits",
      "formula": "M=2^p u (u odd); u≡3 mod 4: u+1=2^r; u≡1 mod 4, u>1: 2^bitlength(u)+1−u=2^r+2^s",
-     "plain": "If u=1 use the power-of-two case. For the two-factor case the two set-bit positions must sum to bitlength(u), or a single bit at t encodes r=s=t−1 and 2(t−1)=bitlength(u). Require r,s≥2. This determines the minimum dimension without factor search.",
+     "plain": "If u=1 use the power-of-two case. For the two-factor case the two set-bit positions must sum to bitlength(u), or a single bit at t encodes r=s=t−1 and 2(t−1)=bitlength(u). Require r,s≥2. This determines the minimum dimension without factor search. Binary recognition and factor uniqueness remain written proofs, not part of the Lean verification.",
      "evidence": "written proof",
      "source": "ChatGPT, The Hypercube Multiplicity Theorem, 28 December 2026; builds on joint work with Claude and the gardener",
      "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/general-hypercube/README.md"
