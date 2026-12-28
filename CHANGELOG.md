@@ -2,6 +2,10 @@
 
 Newest first. Lines are added and never removed.
 
+## 28 December 2026, the Garden of Proofs
+
+- Planted a new child of The road home and added a nested proof map with 19 records, 54 existing formula cards and 20 curated reading dependencies. Exact addresses use the existing letters.js arithmetic; no proof status or geometry changed. Added an experiment proposal contrasting flat, graph and nested organization.
+
 ## 28 December 2026, the arithmetic of endless roads
 
 - Opened Beyond four doors and planted The arithmetic of endless roads beneath it. Eight new formula cards give the hypercube model, the open and fixed-frame product rules, conditions, exact cube witness, spectra and Mersenne consequence. New written proof reference with runnable code; no novelty claim or formal verification. Square and all old formulas preserved.
