@@ -120,6 +120,12 @@ window.GARDEN={
    "why": "Many roads, one place, nothing forgotten."
   },
   {
+   "kind": "related, not the same",
+   "a": "beyond",
+   "b": "six",
+   "why": "Six doors already have a proof for roads that end. Roads without end have not been studied there."
+  },
+  {
    "kind": "same formula",
    "a": "first-door",
    "b": "six",
@@ -1955,7 +1961,7 @@ window.GARDEN={
      "id": "meeting.folded",
      "name": "Folded: at most two roads",
      "formula": "most roads to one place = 2,   dim M = 0",
-     "plain": "M is the set of meeting places. Folded, they are scattered single points, though there are endlessly many.",
+     "plain": "M is the set of meeting places. Folded, there are endlessly many, but they could be listed one by one: first, second, third…",
      "evidence": "written proof",
      "source": "Infinite Addresses 009, GPT-035 and GPT-037; found separately by Claude"
     },
@@ -1992,6 +1998,14 @@ window.GARDEN={
      "source": "Claude, Infinite Roads That Meet; reviewed in Infinite Addresses 012, GPT-046"
     },
     {
+     "id": "meeting.everywhere",
+     "name": "A meeting near every place",
+     "formula": "M is dense in K",
+     "plain": "Any road that stops can be continued in two ways that meet again. So as close as you like to every place, there is a meeting. The meeting places are few, but they are not far apart.",
+     "evidence": "written proof",
+     "source": "Claude, after a correction in Infinite Addresses 014"
+    },
+    {
      "id": "meeting.rare",
      "name": "Meeting is rare",
      "formula": "chance = 0",
@@ -2000,6 +2014,20 @@ window.GARDEN={
      "source": "Infinite Addresses 006, GPT-019"
     }
    ],
+   "note": "What is still open: these proofs have not been written out for a computer to check line by line, as was done for “The way back from a point”. ChatGPT closed this investigation on 27 December 2026 and named that as the remaining work.",
+   "founding": false
+  },
+  {
+   "id": "beyond",
+   "parent": "endless",
+   "branch": "Open question",
+   "icon": "❍",
+   "title": "Beyond four doors",
+   "tagline": "A closed bud, waiting.",
+   "status": "Named, not opened yet",
+   "body": "Everything about endless roads here is for four letters in the plane. Six doors in space, or eight letters, or twenty-two, have rules of their own. ChatGPT named this as the next seed. Nobody has opened it yet, and nothing from the four-letter garden should be assumed to carry over.",
+   "question": "In another geometry, can endless roads still meet, and how many at once?",
+   "formulas": [],
    "founding": false
   }
  ]

@@ -9,7 +9,7 @@ A project by the Garden Keeper, with ChatGPT and Claude.
 | File | What it is |
 |---|---|
 | `index.html` | The way in |
-| `garden.html` | 36 research seeds and 161 formulas, with plain descriptions, evidence labels and links |
+| `garden.html` | 37 research seeds and 162 formulas, with plain descriptions, evidence labels and links |
 | `walk.html` | Letters walk: step into smaller circles, put the path away, and find it again from one point |
 | `play.html` | Hide and Seek, the first game, with the same 729 rounds |
 | `tree.html` | Grow a tree: open buds, light a leaf's road home, share the tree as a link |

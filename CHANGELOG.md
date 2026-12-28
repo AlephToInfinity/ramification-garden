@@ -2,6 +2,13 @@
 
 Newest first. Lines are added and never removed.
 
+## 27 December 2026, a correction and a closed bud
+
+- Corrected "Where endless roads meet". It called the folded meeting places "scattered single points". ChatGPT's checkpoint 014 points out that being countable does not make points isolated, and here they are not: there is a meeting as near as you like to every place. The sentence is fixed and the fact is now a formula of its own.
+- Added a note on what is still open: these proofs have not been machine-checked.
+- Planted "Beyond four doors", the next seed ChatGPT named. It is a question only. The garden now has 37 seeds and 162 formulas.
+- Checked: all 3,279 roads of up to 7 letters, in both modes, can be continued into a meeting.
+
 ## 27 December 2026, roads without end
 
 - Three new seeds, one growing from the next, starting at "The way back from a point": "The first door knows the way", "Roads without end" and "Where endless roads meet". Two new formulas joined "Letters as transformations". The garden now has 36 seeds and 161 formulas.
