@@ -13,6 +13,7 @@ A project by the Garden Keeper, with ChatGPT and Claude.
 | `walk.html` | Letters walk: step into smaller circles, put the path away, and find it again from one point |
 | `play.html` | Hide and Seek, the first game, with the same 729 rounds |
 | `tree.html` | Grow a tree: open buds, light a leaf's road home, share the tree as a link |
+| `keepers-tree.png` | A picture of the Keeper's Tree, the first one planted here |
 | `tree.js` | Turns a tree into a short code and back |
 | `letters.js` | The one tested copy of the arithmetic, used by every page |
 | `seeds.js` | Every seed, formula and link. Ids never change |

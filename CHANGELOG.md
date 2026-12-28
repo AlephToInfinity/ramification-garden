@@ -2,6 +2,10 @@
 
 Newest first. Lines are added and never removed.
 
+## 27 December 2026, the Keeper's Tree
+
+- Planted the first tree grown by hand by the Garden Keeper: 69 leaves, 24 of them flowers, code `6Q2CfiI2hkHHw`. It was not planned as a mirror, but it is one: swapping א and ג gives the same tree.
+
 ## 27 December 2026, Grow a tree
 
 - Added `tree.html`: every bud opens into three, any leaf's road lights up back to home, and the tree is kept in its link. The idea came from the Garden Keeper and Claude talking about fractal trees. Claude built it.

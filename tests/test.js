@@ -15,3 +15,5 @@ const G=require('../tree.js'),same=(a,b)=>a.size===b.size&&[...a].every(x=>b.has
 for(let i=0;i<3000;i++){const o=new Set(['']);let q=G.doors('');while(q.length){const w=q.shift();if(w.length<G.DEPTH&&Math.random()<(i%10)/9){o.add(w);q.push(...G.doors(w))}}const c=G.encodeTree(o),b=G.decodeTree(c);trees++;if(!b||!same(o,b))off++;const id=[...o].sort().join();if(codes.has(c)&&codes.get(c)!==id)off++;codes.set(c,id)}
 const full=new Set();(function f(w){if(w.length>=G.DEPTH)return;full.add(w);G.doors(w).forEach(f)})('');const tips=[...full].flatMap(G.doors).filter(w=>!full.has(w));
 console.log('random trees',trees,'different',codes.size,'wrong',off,'| full tree: leaves',tips.length,'code length',G.encodeTree(full).length,'| junk refused',G.decodeTree('!!')===null&&G.decodeTree(G.encodeTree(full)+'B')===null);
+const K=G.decodeTree('6Q2CfiI2hkHHw'),mir=w=>[...w].map(c=>({'א':'ג','ג':'א'})[c]||c).join(''),leaves=[...K].flatMap(G.doors).filter(w=>!K.has(w));
+console.log("the Keeper's Tree: leaves",leaves.length,'flowers',leaves.filter(w=>w.length===6).length,'mirror',same(K,new Set([...K].map(mir))));
