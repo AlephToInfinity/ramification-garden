@@ -5,7 +5,7 @@
 <meta name="description" content="A playable geometry walk. Tap Hebrew letters standing at the doors of a circle to step into smaller and smaller circles, put the path away, then watch the page rebuild the whole road home from one exact point. Dark green garden look with gold paths. Also lets you test your own points and compare exact with rounded numbers. A maths toy, fractal address explorer, prototype.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=8961df34">
 </head><body>
 <nav id="nav" aria-label="Garden"><div><a href="index.html">Home</a><a href="garden.html">Garden</a><a href="walk.html" aria-current=page>Walk</a><a href="play.html">Play</a><a href="tree.html">Tree</a></div></nav>
 <style>
@@ -70,7 +70,7 @@ label{font-weight:600;font-size:15px}input[type=text]{display:block;width:100%;m
 <p>Read more in the garden: <a href="garden.html#letters">Letters as transformations</a> and <a href="garden.html#decode">The way back from a point</a>.</p></section>
 
 <footer id="foot">The Ramification Garden<br>Everything keeps a road home.</footer>
-<script src="letters.js"></script><script>{
+<script src="letters.js?v=5ef97a8b"></script><script>{
 const $=i=>document.getElementById(i),A='אבגד',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let mode='open',word='',live=[],log=[],hidden=null,lit=null,whole=false,busy=false,found=null;

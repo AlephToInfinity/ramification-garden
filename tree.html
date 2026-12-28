@@ -5,7 +5,7 @@
 <meta name="description" content="Grow your own tree from four Hebrew letters. Every bud opens into three. Tap a leaf to light its road home, make the wind blow, and share your tree as a link.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=8961df34">
 </head><body>
 <nav id="nav" aria-label="Garden"><div><a href="index.html">Home</a><a href="garden.html">Garden</a><a href="walk.html">Walk</a><a href="play.html">Play</a><a href="tree.html" aria-current=page>Tree</a></div></nav>
 <style>#top{padding-block:16px 8px}#top p{color:var(--soft);margin-top:6px}#tree{display:block;width:100%;height:min(108vw,54vh,600px);min-height:320px;touch-action:manipulation;cursor:pointer}
@@ -22,7 +22,7 @@
 <section class="wrap"><h2>How it grows</h2><p>Home is the pale dot at the top of the trunk. Three of its doors are open. The fourth, ד, is closed at home, so we planted the trunk there.</p><p>Each branch is one letter, and you can't use the same letter twice in a row. That leaves three choices at every bud, so a tree six letters tall has up to 729 leaves. Those are the same 729 roads as <a href="play.html">Hide and Seek</a>. Each leaf takes its colour from its last letter.</p><p>The tree shape is bent to look like a tree. “Exact shape” shows where the letters really land when the circles are open, turned so the trunk points down.</p></section>
 <section class="wrap"><h2>How a leaf finds its way home</h2><p>When you tap a leaf, the page takes only its exact point and works out the letters from the last one back to the first. It isn't told which branches you grew. See <a href="garden.html#decode">The way back from a point</a>.</p></section>
 <footer id="foot">The Ramification Garden<br>Everything keeps a road home.</footer>
-<script src="letters.js"></script><script src="tree.js"></script><script>{
+<script src="letters.js?v=5ef97a8b"></script><script src="tree.js?v=9d4f6972"></script><script>{
 const $=i=>document.getElementById(i),cv=$('tree'),cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const HUE={'א':'#e0ba6c','ב':'#c3dbb0','ג':'#e3a3ae','ד':'#a9cfe0'};
 let open=new Set(['']),born=new Map(),past=[],mode='grow',t=0,goalT=0,gust=0,lit=null,litAt=0,raf=0,last=0,tips=[],W=0,H=0;

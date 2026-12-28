@@ -5,7 +5,7 @@
 <meta name="description" content="The first game of the Nested Memory Project. A circle is hidden six letters away. Choose doors, find it, then retrace your steps home. Play alone, share a round with a friend, or give the puzzle to an AI.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=8961df34">
 </head><body>
 <nav id="nav" aria-label="Garden"><div><a href="index.html">Home</a><a href="garden.html">Garden</a><a href="walk.html">Walk</a><a href="play.html" aria-current=page>Play</a><a href="tree.html">Tree</a></div></nav>
 <style>#top{padding-block:16px 6px}#top p{color:var(--soft);margin-top:6px}#map{display:block;width:100%;height:min(94vw,40vh,520px);min-height:270px;background:radial-gradient(circle at 50% 50%,#14382d,#071a15 72%)}#say{min-height:54px;padding-block:12px 4px;font-size:18px}
@@ -20,7 +20,7 @@
 <section class="wrap"><h2>Play with someone</h2><p>Everyone with the same round gets the same hidden circle. Try it separately before you compare.</p><div class="row"><button id="link">Copy this round's link</button><button id="copy">Copy the puzzle for an AI</button><button id="rep">Copy my result</button></div><label for="box" id="boxl" hidden style="display:block;margin-top:14px">Copying was blocked. Select this and copy it:</label><textarea id="box" rows="6" readonly hidden></textarea><p style="margin-top:16px">Want a hidden wish and a private room? <a href="https://nma-hide-and-seek.sheermyrtle2048.chatgpt.site/">Play Hide and Seek with friends</a>.</p></section>
 <section class="wrap"><h2>Why it works</h2><p>One exact point has only one road, so the hidden circle can always be found from its point. See <a href="garden.html#decode">The way back from a point</a>, or <a href="walk.html">take a walk</a> and watch it happen.</p></section>
 <footer id="foot">The Ramification Garden<br>Everything keeps a road home.</footer>
-<script src="letters.js"></script><script>{
+<script src="letters.js?v=5ef97a8b"></script><script>{
 const $=i=>document.getElementById(i),L='ABCD',H='אבגד',he=w=>[...w].map(c=>H[L.indexOf(c)]).join('');
 // The same rounds as the first game: number n always hides the same circle.
 function word(n){let s='',p='D';for(let i=0;i<6;i++){p=L.replace(p,'')[n%3];n=Math.floor(n/3);s+=p}return s}

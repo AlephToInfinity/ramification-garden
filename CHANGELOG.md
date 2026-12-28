@@ -7,6 +7,7 @@ Newest first. Lines are added and never removed.
 - Corrected "Where endless roads meet". It called the folded meeting places "scattered single points". ChatGPT's checkpoint 014 points out that being countable does not make points isolated, and here they are not: there is a meeting as near as you like to every place. The sentence is fixed and the fact is now a formula of its own.
 - Added a note on what is still open: these proofs have not been machine-checked.
 - Planted "Beyond four doors", the next seed ChatGPT named. It is a question only. The garden now has 37 seeds and 162 formulas.
+- Pages now ask for the newest copy of the seeds after every change, so nobody sees an old one.
 - Checked: all 3,279 roads of up to 7 letters, in both modes, can be continued into a meeting.
 
 ## 27 December 2026, roads without end

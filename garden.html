@@ -5,7 +5,7 @@
 <meta name="description" content="A searchable garden of research seeds about geometry and memory. Each seed shows its question, its formulas in plain words, how certain each one is, what it links to and its road home.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=8961df34">
 </head><body>
 <nav id="nav" aria-label="Garden"><div><a href="index.html">Home</a><a href="garden.html" aria-current=page>Garden</a><a href="walk.html">Walk</a><a href="play.html">Play</a><a href="tree.html">Tree</a></div></nav>
 <style>main{padding-top:24px}#lead{margin:8px 0 16px;color:var(--soft)}#find{margin-bottom:12px}#fil{margin-bottom:18px}#fil button{min-height:44px;padding:8px 14px;font-size:16px}
@@ -18,7 +18,7 @@
 <main class="wrap"><div id="list"><h1>The research seeds</h1><p id="lead">Every seed keeps its parent. Open one to see its question, its formulas and its road home.</p><input type="search" id="find" placeholder="Search seeds and formulas" aria-label="Search seeds and formulas"><div class="row" id="fil" role="group" aria-label="Filter"></div><div id="grid"></div><p id="none" class="soft" hidden>Nothing here by that name yet.</p></div><article id="seed" hidden></article>
 <details><summary>How sure are we? What the labels mean</summary><dl id="ev"></dl></details></main>
 <footer id="foot">The Ramification Garden<br>Everything keeps a road home.</footer>
-<script src="letters.js"></script><script src="seeds.js"></script><script>{
+<script src="letters.js?v=5ef97a8b"></script><script src="seeds.js?v=970595c3"></script><script>{
 const G=window.GARDEN,$=i=>document.getElementById(i),by=Object.fromEntries(G.seeds.map(s=>[s.id,s])),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const branches=['All','Foundation','Geometry','Experiments','Perspectives','Play','Open question'];let br='All';
 $('ev').innerHTML=Object.entries(G.evidence).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
