@@ -160,7 +160,7 @@ window.PROOF_NODES=[
     "requires": [
       "binary"
     ],
-    "note": "Independent higher-dimensional model, K=1/2. The four-dimensional open spectrum and all-dimensional empty centre have Lean proofs of the discrete model; the general product law remains written."
+    "note": "Independent K=1/2 corner model. General open spectrum and discrete empty centre checked in Lean; higher-dimensional real-limit bridge checked in Rocq separately. Fixed-frame and binary recognition remain written."
   },
   {
     "id": "cube-model",
@@ -187,7 +187,7 @@ window.PROOF_NODES=[
     "requires": [
       "cube-model"
     ],
-    "note": "Written proof, including admissibility and realization conditions. Lean and Rocq pending."
+    "note": "Original written pointwise product law; the equivalent existential count law and exact allowed open spectrum are now machine-checked in Lean. The fixed-frame product remains written."
   },
   {
     "id": "spectra",
@@ -201,7 +201,7 @@ window.PROOF_NODES=[
     "requires": [
       "products"
     ],
-    "note": "The original general spectra remain written proofs. The specific dimension-four open result now has a separately indexed Lean proof; cube and fixed-frame lists remain written."
+    "note": "Open spectra in dimensions 2, 3 and 4 are machine-checked in Lean; fixed-frame lists and mixed-model claims remain written. The new general theorem also checks every positive dimension."
   },
   {
     "id": "memory",
@@ -265,7 +265,7 @@ window.PROOF_NODES=[
     "requires": [
       "cube-model"
     ],
-    "note": "Lean proves the discrete empty-centre theorem for arbitrary dimension. The higher-dimensional real-limit bridge is a separate written proof. No sphere or finite-address claim."
+    "note": "Lean proves the discrete empty-centre theorem for arbitrary dimension. Rocq separately checks the higher-dimensional real-limit bridge. No formal cross-system equivalence, sphere or finite-address claim."
   },
   {
     "id": "sixteen-formal",
@@ -279,7 +279,7 @@ window.PROOF_NODES=[
       "cube-model",
       "empty-centre"
     ],
-    "note": "Lean-only discrete result, checked for arbitrary optional first-door closure as a bound; completeness is for all first doors open. The general product law is not needed as a formal dependency."
+    "note": "Lean-only discrete finite-table result: optional closure bound, completeness all-open. The later general theorem checks completeness for any closure; the real bridge is separately checked in Rocq."
   },
   {
     "id": "general-theorem",
@@ -294,6 +294,6 @@ window.PROOF_NODES=[
     "requires": [
       "products"
     ],
-    "note": "Written proof: complete spectrum and minimum dimension for every D≥1 and any optional closed first corner. Direct binary recognition and constructive witnesses. Exact arithmetic checks, not yet an arbitrary-dimensional Lean/Rocq proof."
+    "note": "Lean: general_spectrum, general_bound and general_realize for every D≥1 and optional closed first corner. Rocq: separate real-point bridge. Binary recognition and δ as a single function remain written."
   }
 ];
