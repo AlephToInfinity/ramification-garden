@@ -1,0 +1,3 @@
+$ leanexport HypercubeLaw -- Cube.Law.general_spectrum Cube.Law.general_bound Cube.Law.general_realize Cube.Law.every_place_counts Cube.Law.complete_law_any_door Cube.Law.product_law Cube.Law.complete_law Cube.Law.never_five Cube.Law.never_twenty_seven Cube.Law.mersenne Cube.Law.three_iff Cube.Law.seven_iff Cube.Law.square_answer Cube.Law.cube_answer Cube.Law.four_answer Cube.Law.five_dimensions Cube.centre_is_empty > full.ndjson && wc -c full.ndjson
+22446559 full.ndjson
+[exit code 0]

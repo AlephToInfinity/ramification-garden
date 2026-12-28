@@ -1,0 +1,4 @@
+$ lean Table.lean > a.txt && coqc Table.v > b.txt && python3 -c "import re;f=lambda n:[int(x) for x in re.findall(r'-?\d+',open(n).read().split(':  list')[0].split(': list')[0])];a,b=f('a.txt'),f('b.txt');print(len(a),len(b));assert a==b and len(a)==2304;print('same')"
+2304 2304
+same
+[exit code 0]

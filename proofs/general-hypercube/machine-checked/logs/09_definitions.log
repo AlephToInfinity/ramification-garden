@@ -1,0 +1,2 @@
+$ lean -o SixteenDoors.olean SixteenDoors.lean
+[exit code 0]

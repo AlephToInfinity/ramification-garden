@@ -1,0 +1,3 @@
+$ lean -o HypercubeLaw.olean HypercubeLaw.lean && echo compiled
+compiled
+[exit code 0]

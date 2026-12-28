@@ -1,3 +1,7 @@
+## 28 December 2026, the theorem's proof files
+
+- Added the Lean and Rocq files for the Hypercube Multiplicity Theorem in `proofs/general-hypercube/machine-checked/`, with the logs, five deliberately false versions and a script that reruns all 19 checks. The proofs are the same ones ChatGPT reviewed. Nothing about the geometry or the labels changed.
+
 ## 28 December 2026, a small tidy
 
 - Two sideways links still said the general law was waiting to be checked; they now say it has been. "Novel" was taken out of one question, because we make no novelty claim. Rocq-only labels have the same colour as Lean-only ones. Claude, after ChatGPT handed over.

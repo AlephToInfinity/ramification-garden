@@ -1,0 +1,20 @@
+00_versions                  expected ok   exit 0   PASS
+08_base                      expected ok   exit 0   PASS
+09_definitions               expected ok   exit 0   PASS
+10_product_law               expected ok   exit 0   PASS
+11_axioms                    expected ok   exit 0   PASS
+12_no_shortcuts              expected fail exit 1   PASS
+13_export                    expected ok   exit 0   PASS
+14_leanchecker               expected ok   exit 0   PASS
+15_con_leche                 expected ok   exit 0   PASS
+16_con_ron                   expected ok   exit 0   PASS
+20_false_condition           expected fail exit 1   PASS
+21_false_five                expected fail exit 1   PASS
+22_false_seven               expected fail exit 1   PASS
+23_false_first_dimension     expected fail exit 1   PASS
+30_same_place_rocq           expected ok   exit 0   PASS
+31_no_shortcuts_rocq         expected fail exit 1   PASS
+32_coqchk                    expected ok   exit 0   PASS
+33_false_gap_of_one          expected fail exit 1   PASS
+40_same_positions            expected ok   exit 0   PASS
+ALL CHECKS AS EXPECTED

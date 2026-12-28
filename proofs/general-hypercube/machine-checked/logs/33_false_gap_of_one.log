@@ -1,0 +1,5 @@
+$ coqc -w -deprecated F4_gap_of_one.v
+File "./F4_gap_of_one.v", line 83, characters 118-128:
+Error: No such assumption.
+
+[exit code 1]

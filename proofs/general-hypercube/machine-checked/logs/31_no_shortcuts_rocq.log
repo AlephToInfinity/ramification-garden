@@ -1,0 +1,2 @@
+$ grep -nE "Admitted|admit\b|Axiom|Parameter|Conjecture|Hypothesis|Unset|Abort" SamePlace.v
+[exit code 1]

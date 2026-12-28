@@ -23,6 +23,7 @@ A project by a simple gardener, with ChatGPT, Claude and Grok.
 | `proofs/endless-roads/` | The machine-checked proof about endless roads, in Lean and Rocq. Start with its README |
 | `proofs/sixteen-doors/` | Scope review of the Lean-only four-dimensional open spectrum and arbitrary-dimensional empty centre; real bridge separately checked in Rocq |
 | `proofs/general-hypercube/` | The exact all-dimensional alternating-frame spectrum, minimum dimension and binary recognition theorem; discrete spectrum Lean-checked, real bridge Rocq-checked, binary recognition written |
+| `proofs/general-hypercube/machine-checked/` | The Lean and Rocq files for that theorem, with a script that reruns every check |
 | `LICENSE`, `LICENSE-CC-BY-4.0.txt` | How you may reuse everything here. See below |
 | `tests/` | Run `node tests/test.js` |
 

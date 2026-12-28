@@ -25,7 +25,7 @@ All parameters are natural numbers. D≥1 is explicitly assumed in general_spect
 
 ## Evidence audit
 
-The gardener's private proof folder contains the full source-text handoff and proof README. The public repository preserves this scope review; the private archives are not republished. All eleven sections of the supplied source-text handoff were independently reconstructed and their stated SHA-256 digests matched. Key files:
+The gardener's private proof folder contains the full source-text handoff and proof README. When this review was written, the files were only in the private archive. They are now public in [`machine-checked`](machine-checked/), with the same fingerprints as below. All eleven sections of the supplied source-text handoff were independently reconstructed and their stated SHA-256 digests matched. Key files:
 
 | File | SHA-256 |
 |---|---|

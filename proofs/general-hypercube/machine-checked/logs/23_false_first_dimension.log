@@ -1,0 +1,13 @@
+$ lean F5_seven_too_early.lean
+F5_seven_too_early.lean:670:103: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  a ≥ 2
+  a - b ≥ 0
+  a - b + c ≤ 0
+where
+ a := ↑r
+ b := ↑D
+ c := ↑p
+[exit code 1]

@@ -1,0 +1,137 @@
+$ lean F1_missing_condition.lean
+F1_missing_condition.lean:251:16: error: Tactic `apply` failed: could not unify the conclusion of `@fy_room`
+  num Kind.isA ?K + num Kind.isB ?K < ?D
+with the goal
+  num Kind.isA K + num Kind.isB K ≤ D
+
+Note: The full type of `@fy_room` is
+  ∀ {D : Nat} (K : Fin D → Kind), every Kind.fy K = false → num Kind.isA K + num Kind.isB K < D
+
+case neg.refine_2
+D : Nat
+K : Fin D → Kind
+v : ∀ (i : Fin D), (K i).valid = true
+i : Fin D
+h : (K i).isA = true
+b1 : ∀ (b : Bool), bn b ≤ 1
+z : ¬cnt K true true = 0
+f0 : bn (true && every Kind.fy K) = 0
+⊢ num Kind.isA K + num Kind.isB K ≤ D
+F1_missing_condition.lean:385:86: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  i ≥ 0
+  g ≥ 0
+  d ≥ 0
+  d + g ≥ 0
+  b ≥ 0
+  b + d + g ≤ 0
+  b + d + g - i ≤ -1
+  0 ≤ a ≤ 1
+where
+ a := ↑e
+ b := ↑s
+ d := ↑c
+ g := ↑m
+ i := ↑l.length
+F1_missing_condition.lean:398:30: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  b ≥ 1
+  b ≥ 1
+  b - d ≤ -1
+  0 ≤ a ≤ 1
+where
+ a := ↑e
+ b := ↑s
+ d := ↑l.length
+F1_missing_condition.lean:512:22: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  o ≤ 4
+  n ≤ 4
+  m ≤ 3
+  0 ≤ l ≤ 1
+  k ≥ 0
+  j ≥ 1
+  0 ≤ i ≤ 2
+  g ≥ 1
+  g - i + j ≤ 0
+  g - i + j + k ≤ 0
+  g + j ≥ 2
+where
+ g := ↑r
+ i := ↑D
+ j := ↑s
+ k := ↑c
+ l := ↑e
+ m := ↑2 ^ c
+ n := ↑2 ^ r
+ o := ↑2 ^ s
+F1_missing_condition.lean:526:22: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  o ≤ 8
+  n ≤ 8
+  m ≤ 7
+  0 ≤ l ≤ 1
+  k ≥ 0
+  j ≥ 1
+  0 ≤ i ≤ 3
+  g ≥ 1
+  g - i + j ≤ 0
+  g - i + j + k ≤ 0
+  g + j ≥ 3
+where
+ g := ↑r
+ i := ↑D
+ j := ↑s
+ k := ↑c
+ l := ↑e
+ m := ↑2 ^ c
+ n := ↑2 ^ r
+ o := ↑2 ^ s
+F1_missing_condition.lean:537:55: error: Application type mismatch: The argument
+  g
+has type
+  f = 0 → r + s < D
+but is expected to have type
+  f = 0 → r + s ≤ D
+in the application
+  And.intro g
+F1_missing_condition.lean:539:86: error: Application type mismatch: The argument
+  g
+has type
+  f = 0 → r + s ≤ D
+but is expected to have type
+  f = 0 → r + s < D
+in the application
+  ⟨d, g⟩
+F1_missing_condition.lean:639:91: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  d ≥ 0
+  b ≥ 0
+  b ≤ 1
+  a ≥ 1
+  a - b + d ≤ 0
+  a - b + d + e ≤ 0
+  a + d + e ≤ 1
+where
+ a := ↑r
+ b := ↑D
+ d := ↑s
+ e := ↑c
+F1_missing_condition.lean:651:90: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  d ≥ 0
+  d + e ≤ 1
+  b ≥ 0
+  a ≥ 2
+  a - b ≥ 0
+  a - b + d ≤ 0
+  a - b + d + e ≤ 0
+where
+ a := ↑r
+ b := ↑D
+ d := ↑s
+ e := ↑c
+[exit code 1]

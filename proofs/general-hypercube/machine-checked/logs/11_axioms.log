@@ -1,0 +1,51 @@
+$ lean AuditLaw.lean
+def Cube.law : Nat → Nat → Prop :=
+fun D k =>
+  ∃ r s c e f,
+    1 ≤ r ∧
+      r + s + c ≤ D ∧ e ≤ 1 ∧ f ≤ 1 ∧ (s = 0 → f = 0) ∧ (f = 0 → r + s < D) ∧ k = 2 ^ c * (2 ^ r - e) * (2 ^ s - f)
+@product_law : ∀ {D : Nat} (h : Option (Door D)) (w : Road D), ∃ k, exactly h w k ∧ (k = 0 ∨ k = 1 ∧ 1 ≤ D ∨ law D k)
+complete_law : ∀ (D k : Nat), (∃ w, exactly none w k) ↔ k = 0 ∨ k = 1 ∧ 1 ≤ D ∨ law D k
+def Cube.Law.admissible : Nat → Nat → Prop :=
+fun D M =>
+  M = 0 ∨
+    M = 1 ∨
+      (∃ p, 1 ≤ p ∧ M = 2 ^ p ∧ max 2 p ≤ D) ∨
+        (∃ p r, 2 ≤ r ∧ M = 2 ^ p * (2 ^ r - 1) ∧ r + max p 1 ≤ D) ∨
+          ∃ p r s, 2 ≤ r ∧ r ≤ s ∧ M = 2 ^ p * (2 ^ r - 1) * (2 ^ s - 1) ∧ p + r + s ≤ D
+@general_spectrum : ∀ {D : Nat}, 1 ≤ D → ∀ (h : Option (Door D)) (M : Nat), (∃ w, exactly h w M) ↔ admissible D M
+@general_bound : ∀ {D : Nat}, 1 ≤ D → ∀ (h : Option (Door D)) (w : Road D) (M : Nat), exactly h w M → admissible D M
+@general_realize : ∀ {D : Nat}, 1 ≤ D → ∀ (h : Option (Door D)) (M : Nat), admissible D M → ∃ w, exactly h w M
+@every_place_counts : ∀ {D : Nat} (h : Option (Door D)) (w : Road D), ∃ M, exactly h w M
+@complete_law_any_door : ∀ {D : Nat},
+  1 ≤ D → ∀ (h : Option (Door D)) (k : Nat), (∃ w, exactly h w k) ↔ k = 0 ∨ k = 1 ∨ law D k
+@never_five : ∀ {D : Nat} (h : Option (Door D)) (w : Road D), ¬exactly h w 5
+@never_twenty_seven : ∀ {D : Nat} (h : Option (Door D)) (w : Road D), ¬exactly h w 27
+@mersenne : ∀ {D n : Nat}, 1 ≤ n → n < D → ∃ w, exactly none w (2 ^ n - 1)
+three_iff : ∀ (D : Nat), (∃ w, exactly none w 3) ↔ 3 ≤ D
+seven_iff : ∀ (D : Nat), (∃ w, exactly none w 7) ↔ 4 ≤ D
+square_answer : ∀ (k : Nat), (∃ w, exactly none w k) ↔ k ∈ [0, 1, 2, 4]
+cube_answer : ∀ (k : Nat), (∃ w, exactly none w k) ↔ k ∈ [0, 1, 2, 3, 4, 6, 8]
+four_answer : ∀ (k : Nat), (∃ w, exactly none w k) ↔ k ∈ spectrum
+five_dimensions : ∀ (k : Nat),
+  (∃ w, exactly none w k) ↔ k ∈ [0, 1, 2, 3, 4, 6, 7, 8, 9, 12, 14, 15, 16, 18, 21, 24, 28, 30, 32]
+'Cube.Law.product_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube.Law.complete_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube.Law.general_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube.Law.every_place_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube.Law.never_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube.Law.never_twenty_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube.Law.three_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube.Law.seven_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube.Law.cube_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube.Law.four_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube.Law.five_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+[[0, 1],
+ [0, 1, 2, 4],
+ [0, 1, 2, 3, 4, 6, 8],
+ [0, 1, 2, 3, 4, 6, 7, 8, 9, 12, 14, 16],
+ [0, 1, 2, 3, 4, 6, 7, 8, 9, 12, 14, 15, 16, 18, 21, 24, 28, 30, 32],
+ [0, 1, 2, 3, 4, 6, 7, 8, 9, 12, 14, 15, 16, 18, 21, 24, 28, 30, 31, 32, 36, 42, 45, 48, 49, 56, 60, 62, 64],
+ [0, 1, 2, 3, 4, 6, 7, 8, 9, 12, 14, 15, 16, 18, 21, 24, 28, 30, 31, 32, 36, 42, 45, 48, 49, 56, 60, 62, 63, 64, 72, 84,
+  90, 93, 96, 98, 105, 112, 120, 124, 126, 128]]
+[exit code 0]
