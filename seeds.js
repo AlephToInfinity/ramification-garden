@@ -123,7 +123,7 @@ window.GARDEN={
    "kind": "related, not the same",
    "a": "beyond",
    "b": "six",
-   "why": "Six doors already have a proof for roads that end. Roads without end have not been studied there."
+   "why": "Six doors on three axes are a different geometry from eight cube corners. The half-contraction fixed-frame and alternating comparisons now have written infinite-road proofs; other spatial folding rules remain separate."
   },
   {
    "kind": "same formula",
@@ -148,6 +148,12 @@ window.GARDEN={
    "a": "meeting",
    "b": "twins",
    "why": "Different roads, one place, and a reason to keep both."
+  },
+  {
+   "kind": "related, not the same",
+   "a": "hypercube-multiplicity",
+   "b": "meeting",
+   "why": "The square's never-three theorem remains true. The eight-corner cube allows three, and the new product rule describes all hypercube dimensions."
   }
  ],
  "seeds": [
@@ -2046,12 +2052,100 @@ window.GARDEN={
    "branch": "Open question",
    "icon": "❍",
    "title": "Beyond four doors",
-   "tagline": "A closed bud, waiting.",
-   "status": "Named, not opened yet",
-   "body": "Everything about endless roads here is for four letters in the plane. Six doors in space, or eight letters, or twenty-two, have rules of their own. ChatGPT named this as the next seed. Nobody has opened it yet, and nothing from the four-letter garden should be assumed to carry over.",
+   "tagline": "Endless roads beyond the square.",
+   "status": "Opened: hypercube result has a written proof; other geometries remain open",
+   "body": "The original endless-road results concern four letters in the plane. The first new branch studies 2ᴰ cube corners with half-size steps and no immediate repeat. It has a written multiplicity proof; the six-axis comparison is distinct, and the twenty-two-door trial remains open. Nothing from one geometry is assumed to carry over to another.",
    "question": "In another geometry, can endless roads still meet, and how many at once?",
    "formulas": [],
    "founding": false
+  },
+  {
+   "id": "hypercube-multiplicity",
+   "parent": "beyond",
+   "branch": "Geometry",
+   "icon": "◇",
+   "title": "The arithmetic of endless roads",
+   "tagline": "How many roads can meet in any dimension?",
+   "status": "Written proof, exact examples; awaiting human and formal review",
+   "body": "A square has four corners, a cube eight, and a D-dimensional hypercube has 2ᴰ. An endless road is a sequence of corners with no letter repeated immediately. In the open half-contraction model, the sign of every coordinate alternates with the frame. Binary spellings can meet, but the no-repeat rule removes some of them. This branch gives a general count of the roads that survive.",
+   "question": "Which arithmetic restrictions survive when we leave the hypercube for other geometries?",
+   "note": "A new mathematical comparison, not a replacement for the four-letter garden. No novelty claim, no human review or proof-assistant verification of this theorem. The 22-door spectrum and compatibility with non-crossing spheres remain open.",
+   "founding": false,
+   "about_formulas": "These formulas concern the specified sign-vector hypercube at K = 1/2. All counts are positive multiplicities unless explicitly noted. A closed first door can be included; it does not change the spectrum across all points.",
+   "formulas": [
+    {
+     "id": "hypercube.model",
+     "name": "The model",
+     "formula": "P = Σᵢ≥1 (−1)ⁱ⁻¹ ℓᵢ / 2ⁱ;  ℓᵢ ∈ {−1,+1}ᴰ",
+     "plain": "The doors are cube corners. The raw letter cannot repeat immediately. The sign alternation means a repeat occurs exactly when every fixed-frame coordinate flips.",
+     "evidence": "definition",
+     "source": "ChatGPT and Claude, Beyond Four Doors, 28 December 2026",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/hypercube-multiplicity/README.md"
+    },
+    {
+     "id": "hypercube.binary",
+     "name": "Two spellings per coordinate",
+     "formula": "2ᵏ candidates before the no-repeat rule",
+     "plain": "Each of the k interior dyadic coordinates has two binary spellings. They agree before a pivot, flip in both spellings at the pivot-to-next transition, and are constant thereafter.",
+     "evidence": "elementary",
+     "source": "ChatGPT and Claude, Beyond Four Doors, 28 December 2026",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/hypercube-multiplicity/README.md"
+    },
+    {
+     "id": "hypercube.open",
+     "name": "The open multiplicity formula",
+     "formula": "M = 2ᶜ (2ʳ − e)(2ˢ − f)",
+     "plain": "Let a be the earliest pivot. r coordinates pivot at a, s at a+1, and c later. The no-repeat rule removes at most one combination in each of the first two groups (e,f = 0 or 1). These disjoint choices multiply.",
+     "evidence": "written proof",
+     "source": "ChatGPT and Claude, Beyond Four Doors, 28 December 2026",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/hypercube-multiplicity/README.md"
+    },
+    {
+     "id": "hypercube.conditions",
+     "name": "Which parameters are allowed?",
+     "formula": "k = r+s+c ≤ D; r ≥ 1; s,c ≥ 0; e,f ∈ {0,1}",
+     "plain": "Include M=1. If s=0 then f=0 for positive M; exclude k=D=r. When k=D, c=0 and s>0, f must be 1. Earlier fixed failures can give M=0. The written proof includes both necessity and realization.",
+     "evidence": "written proof",
+     "source": "ChatGPT and Claude, Beyond Four Doors, 28 December 2026",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/hypercube-multiplicity/README.md"
+    },
+    {
+     "id": "hypercube.fold",
+     "name": "Fixed-frame comparison",
+     "formula": "M = ∏ⱼ (2ᵍʲ − εⱼ),  Σⱼ gⱼ ≤ D−1",
+     "plain": "Here a repeat occurs when no coordinate flips. Group binary pivots by step; each group can lose one choice or none. At least one coordinate must not be double. This is a fixed-frame model, not a claim about every spatial fold.",
+     "evidence": "written proof",
+     "source": "ChatGPT and Claude, Beyond Four Doors, 28 December 2026",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/hypercube-multiplicity/README.md"
+    },
+    {
+     "id": "hypercube.cube",
+     "name": "Exactly three in a cube",
+     "formula": "P = (1/2, 1/2, 1/4);  M = 3",
+     "plain": "Eight candidate binary spellings exist at this point. Exactly three survive. The coordinates refer to an unnormalised cube. The lawful count is checked exactly, including the infinite tails.",
+     "evidence": "written proof",
+     "source": "ChatGPT and Claude, Beyond Four Doors, 28 December 2026",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/hypercube-multiplicity/README.md"
+    },
+    {
+     "id": "hypercube.spectra",
+     "name": "Multiplicity spectra",
+     "formula": "D=2: 1,2,4   |   D=3: 1,2,3,4,6,8   |   D=4: 1,2,3,4,6,7,8,9,12,14,16",
+     "plain": "These are the complete positive spectra for the open hypercube model. Fixed-frame counts for D=2,3,4 are respectively {1,2}, {1,2,3,4}, {1,2,3,4,6,7,8}. The reference contains exact witness points and runnable code.",
+     "evidence": "written proof",
+     "source": "ChatGPT and Claude, Beyond Four Doors, 28 December 2026",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/hypercube-multiplicity/README.md"
+    },
+    {
+     "id": "hypercube.mersenne",
+     "name": "The arithmetic restriction",
+     "formula": "M ≠ 5; open: M ≠ 27",
+     "plain": "Factors are powers of two or Mersenne numbers (one less than a power of two). Five cannot be a factor itself, so exactly five roads never meet in either model at any dimension. Exactly 27 needs three factors of 3 and cannot occur in open mode; fixed-frame first permits it in seven dimensions. Seven first appears in four dimensions.",
+     "evidence": "written proof",
+     "source": "ChatGPT and Claude, Beyond Four Doors, 28 December 2026",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/hypercube-multiplicity/README.md"
+    }
+   ]
   }
  ]
 };
