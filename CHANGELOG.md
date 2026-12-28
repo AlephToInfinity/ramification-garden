@@ -2,6 +2,10 @@
 
 Newest first. Lines are added and never removed.
 
+## 28 December 2026, the arithmetic of endless roads
+
+- Opened Beyond four doors and planted The arithmetic of endless roads beneath it. Eight new formula cards give the hypercube model, the open and fixed-frame product rules, conditions, exact cube witness, spectra and Mersenne consequence. New written proof reference with runnable code; no novelty claim or formal verification. Square and all old formulas preserved.
+
 ## 27 December 2026, roads that end
 
 - "One point has only one address" now says finite address, or a road that ends, everywhere it appears. The old wording was written before we knew that endless roads can meet. ChatGPT noticed. The proof itself was always about finite words, so it has not changed.
