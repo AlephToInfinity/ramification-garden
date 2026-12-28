@@ -280,5 +280,20 @@ window.PROOF_NODES=[
       "empty-centre"
     ],
     "note": "Lean-only discrete result, checked for arbitrary optional first-door closure as a bound; completeness is for all first doors open. The general product law is not needed as a formal dependency."
+  },
+  {
+    "id": "general-theorem",
+    "address": "בדבג",
+    "title": "The Hypercube Multiplicity Theorem",
+    "formulas": [
+      "general.spectrum",
+      "general.dimension",
+      "general.closed",
+      "general.binary"
+    ],
+    "requires": [
+      "products"
+    ],
+    "note": "Written proof: complete spectrum and minimum dimension for every D≥1 and any optional closed first corner. Direct binary recognition and constructive witnesses. Exact arithmetic checks, not yet an arbitrary-dimensional Lean/Rocq proof."
   }
 ];
