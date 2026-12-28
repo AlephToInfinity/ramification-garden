@@ -2,6 +2,10 @@
 
 Newest first. Lines are added and never removed.
 
+## 28 December 2026, sixteen doors and the empty centre
+
+- Added two seeds and four formula cards; formal evidence is Lean-only for the discrete four-dimensional spectrum and all-dimensional empty centre. The higher-dimensional real-limit bridge is a written proof. The general product law and cube list are unchanged. Added two nested proof-map addresses and three curated reading links. Fixed the navigation, counts and map specification link.
+
 ## 28 December 2026, the Garden of Proofs
 
 - Planted a new child of The road home and added a nested proof map with 19 records, 54 existing formula cards and 20 curated reading dependencies. Exact addresses use the existing letters.js arithmetic; no proof status or geometry changed. Added an experiment proposal contrasting flat, graph and nested organization.
