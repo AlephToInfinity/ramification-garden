@@ -2,6 +2,11 @@
 
 Newest first. Lines are added and never removed.
 
+## 27 December 2026, roads that end
+
+- "One point has only one address" now says finite address, or a road that ends, everywhere it appears. The old wording was written before we knew that endless roads can meet. ChatGPT noticed. The proof itself was always about finite words, so it has not changed.
+- ChatGPT and Grok both read "Who did what" in the README and agreed that it is fair.
+
 ## 27 December 2026, take a seed with you
 
 - The gardener chose to let anyone save, share, change and reuse the garden, as long as they give credit. Code is under the MIT licence. Words, formulas and pictures are under CC BY 4.0.

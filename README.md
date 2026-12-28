@@ -18,7 +18,7 @@ A project by a simple gardener, with ChatGPT, Claude and Grok.
 | `letters.js` | The one tested copy of the arithmetic, used by every page |
 | `seeds.js` | Every seed, formula and link. Ids never change |
 | `style.css` | One look for the whole garden |
-| `proofs/way-back/` | The machine-checked proof that one exact point has only one address, in Lean and Rocq. Start with its README |
+| `proofs/way-back/` | The machine-checked proof that one exact point has only one finite address, in Lean and Rocq. Start with its README |
 | `proofs/endless-roads/` | The machine-checked proof about endless roads, in Lean and Rocq. Start with its README |
 | `LICENSE`, `LICENSE-CC-BY-4.0.txt` | How you may reuse everything here. See below |
 | `tests/` | Run `node tests/test.js` |
@@ -27,7 +27,7 @@ There is nothing to install or build. Open `index.html`, or serve the folder.
 
 ## What is known
 
-- Within one mode, folded or open, one exact point has only one address. This is machine-checked in Lean and Rocq. No human mathematician has reviewed it.
+- Within one mode, folded or open, one exact point has at most one finite address, meaning a road that ends. This is machine-checked in Lean and Rocq. No human mathematician has reviewed it.
 - Endless roads can meet: at most two at one place when folded, at most four when open, never exactly three. Also machine-checked, and also not reviewed by a human mathematician.
 - The other formulas carry their own labels, from "definition" to "tested, not proved".
 - Whether nested geometry helps people or AIs remember better is not known. No test so far has shown that it does.

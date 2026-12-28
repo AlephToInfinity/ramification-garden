@@ -75,7 +75,7 @@ window.GARDEN={
    "kind": "related, not the same",
    "a": "decode",
    "b": "roads",
-   "why": "In one geometry two roads never meet. In the other they may, so the road must be kept."
+   "why": "In one geometry two roads that end never meet. In the other they may, so the road must be kept."
   },
   {
    "kind": "related, not the same",
@@ -842,7 +842,7 @@ window.GARDEN={
    "title": "The way back from a point",
    "tagline": "Give me the exact point, and I can tell you the road.",
    "status": "Machine-checked, awaiting human review",
-   "body": "The exact point where a word lands is enough to recover the whole word, letter by letter, back to HOME. Rounded coordinates are not enough, so the letters are always kept.",
+   "body": "The exact point where a finite word lands is enough to recover the whole word, letter by letter, back to HOME. Rounded coordinates are not enough, so the letters are always kept.",
    "question": "What is the least that must be kept so that the road can always be found again?",
    "founding": false,
    "formulas": [
@@ -850,7 +850,7 @@ window.GARDEN={
      "id": "decode.unique",
      "name": "One address, one point",
      "formula": "C(v) = C(w)  ⇒  v = w",
-     "plain": "Within one mode, folded or open, two different words never land on the same point, at any depth.",
+     "plain": "Within one mode, folded or open, two different finite words never land on the same point, at any depth. Endless roads are different: two of them can meet. See “Where endless roads meet”.",
      "evidence": "machine-checked",
      "source": "NMA53 Formal Verification, Theorems 1–2",
      "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/way-back"
