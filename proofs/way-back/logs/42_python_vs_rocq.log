@@ -1,0 +1,3 @@
+$ coqc CompareTable.v > rocq_table.txt && python3 compare_rocq.py rocq_table.txt
+cases compared: 2730; mismatches: 0
+[exit code 0]

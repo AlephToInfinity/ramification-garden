@@ -1,0 +1,6 @@
+$ con-leche --verified full.ndjson
+con-leche: stats: phases: parse 1.2s (index 0.0s), check 18.6s
+con-leche: stats: check pool: 18.688s wall, 2 workers, 68833 records, busy 37.334s (99.8%); tail 0.006s after the last start, 2 busy then, 0.000s worker-time in it (0.6%)
+con-leche: stats: peak RSS 0.46 GiB
+con-leche: accepted 68833 declarations (--verified)
+[exit code 0]

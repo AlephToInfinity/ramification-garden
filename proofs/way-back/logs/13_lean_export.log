@@ -1,0 +1,3 @@
+$ leanexport NMA53_Full > full.ndjson && wc -c full.ndjson
+399868959 full.ndjson
+[exit code 0]

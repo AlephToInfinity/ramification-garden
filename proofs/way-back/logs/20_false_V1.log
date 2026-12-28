@@ -1,0 +1,6 @@
+$ lean V1_cross_mode_without_legality.lean
+V1_cross_mode_without_legality.lean:732:74: error: Expected type must not contain free variables
+  Legal w
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+[exit code 1]

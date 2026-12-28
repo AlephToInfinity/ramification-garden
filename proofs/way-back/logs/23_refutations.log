@@ -1,0 +1,5 @@
+$ lean Refutations.lean
+'NMA53.V1_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NMA53.V2_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NMA53.V3_false' depends on axioms: [propext, Classical.choice]
+[exit code 0]

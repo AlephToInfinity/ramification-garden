@@ -2,6 +2,12 @@
 
 Newest first. Lines are added and never removed.
 
+## 27 December 2026, the older proof is open too
+
+- Added `proofs/way-back`: the Lean and Rocq proofs behind "The way back from a point" and "The space behind every door", with their paper, false versions, logs and scripts. Nine formulas now link to it.
+- It was searched for private details first, and none were found. The research dossier it began from is not included, because the proof does not need it.
+- The proofs behind "The journey and the way back" (NMA54) are not here yet.
+
 ## 27 December 2026, the proof is open
 
 - Added `proofs/endless-roads`: the Lean and Rocq proofs, the false versions that must fail, the raw logs and a script that reruns everything. The Garden Keeper chose to make it public, so that anyone can check it.

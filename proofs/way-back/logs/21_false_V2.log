@@ -1,0 +1,9 @@
+$ lean V2_door_legality_reversed.lean
+V2_door_legality_reversed.lean:595:8: error: Function expected at
+  hw
+but this term has type
+  Legal w
+
+Note: Expected a function because this term is being applied to the argument
+  (chain_prefix w r _ hv)
+[exit code 1]

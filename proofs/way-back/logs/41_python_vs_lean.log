@@ -1,0 +1,3 @@
+$ lean --run CompareTable.lean > lean_table.txt && python3 compare_lean.py lean_table.txt
+cases compared: 10922; expected set complete: True; mismatches: 0
+[exit code 0]

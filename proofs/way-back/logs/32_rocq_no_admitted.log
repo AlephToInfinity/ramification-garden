@@ -1,0 +1,2 @@
+$ grep -nE "Admitted|admit\b|Axiom|Parameter|Conjecture|Hypothesis|Unset" NMA53.v NMA53_Real.v NMA53_Bridge.v
+[exit code 1]

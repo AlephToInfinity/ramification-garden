@@ -1,0 +1,86 @@
+$ lean V3_bet_direction_changed.lean
+V3_bet_direction_changed.lean:89:43: error: unsolved goals
+case false.false.bet.dalet
+⊢ False
+
+case false.false.dalet.bet
+⊢ False
+
+case false.true.bet.dalet
+⊢ False
+
+case false.true.dalet.bet
+⊢ False
+
+case true.false.bet.dalet
+⊢ False
+
+case true.false.dalet.bet
+⊢ False
+
+case true.true.bet.dalet
+⊢ False
+
+case true.true.dalet.bet
+⊢ False
+V3_bet_direction_changed.lean:235:50: error: Tactic `rfl` failed: The left-hand side
+  signs (false, false) (unsign (false, false) (true, true))
+is not definitionally equal to the right-hand side
+  (true, true)
+
+case false.false.true.true
+⊢ signs (false, false) (unsign (false, false) (true, true)) = (true, true)
+V3_bet_direction_changed.lean:235:50: error: Tactic `rfl` failed: The left-hand side
+  signs (false, true) (unsign (false, true) (true, true))
+is not definitionally equal to the right-hand side
+  (true, true)
+
+case false.true.true.true
+⊢ signs (false, true) (unsign (false, true) (true, true)) = (true, true)
+V3_bet_direction_changed.lean:235:50: error: Tactic `rfl` failed: The left-hand side
+  signs (true, false) (unsign (true, false) (false, false))
+is not definitionally equal to the right-hand side
+  (false, false)
+
+case true.false.false.false
+⊢ signs (true, false) (unsign (true, false) (false, false)) = (false, false)
+V3_bet_direction_changed.lean:235:50: error: Tactic `rfl` failed: The left-hand side
+  signs (true, true) (unsign (true, true) (false, false))
+is not definitionally equal to the right-hand side
+  (false, false)
+
+case true.true.false.false
+⊢ signs (true, true) (unsign (true, true) (false, false)) = (false, false)
+V3_bet_direction_changed.lean:630:79: error: Tactic `decide` proved that the proposition
+  let ds := wordDigits Mode.openMode (false, false) [Letter.bet, Letter.dalet];
+  6 ≤ 2 * (p ds).natAbs ∨ 6 ≤ 2 * (q ds).natAbs
+is false
+V3_bet_direction_changed.lean:630:79: error: Tactic `decide` proved that the proposition
+  let ds := wordDigits Mode.openMode (false, false) [Letter.dalet, Letter.bet];
+  6 ≤ 2 * (p ds).natAbs ∨ 6 ≤ 2 * (q ds).natAbs
+is false
+V3_bet_direction_changed.lean:630:79: error: Tactic `decide` proved that the proposition
+  let ds := wordDigits Mode.openMode (false, true) [Letter.bet, Letter.dalet];
+  6 ≤ 2 * (p ds).natAbs ∨ 6 ≤ 2 * (q ds).natAbs
+is false
+V3_bet_direction_changed.lean:630:79: error: Tactic `decide` proved that the proposition
+  let ds := wordDigits Mode.openMode (false, true) [Letter.dalet, Letter.bet];
+  6 ≤ 2 * (p ds).natAbs ∨ 6 ≤ 2 * (q ds).natAbs
+is false
+V3_bet_direction_changed.lean:630:79: error: Tactic `decide` proved that the proposition
+  let ds := wordDigits Mode.openMode (true, false) [Letter.bet, Letter.dalet];
+  6 ≤ 2 * (p ds).natAbs ∨ 6 ≤ 2 * (q ds).natAbs
+is false
+V3_bet_direction_changed.lean:630:79: error: Tactic `decide` proved that the proposition
+  let ds := wordDigits Mode.openMode (true, false) [Letter.dalet, Letter.bet];
+  6 ≤ 2 * (p ds).natAbs ∨ 6 ≤ 2 * (q ds).natAbs
+is false
+V3_bet_direction_changed.lean:630:79: error: Tactic `decide` proved that the proposition
+  let ds := wordDigits Mode.openMode (true, true) [Letter.bet, Letter.dalet];
+  6 ≤ 2 * (p ds).natAbs ∨ 6 ≤ 2 * (q ds).natAbs
+is false
+V3_bet_direction_changed.lean:630:79: error: Tactic `decide` proved that the proposition
+  let ds := wordDigits Mode.openMode (true, true) [Letter.dalet, Letter.bet];
+  6 ≤ 2 * (p ds).natAbs ∨ 6 ≤ 2 * (q ds).natAbs
+is false
+[exit code 1]

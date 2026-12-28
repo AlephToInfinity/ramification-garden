@@ -852,7 +852,8 @@ window.GARDEN={
      "formula": "C(v) = C(w)  ⇒  v = w",
      "plain": "Within one mode, folded or open, two different words never land on the same point, at any depth.",
      "evidence": "machine-checked",
-     "source": "NMA53 Formal Verification, Theorems 1–2"
+     "source": "NMA53 Formal Verification, Theorems 1–2",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/way-back"
     },
     {
      "id": "decode.image",
@@ -860,7 +861,8 @@ window.GARDEN={
      "formula": "X + Y is odd and |X| + |Y| < 2ᵈ  (4ᵈ points)",
      "plain": "The points of a diamond-shaped chessboard, one colour only. Legal words use 3ᵈ of them.",
      "evidence": "machine-checked",
-     "source": "NMA53 Formal Verification, Theorem 1"
+     "source": "NMA53 Formal Verification, Theorem 1",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/way-back"
     },
     {
      "id": "decode.depth",
@@ -868,7 +870,8 @@ window.GARDEN={
      "formula": "2ᵈ = the larger reduced denominator of C(w) / κ",
      "plain": "The fraction itself says how deep the word is.",
      "evidence": "machine-checked",
-     "source": "NMA53 Formal Verification, Theorem 2"
+     "source": "NMA53 Formal Verification, Theorem 2",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/way-back"
     },
     {
      "id": "decode.last",
@@ -876,7 +879,8 @@ window.GARDEN={
      "formula": "the odd coordinate gives the axis;  with Z that coordinate and Z′ half the other:  s ≡ Z (mod 4) if Z′ is odd,  s ≡ Z − 2 (mod 4) if Z′ is even",
      "plain": "Exactly one of the two coordinates is odd. That one moved last, and a remainder says which way. This is for depth 2 or more; at depth 1, s = Z.",
      "evidence": "machine-checked",
-     "source": "NMA53 Formal Verification, Theorem 3"
+     "source": "NMA53 Formal Verification, Theorem 3",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/way-back"
     },
     {
      "id": "decode.frame",
@@ -884,7 +888,8 @@ window.GARDEN={
      "formula": "V = popcount((B_p ⊕ B_q) ≫ 1),  p = X + Y, q = X − Y, B_z = (z + 2ᵈ − 1) / 2",
      "plain": "For folded words, counting the places where two binary numbers differ gives the number of up-and-down steps before the last, and so the frame. (This closed form is proved in Rocq only.)",
      "evidence": "machine-checked",
-     "source": "NMA53 Formal Verification, Theorem 4"
+     "source": "NMA53 Formal Verification, Theorem 4",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/way-back"
     },
     {
      "id": "decode.twin",
@@ -892,7 +897,8 @@ window.GARDEN={
      "formula": "swap א ↔ ג and ב ↔ ד",
      "plain": "If you see only the end of a word and not its frame, it has a legal mirror twin. Only the whole point tells them apart. (These two lemmas are proved in Rocq only.)",
      "evidence": "machine-checked",
-     "source": "NMA53 Formal Verification, Lemmas 5.1–5.2"
+     "source": "NMA53 Formal Verification, Lemmas 5.1–5.2",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/way-back"
     },
     {
      "id": "decode.modes",
@@ -900,7 +906,8 @@ window.GARDEN={
      "formula": "folded: |x| + |y| < 1.   open, legal, not empty: |x| + |y| ≥ 3/2",
      "plain": "The point also tells you which mode it came from.",
      "evidence": "machine-checked",
-     "source": "NMA53 Formal Verification, Proposition C"
+     "source": "NMA53 Formal Verification, Proposition C",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/way-back"
     }
    ],
    "parent": "letters",
@@ -934,7 +941,8 @@ window.GARDEN={
      "formula": "T(w) = T(wא) ∪ T(wב) ∪ T(wג) ∪ T(wד), with separate interiors",
      "plain": "Every tile is exactly its four children, with nothing left over.",
      "evidence": "machine-checked",
-     "source": "NMA53 Formal Verification, Lemma P1"
+     "source": "NMA53 Formal Verification, Lemma P1",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/way-back"
     },
     {
      "id": "doors.empty",
@@ -942,7 +950,8 @@ window.GARDEN={
      "formula": "no legal centre lies inside a door tile, at any depth",
      "plain": "A legal point may touch the edge, but never enters.",
      "evidence": "machine-checked",
-     "source": "NMA53 Formal Verification, Theorem P(a)"
+     "source": "NMA53 Formal Verification, Theorem P(a)",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/way-back"
     },
     {
      "id": "doors.share",

@@ -1,0 +1,3 @@
+$ con-ron --verified full.ndjson
+con-ron: accepted 68833 declarations (--verified)
+[exit code 0]

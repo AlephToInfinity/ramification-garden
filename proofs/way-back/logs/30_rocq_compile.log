@@ -1,0 +1,3 @@
+$ coqc NMA53.v && coqc NMA53_Real.v && coqc NMA53_Bridge.v && echo compiled
+compiled
+[exit code 0]

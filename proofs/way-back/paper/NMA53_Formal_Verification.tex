@@ -1,0 +1,407 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}\usepackage{needspace}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,array,enumitem,tikz,xcolor,fancyhdr,lastpage,caption}
+\usepackage[hidelinks,pdftitle={NMA53 - Formal Verification},pdfauthor={Prepared by Claude (Anthropic) for the NMA52 project},pdfsubject={Machine-checked address uniqueness and diamond partition; before human review}]{hyperref}
+\hypersetup{colorlinks,linkcolor=teal!55!black,urlcolor=teal!55!black,citecolor=teal!55!black}
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+\setlist{itemsep=2pt,topsep=3pt,parsep=0pt}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{.3pt}\setlength{\headheight}{14pt}
+\lhead{\small NMA53 --- Formal Verification}\rhead{\small No human mathematical review yet}
+\cfoot{\small\thepage\ of \pageref*{LastPage}}
+\newtheoremstyle{s}{6pt}{4pt}{\itshape}{}{\bfseries}{.}{ }{\thmname{#1}\thmnote{ #3}}
+\newtheoremstyle{r}{6pt}{4pt}{}{}{\bfseries}{.}{ }{\thmname{#1}\thmnote{ #3}}
+\theoremstyle{s}\newtheorem*{thm}{Theorem}\newtheorem*{lem}{Lemma}\newtheorem*{prop}{Proposition}
+\theoremstyle{r}\newtheorem*{rem}{Remark}
+\newcommand{\Z}{\mathbb Z}\newcommand{\inn}{\operatorname{int}}\newcommand{\src}[1]{{\small[source p.\,#1]}}
+\newcommand{\A}{\aleph}\newcommand{\B}{\beth}\newcommand{\G}{\gimel}\newcommand{\Dl}{\daleth}
+\newcommand{\sx}{s^{x}}\newcommand{\sy}{s^{y}}
+\emergencystretch=1.5em
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{document}
+\thispagestyle{fancy}
+\begin{center}
+{\LARGE\bfseries NMA53 --- Formal Verification\par}\vspace{3pt}
+{\large Machine-checked address uniqueness and diamond partition\par}\vspace{7pt}
+{\small Prepared by Claude (Opus 5.6, Anthropic) at the request of the NMA project \textbullet\ 26 December 2026\\
+Human project author and contact: \underline{\hspace{6cm}}\par}
+\end{center}
+
+\begin{abstract}\noindent
+NMA52 assigns to each finite word over four letters an exact dyadic point in the plane. This document records that its main geometric results have been checked in two proof assistants, Lean 4 and Rocq. Within one mode, a word is determined by its exact centre. Every legal word can be decoded from that centre. The excluded addresses occupy diamond tiles whose interiors contain no legal centre, at any depth. Non-empty legal open-mode words never share a centre with fold-mode words. We give the definitions, written proofs, formal theorem names, axioms, checker results and tests, and list what remains unverified. All proofs were written with AI systems, and no human mathematical review is recorded. We make no claim of novelty, and none about the correctness of the existing Python memory implementation.
+\end{abstract}
+
+\section{Scope and status}
+\textbf{In one sentence.} Each address names one point, that point gives the address back, and forbidden addresses sit in separate tiles that permitted addresses never enter.
+
+\textbf{What this does not address.} The results concern exact addressing. They do not show compression, storage savings, authenticity or meaning, and they do not verify \code{decode51.py}. An exact depth-$d$ centre needs about $d$ bits per coordinate.
+
+\textbf{Place in the project.} \emph{NMA52 Geometric Foundations, Revision 7} \cite{src} is kept unchanged as a historical checkpoint; the package holds the original file, with SHA-256\\
+{\footnotesize\texttt{eb61d523d4f48a729fed942cea104789f1bfc21ef1b31d4d32c7d3f9f58633bb}}.\\
+Page references marked ``source'' are to its PDF pages. No page of that file is labelled Revision 7; the latest internal label is Revision 6 (p.\,72). Where its pages conflict we follow the later correction. The present document replaces an earlier review PDF of the same day, which was written before the machine checks. Nested reversal is left to a separate phase, NMA54 (Section~\ref{sec:next}).
+
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}L{8.2cm}L{7.2cm}@{}}\toprule
+Result & Status\\\midrule
+T1: uniqueness, image, decoding, frame from centre & proved in Lean and in Rocq\\
+T2: tile covering, disjointness, door exclusion, subtrees & proved in Lean and in Rocq, both modes\\
+Proposition C: cross-mode separation & proved in Lean and in Rocq\\
+Popcount frame formula; Lemmas 5.1, 5.2 & proved in Rocq only\\
+Theorem P(c), area and counting; Remarks A, B & written proof only\\
+Navigation, storage and existing code & not verified (Section~\ref{sec:open})\\\bottomrule
+\end{tabular}\end{center}
+
+\section{Definitions and conventions}
+These are the conventions of Revision 7 \src{6, 14}, unchanged. All arithmetic is exact.
+
+\begin{itemize}
+\item \textbf{Letters and vectors.} $D(\A)=(0,1)$, $D(\B)=(-1,0)$, $D(\G)=(0,-1)$, $D(\Dl)=(1,0)$ (Aleph, Bet, Gimel, Dalet).
+\item \textbf{Fixed parameters.} The mode (\emph{fold}, $\kappa=1$; \emph{open}, $\kappa=3$), the initial door $\delta_0=\Dl$, the initial frame $s_0=(1,1)$, and the ratio $\tfrac12$.
+\item \textbf{Legal word.} $w=c_1\cdots c_d$ with $c_1\neq\delta_0$ and $c_k\neq c_{k-1}$. There are $3^d$ of length $d$.
+\item \textbf{Step $k$.} With $(u,v)=D(c_k)$, the displacement is $e_k=(\sx_{k-1}u,\ \sy_{k-1}v)$, using the frame \emph{before} the step.
+\item \textbf{Frame update.} \emph{Fold:} a horizontal letter ($u\ne0$) flips $\sy$; a vertical letter flips $\sx$. \emph{Open:} both signs flip.
+\item \textbf{Centre.} $X_d=\sum_{k=1}^{d}2^{d-k}e^x_k$, $\;Y_d=\sum_{k=1}^{d}2^{d-k}e^y_k$, and $C(w)=\kappa\,(X_d,Y_d)/2^d$. Equivalently $X'=2X+\sx u$, $Y'=2Y+\sy v$ from $X=Y=0$. The empty word has centre $(0,0)$.
+\end{itemize}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[scale=.86,>=stealth]
+\begin{scope}
+\draw[->,thick](0,0)--(0,1.2)node[above]{$\A\,(0,1)$};\draw[->,thick](0,0)--(-1.2,0)node[left]{$\B$};
+\draw[->,thick](0,0)--(0,-1.2)node[below]{$\G\,(0,-1)$};\draw[->,thick,orange!80!red](0,0)--(1.2,0)node[right]{$\Dl$};
+\node at(0,-3.05){\small (a) letters; first door $\Dl$};\end{scope}
+\begin{scope}[xshift=5.7cm]
+\draw[line width=.9pt](0,0)circle(1.5);
+\foreach\a/\l in{90/\A,180/\B,270/\G}{\draw[teal!70!black,fill=teal!30,fill opacity=.35](\a:.75)circle(.75);\fill(\a:.75)circle(.04);\node[teal!40!black] at(\a:1.13){$\l$};\fill[orange!80!red](\a:1.5)circle(.065);}
+\draw[orange!80!red,dashed](0:.75)circle(.75);\node[orange!80!red] at(0:1.13){$\Dl$};
+\node at(0,-3.05){\small (b) fold: centres at $\tfrac12u$};\end{scope}
+\begin{scope}[xshift=12cm]
+\draw[line width=.9pt](0,0)circle(1);
+\foreach\a/\l in{90/\A,180/\B,270/\G}{\draw[teal!70!black,fill=teal!30,fill opacity=.35](\a:1.5)circle(.5);\node[teal!40!black] at(\a:1.5){$\l$};\fill[orange!80!red](\a:1)circle(.065);}
+\draw[orange!80!red,dashed](0:1.5)circle(.5);\node[orange!80!red] at(0:1.5){$\Dl$};
+\node at(0,-3.05){\small (c) open: centres at $\tfrac32u$};\end{scope}
+\end{tikzpicture}
+\caption{Conventions at depth 1. Each copy has half the parent's radius and touches it at its door (orange dot). The dashed copy at $\Dl$ is excluded by the initial door.}\label{fig:conv}
+\end{figure}
+
+\section{T1: exact address uniqueness (corrected proof)}\label{sec:t1}
+The source's revision 1 restricted Theorem 1 to $d\ge1$ and corrected its remarks on suffix reading. Numbering follows the source, and the arguments are given in ordinary mathematical language; Section~\ref{sec:formal} maps each one to its machine-checked form.
+
+\begin{lem}[1 (letters and displacements)]
+For a fixed mode and any fixed initial frame, $w\mapsto(e_1,\dots,e_d)$ is a bijection from all length-$d$ letter strings to all length-$d$ sequences of unit axis vectors.
+\end{lem}
+\begin{proof}
+$e_k$ lies on the same axis as $D(c_k)$, and the frame update depends only on that axis, so the frames $s_0,\dots,s_d$ can be computed from the $e_k$ alone. Signs are their own inverses, so $c_k=D^{-1}(s_{k-1}\cdot e_k)$ (componentwise product) is an explicit inverse.
+\end{proof}
+\begin{lem}[2 (parity and bound)] For $d\ge1$, $X_d+Y_d$ is odd and $|X_d|+|Y_d|\le2^d-1$.\end{lem}
+\begin{proof}
+Modulo 2, $X_d+Y_d\equiv e_d^x+e_d^y\equiv1$. Also $|e_k^x|+|e_k^y|=1$, so the sum is at most $\sum_{k=1}^{d}2^{d-k}=2^d-1$.
+\end{proof}
+\begin{lem}[3 (signed digits)] The map $(\delta_j)\mapsto\sum_{j<d}\delta_j2^j$ is a bijection from $\{\pm1\}^d$ onto the odd integers in $[-(2^d-1),\,2^d-1]$.\end{lem}
+\begin{proof}
+Put $\delta_j=2b_j-1$ with $b_j\in\{0,1\}$. The sum is $2B-(2^d-1)$, where $B=\sum b_j2^j$ runs bijectively over $[0,2^d)$.
+\end{proof}
+
+\begin{thm}[1 (uniqueness at a fixed depth)]
+For each $d\ge1$, $(e_1,\dots,e_d)\mapsto(X_d,Y_d)$ is a bijection onto
+\[S_d=\{(X,Y)\in\Z^2:\ X+Y\text{ odd},\ |X|+|Y|<2^d\},\qquad |S_d|=4^d.\]
+Hence $C$ is injective on all length-$d$ letter strings, legal or not, in either mode.
+\end{thm}
+\begin{proof}
+Let $p=X_d+Y_d$, $q=X_d-Y_d$, $\alpha_k=e^x_k+e^y_k$ and $\beta_k=e^x_k-e^y_k$. Then $p=\sum2^{d-k}\alpha_k$ and $q=\sum2^{d-k}\beta_k$. The four unit axis vectors correspond bijectively to the four sign pairs $(\alpha,\beta)\in\{\pm1\}^2$, through $e^x=(\alpha+\beta)/2$, $e^y=(\alpha-\beta)/2$. By Lemma 3, $(e_k)\mapsto(p,q)$ is a bijection onto pairs of odd integers with $|p|,|q|<2^d$.
+
+The linear map $(X,Y)\mapsto(p,q)$ is injective, $\max(|p|,|q|)=|X|+|Y|$, and $p,q$ are both odd exactly when $X+Y$ is odd. So the image in $(X,Y)$ is $S_d$. Lemma 1 transfers this to words, and $\kappa\ne0$ preserves injectivity.
+\end{proof}
+At $d=0$ the image is $\{(0,0)\}$ although $S_0=\varnothing$; this is why $d\ge1$ is required. Legality plays no part in uniqueness. It only selects $3^d$ of the $4^d$ points (Figure~\ref{fig:space}).
+
+\begin{thm}[2 (uniqueness across depths)] For a fixed mode, $C$ is injective on the set of all finite words, and so on legal words.\end{thm}
+\begin{proof}
+For $d\ge1$, Lemma 2 makes exactly one of $X_d,Y_d$ odd, so the larger reduced denominator of the coordinates of $C(w)/\kappa$ is exactly $2^d$. At depth 0 it is $1$. The centre therefore determines the depth, and Theorem 1 settles equal depths.
+\end{proof}
+\begin{thm}[3 (final movement)] For $d\ge1$, $e_d$ is determined by $(X_d,Y_d)$ alone.\end{thm}
+\begin{proof}
+The axis of $e_d$ is that of the odd coordinate; say $X_d$ is odd, the other case being symmetric. The candidates $s=\pm1$ give predecessors $X'=(X_d-s)/2$, $Y'=Y_d/2$. If $d=1$ the predecessor is $(0,0)$, so $s=X_d$. If $d\ge2$, Lemma 2 at depth $d-1$ requires $X'+Y'$ odd; the two values of $X'$ differ by 1, so exactly one candidate qualifies.
+\end{proof}
+Explicitly, $s\equiv X_d\pmod4$ if $Y'$ is odd and $s\equiv X_d-2\pmod4$ if $Y'$ is even. Iterating Theorem 3 gives a constructive inverse and a second proof of injectivity.
+
+\begin{thm}[4 (preceding frame)] For $d\ge1$ and known mode, $s_{d-1}$ is a function of the centre.\end{thm}
+\begin{proof}
+\emph{Open:} $s_k=(-1)^k(1,1)$, and Theorem 2 recovers the depth. \emph{Fold:} let $V_k,H_k$ count the vertical and horizontal steps among the first $k$, so $V_k+H_k=k$, $\sx_k=(-1)^{V_k}$ and $\sy_k=(-1)^{H_k}$. Step $k$ is vertical exactly when $\alpha_k\ne\beta_k$. With $B_z=(z+2^d-1)/2$, the bit encoding of Lemma 3,
+\[V_{d-1}=\operatorname{popcount}\bigl((B_p\oplus B_q)\gg1\bigr),\]
+since the shift discards the digit of step $d$. This and $H_{d-1}=d-1-V_{d-1}$ give the frame.
+\end{proof}
+
+\textbf{Reading a suffix without the full centre.} Suppose only the last steps are read, in fold mode, and the frame before them is known only up to a common sign $\pm(1,1)$. Let $\sigma$ swap $\A\leftrightarrow\G$ and $\B\leftrightarrow\Dl$.
+\begin{lem}[5.1 (flip twin)] Negating the frame while keeping the displacements replaces every letter of the suffix, and the incoming door, by its image under $\sigma$.\end{lem}
+\begin{lem}[5.2] The $\sigma$-reading is legal if and only if the original reading is.\end{lem}
+\begin{proof}
+$D^{-1}(-s\cdot e)=\sigma(D^{-1}(s\cdot e))$, and the frame updates commute with negation; this is 5.1. As $\sigma$ is a bijection on letters, it preserves both $c_k\ne c_{k-1}$ and $c_k=c_{k-1}$; this is 5.2.
+\end{proof}
+So legality never resolves an unknown suffix frame. The full centre does, by Theorem 4.
+
+\section{Geometric partition of the excluded addresses}\label{sec:part}
+The written argument is in \textbf{fold mode}, as in the source \src{1--2}; the formal proofs cover both modes, with tiles scaled by $\kappa$. The source gives the argument in one paragraph; it is written out here. For a word $w$ of length $m$, legal or not, define its tile
+\[T(w)=\{z\in\mathbb R^2:\ \|z-C(w)\|_1\le2^{-m}\},\]
+a closed diamond of half-width $2^{-m}$. The root tile $T(\varnothing)$ is $|x|+|y|\le1$. A \emph{door tile} is $T(w)$ where $w$ is illegal but every proper prefix of $w$ is legal; its last letter is the first forbidden step.
+
+\begin{figure}[!ht]\centering\input{fig2}
+\caption{Fold mode, depth 5. Panel (b) shows the door tiles of depths 1, 2 and 3 (dark to light). Deeper door tiles are not drawn. Redrawn from the recurrence of Section 2; compare source pp.\,1 and 3.}\label{fig:space}\end{figure}
+
+\begin{lem}[P1 (four-way split)] $T(w)$ is the union of its four child tiles $T(wc)$, whose interiors are pairwise disjoint, and $C(w)$ is a vertex of all four.\end{lem}
+\begin{proof}
+Let $r=2^{-m}$. In coordinates $p=x+y$, $q=x-y$ we have $\|z\|_1=\max(|p|,|q|)$, so $T(w)$ is an axis-parallel square of half-side $r$. By Lemma 1 the children have centres $C(w)+\tfrac r2u$ for the four unit axis vectors $u$. In $(p,q)$ these are the offsets $(\pm\tfrac r2,\pm\tfrac r2)$, and the children have half-side $\tfrac r2$. They are the four quadrants of the square, meeting at its centre (Figure~\ref{fig:proof}a).
+\end{proof}
+\begin{lem}[P2 (prefixes)] Let $v\ne w$ be words. (i) If $v$ is a prefix of $w$, then $T(w)\subset T(v)$ and $C(v)\notin\inn T(w)$. (ii) If neither is a prefix of the other, $\inn T(v)\cap\inn T(w)=\varnothing$.\end{lem}
+\begin{proof}
+(i) By P1, $T(w)$ lies in one child of $T(v)$, and $C(v)$ is a vertex of that child, so it is not in the child's interior, nor in $\inn T(w)$. (ii) At the first letter where they differ, $v$ and $w$ enter different children of a common tile. Apply P1.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[scale=1.05]
+\begin{scope}[scale=1.72]
+\fill[teal!10](0,0)--(1,0)--(1,1)--(0,1)--cycle;\fill[teal!10](-1,-1)rectangle(0,1);\fill[orange!45](0,0)rectangle(1,1);\fill[teal!10](0,-1)rectangle(1,0);
+\draw[line width=.7pt](-1,-1)rectangle(1,1);\draw(-1,0)--(1,0)(0,-1)--(0,1);
+\fill(0,0)circle(.045);\foreach\x/\y/\l in{.5/.5/{(1,0)},-.5/.5/{(0,-1)},.5/-.5/{(0,1)},-.5/-.5/{(-1,0)}}{\fill[teal!60!black](\x,\y)circle(.03);\node[above=1pt]at(\x,\y){\scriptsize$u=\l$};}
+\draw[->,>=stealth](-1.2,-1.2)--(-.6,-1.2)node[right]{\scriptsize$p$};\draw[->,>=stealth](-1.2,-1.2)--(-1.2,-.6)node[above]{\scriptsize$q$};
+\end{scope}
+\node at(0,-2.75){\small (a) quadrants in $(p,q)$};
+\begin{scope}[xshift=7.3cm,yshift=1.7cm,level distance=.95cm,level 1/.style={sibling distance=2.7cm},level 2/.style={sibling distance=1.5cm},every node/.style={font=\small}]
+\node{common prefix $a$}
+ child{node[teal!50!black]{$a\,c'\cdots=v$ legal}}
+ child{node{$a\,c$}child{node[teal!50!black]{legal prefix $v'$}child{node[draw=brown,fill=orange!45]{door $w$}child{node{all continuations}}}}};
+\end{scope}
+\node at(7.3,-2.75){\small (b) positions of a legal word relative to $w$};
+\end{tikzpicture}
+\caption{The two ideas in Theorem P. (a) A tile is a square in $(p,q)$, and its children are the quadrants; the shaded one is the root's door tile. (b) A legal word either branches away from $w$ (disjoint interiors) or is an ancestor of $w$ (centre at a vertex of a tile containing $T(w)$). It cannot lie below $w$.}\label{fig:proof}
+\end{figure}
+
+\begin{thm}[P (partition)] Let $T(w)$ be a door tile, $|w|=m$.
+\begin{enumerate}[label=(\alph*)]
+\item $\inn T(w)$ contains the centre of no legal word, of any depth.
+\item For each $j\ge1$, the centres of the $4^j$ unrestricted continuations $wt$, $|t|=j$, are exactly $C(w)+2^{-m}\cdot2^{-j}S_j$, and all lie in $\inn T(w)$. So the excluded subtree is an exact scaled translate of the unrestricted address space.
+\item The union over $j$ of these centres is dense in $T(w)$, but is not all of $T(w)$.
+\item Each illegal word lies in exactly one door subtree. Distinct door tiles have disjoint interiors, and those of depth at most $d$ occupy the fraction $1-(3/4)^d$ of the root tile.
+\end{enumerate}\end{thm}
+\begin{proof}
+(a) Let $v$ be legal. Every extension of $w$ is illegal, so $w$ is not a prefix of $v$. If $v$ is a prefix of $w$, use P2(i). Otherwise $C(v)\in\inn T(v)$, which is disjoint from $\inn T(w)$ by P2(ii).
+
+(b) Lemma 1 holds for any initial frame, in particular the frame in force after $w$. So the continuations realise every displacement sequence of length $j$ once, and Theorem 1 gives the set. Points of $2^{-j}S_j$ have $\ell_1$ norm below 1. The frame changes which word goes with which centre, not the set of centres.
+
+(c) In $(p,q)$, $2^{-j}S_j$ consists of all pairs of odd multiples of $2^{-j}$ in $(-1,1)$, so every point of the unit square is within $2^{-j}$ of it in each coordinate. The union is countable, so it is not all of $T(w)$.
+
+(d) An illegal word has a unique shortest illegal prefix. Neither of two distinct such prefixes is a prefix of the other, so P2(ii) applies. There are $3^{m-1}$ door tiles of depth $m$, each with area fraction $4^{-m}$, and $\sum_{m=1}^{d}3^{m-1}4^{-m}=1-(3/4)^d$.
+\end{proof}
+At word level, $\sum_{k=0}^{d-1}3^k4^{d-k-1}=4^d-3^d$ words of length $d$ are excluded; for $d=5$ this is $781$. The fraction in (d) is \emph{tile area}. It is not the area covered by the circles in Figure~\ref{fig:conv}, which the source treats separately.
+
+\section{Cross-mode separation}\label{sec:cross}
+Revision 7 left open whether legal words in the two modes can share a centre, having observed none through depth 8 \src{4, 7}. The following answer was found while preparing the earlier review.
+
+\begin{rem}[A (the door rule in displacements)] Legality is equivalent to $e_1\ne(1,0)$ together with $e_k\ne e_{k-1}$ in fold mode, or $e_k\neq-e_{k-1}$ in open mode, for $2\le k\le d$. Indeed, if $c_k=c_{k-1}$, the fold update leaves the sign on the moving axis unchanged, and the open update reverses it.
+\end{rem}
+\begin{prop}[C (no coincidence between modes)] No non-empty legal open-mode word has the same centre as any fold-mode word.\end{prop}
+\begin{proof}
+Every fold centre satisfies $|x|+|y|<1$ by Lemma 2. Let $w$ be a legal open word of length $d\ge1$, with sign pairs $(\alpha_k,\beta_k)$. If $d=1$, its centre has $\ell_1$ norm $\tfrac32$. If $d\ge2$, Remark A gives $e_2\ne-e_1$, so $\alpha_2=\alpha_1$ or $\beta_2=\beta_1$. In the first case $|x+y|=3\bigl|\sum_k2^{-k}\alpha_k\bigr|\ge3\bigl(\tfrac12+\tfrac14-\sum_{k=3}^{d}2^{-k}\bigr)>\tfrac32$; the second is the same with $x-y$. So the norm is at least $\tfrac32$.
+\end{proof}
+
+\begin{figure}[!ht]\centering\input{fig_modes}
+\caption{Legal centres of depths 1 to 5 in both modes. Fold centres lie strictly inside the diamond $\|z\|_1<1$. Non-empty legal open centres lie on or outside $\|z\|_1=\frac32$ and inside $\|z\|_1<3$ (dotted). The black dot is the empty word, common to both modes.}\label{fig:modes}\end{figure}
+
+\textbf{Geometric implications.} These follow from the two norm bounds by short written arguments. The proposition itself is machine-checked; the first three consequences below are not separately formalized.
+\begin{itemize}
+\item \emph{A gap, not just distinct points.} Any non-empty legal open centre and any fold centre are more than $\frac12$ apart in $\ell_1$ distance.
+\item \emph{The mode can be read from the point.} For a non-empty legal word, $\|z\|_1<1$ means fold and $\|z\|_1\ge\frac32$ means open. With T1, a centre then determines both mode and word.
+\item \emph{The bound is attained.} The three legal open words of length 1 have norm exactly $\frac32$; longer ones exceed it.
+\item \emph{Legality is essential.} $\Dl\Dl$ has centre $(\frac34,0)$ in both modes. The empty word also has the same centre, the origin, in both. Lean checks the first example.
+\item \emph{Centres only.} The result does not say that open and fold tiles, or their circles, are disjoint. They are not.
+\end{itemize}
+
+\begin{rem}[B (why 484 boundary contacts)] The source also reports 484 legal centres lying on boundaries of the 364 door tiles of depth at most 6. The number can be derived. If a legal word $v$ is not a prefix of $w$, then $C(v)$ lies in the open set $\inn T(v)$, which misses $\inn T(w)$ and hence its closure $T(w)$. So only ancestors touch. An ancestor $v$ with $|v|=j$ and next step $e_{j+1}=u$ touches $T(w)$ exactly when every later step up to $m$ is $-u$. By Remark A, for $m\geq2$ a door has $e_m=e_{m-1}$ and no earlier repeat, which leaves only $j=m-1$ (always) and $j=m-3$ (when $e_{m-1}=-e_{m-2}$). Over depths $m\le M$, for $M\geq2$, this gives
+\[\frac{3^M-1}{2}+\frac{3^{M-1}-3}{2}\ \text{contacts};\qquad M=6:\ 364+120=484.\]
+\end{rem}
+
+\section{Formal verification}\label{sec:formal}
+A proof assistant checks every inference in a proof. The results below hold at every finite depth, not only at tested depths, relative to the formal definitions and the axioms listed.
+
+\subsection{Principal theorems verified in both systems}
+Table~\ref{tab:both} lists each result proved in both systems, with the name of its theorem in each.
+\begin{table}[!ht]\centering\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}L{5.9cm}L{4.9cm}L{4.6cm}@{}}\toprule
+Statement & Lean 4 & Rocq\\\midrule
+Lemma 3, uniqueness of signed digits & \code{signedValue\_injective\_fixed} & same name (bridge file)\\
+Theorem 1, image is $S_d$ for $d\ge1$ & \code{T1\_image} & \code{T1\_image}\\
+Theorem 1, injective at fixed depth & \code{T1\_fixed\_depth} & \code{T1\_fixed\_depth\_injective}\\
+Theorem 2, equal exact centres give equal words & \code{T1} & \code{T1\_uniqueness}\\
+Every legal word is decoded from its centre & \code{decode\_centre} & \code{decode\_centre}\\
+Every decoder output is legal and correct & \code{decode\_sound} & \code{decode\_sound}\\
+Theorem 4, the centre fixes the frame & \code{frame\_from\_centre} & \code{frame\_from\_centre}\\
+Lemma P1, children cover the parent & \code{T2\_cover} & \code{T2\_cover}\\
+Lemma P1, children have disjoint interiors & \code{T2\_disjoint} & \code{T2\_disjoint}\\
+A centre is inside a tile iff its word extends the tile's & \code{inside\_iff\_prefix} & \code{inside\_iff\_prefix}\\
+Theorem P(a), door exclusion & \code{door\_exclusion} & \code{door\_exclusion}\\
+Theorem P(b), offsets below any word & \code{subtree\_translate} & \code{subtree\_translate}\\
+Theorem P(d), every illegal word has a door & \code{illegal\_has\_door} & \code{unique\_door} (also unique)\\
+Proposition C & \code{cross\_mode} & \code{cross\_mode}\\\bottomrule
+\end{tabular}
+\caption{Theorem names in \code{NMA53\_Full.lean} and \code{NMA53.v}. Signed digits in Rocq are in \code{NMA53\_Bridge.v}.}\label{tab:both}
+\end{table}
+
+\textbf{In Rocq only:} \code{final\_move\_unique} (Theorem 3), \code{T4\_fold\_frame} (popcount formula), \code{flip\_twin} and \code{flip\_legal} (Lemmas 5.1, 5.2), and covering and disjointness for all real points (\code{cover\_real}, \code{disjoint\_real}).
+
+\textbf{Conventions of the formal versions.} The Lean file works with $p=X+Y$ and $q=X-Y$, and stores digits from the last movement to the first. T1 holds there for any fixed initial frame; the tile, decoder and cross-mode theorems use the standard frame $(1,1)$ and door $\Dl$. Main-file tile theorems are stated for rational points, which include every centre. The verified \code{decode} takes the mode and an exact centre; it is a new function.
+
+\subsection{Versions and axioms}
+Table~\ref{tab:ax} gives the exact file, system version and axioms. The axioms are those that each system itself reports for the listed theorems.
+\begin{table}[!ht]\centering\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}L{3.5cm}L{3.9cm}L{8cm}@{}}\toprule
+File (SHA-256 prefix) & System & Axioms used by its theorems\\\midrule
+\code{NMA53\_Full.lean}\newline{\footnotesize\texttt{e656611284bddcde}} & Lean 4.38.0-rc2, commit \code{f0762daa8872}; no Mathlib & \code{propext}, \code{Classical.choice}, \code{Quot.sound}: Lean's standard axioms, and no others\\
+\code{NMA53.v}\newline{\footnotesize\texttt{f341cd87823f9614}} & Coq 8.18.0 (Rocq), standard library & none\\
+\code{NMA53\_Bridge.v}\newline{\footnotesize\texttt{ce4417adb778fbd8}} & same & none\\
+\code{NMA53\_Real.v}\newline{\footnotesize\texttt{c53acde392d45afb}} & same & \code{sig\_forall\_dec}, \code{functional\_extensionality\_dep}, both from the standard real numbers\\\bottomrule
+\end{tabular}
+\caption{No file contains an unfinished proof or declares an axiom of its own. Lean 4.38.0-rc2 is a release candidate, chosen to match the version used for the starter file.}\label{tab:ax}
+\end{table}
+
+\subsection{The bridge between the two implementations}
+The two systems use separately written definitions, so agreement between them needs an argument. \code{NMA53\_Bridge.v} contains the Lean definitions of sign pairs, frames, digits and centre, copied by hand into Rocq, and proves:
+\begin{itemize}
+\item \code{pq\_agree}: for both modes, every initial frame and every word, the Lean-style values equal $X+Y$ and $X-Y$;
+\item \code{centre\_agree}: from the standard frame, the Lean-style centre equals the centre of \code{NMA53.v};
+\item \code{T1\_for\_lean\_centre}: so T1 holds in Rocq for the centre as the Lean file defines it.
+\end{itemize}
+The bridge has two limits. No tool checked the hand copy against the Lean text, so a reader should compare them. It covers the centre only, not legality, tiles or the decoder; agreement on legality and decoding rests on the finite comparison in Section~\ref{sec:py}.
+
+\subsection{Checker results}\label{sec:check}
+A compiled Lean proof can be exported and passed to other checkers. The Lean reference manual lists con-leche and con-ron among independently implemented kernels \cite{lean}; con-ron is a port of con-leche, so the two are not independent of each other.
+\begin{table}[!ht]\centering\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}L{6.6cm}L{5.2cm}L{3.6cm}@{}}\toprule
+Command & Output & Nature of check\\\midrule
+\code{leanchecker NMA53\_Full} & usage message, exit code 1 & \textbf{wrong call: nothing was checked}\\
+\code{leanchecker -{}-from-export full.ndjson} & ``Lean default kernel accepts the solution'' & replay in Lean's own kernel\\
+\code{con-leche -{}-verified full.ndjson} & accepted 68,833 declarations & separate kernel, in Lean\\
+\code{con-ron -{}-verified full.ndjson} & accepted 68,833 declarations & port of con-leche, in Rust\\
+\code{coqchk -silent -o NMA53 NMA53\_Bridge} & accepted; ``Axioms: $<$none$>$'' & Coq's separate checker\\
+\code{coqchk -silent -o NMA53\_Real} & accepted; library axioms listed & Coq's separate checker\\\bottomrule
+\end{tabular}
+\caption{The declaration count includes everything the proof depends on in Lean's core library. For \code{NMA53\_Real}, \code{coqchk} lists four axioms present in the loaded real-number library; the two theorems use the two in Table~\ref{tab:ax}.}\label{tab:check}
+\end{table}
+
+\textbf{Correction on record.} The first attempt used the first command above. It failed without checking anything, but an early copy of the README, already sent to the project author, said that the checker had accepted the file. The error was noticed in the same session, the export step \code{leanexport NMA53\_Full > full.ndjson} was added, and the README was corrected and sent again. The original failed output was seen on screen only; the logs hold a rerun of the same call.
+
+\subsection{Comparison with Python}\label{sec:py}
+Formal proofs concern the formal definitions. As a test that those definitions are the intended ones, we compared them with a Python program written from Section 2 before the formal work began.
+\begin{itemize}
+\item \emph{Lean:} exact centre, legality and decoder result, for every word of length 0 to 6 in both modes: $2\sum_{d=0}^{6}4^d=10{,}922$ cases, 0 mismatches.
+\item \emph{Rocq:} coordinates, legality and decoder result, for every word of length 0 to 5 in both modes: $2{,}730$ cases, 0 mismatches.
+\end{itemize}
+Claude wrote the Python program too, so a misreading of the source common to all three would not show up here. The program is a reference for the recurrence. It is not the project's memory implementation.
+
+\subsection{Three deliberately false variants}
+A system that accepted everything would make the results above worthless. Each variant changes one thing in the Lean file.
+\begin{table}[!ht]\centering\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}L{4.6cm}L{5.4cm}L{5.4cm}@{}}\toprule
+Change & Lean's response & Why it is false (proved in Lean)\\\midrule
+V1: legality dropped from cross-mode separation & rejected: legality of an arbitrary word cannot be decided & \code{V1\_false}: $\Dl\Dl$ has the same centre in both modes\\
+V2: door exclusion claimed for legal words & rejected: the proof needs an illegal word & \code{V2\_false}: the tile of $\A$ contains its own centre\\
+V3: Bet given Dalet's direction & rejected: cases Bet and Dalet left unproved, and later proofs fail & \code{V3\_false}: the two letters give the same signs\\\bottomrule
+\end{tabular}
+\caption{All three files fail with exit code 1. Rejection alone shows only that the old proof no longer works, so \code{Refutations.lean} also proves that each changed statement is false.}\label{tab:neg}
+\end{table}
+
+\subsection{Reproducing the results}\label{sec:rep}
+\begin{enumerate}
+\item Unpack the research package. Check the files with \code{sha256sum -c MANIFEST.sha256}.
+\item Install Lean 4.38.0-rc2 and Coq 8.18.0, with Python 3 available. Mathlib is not needed.
+\item Run \code{./verify.sh}. It repeats all 21 checks, including the calls that must fail, writes raw logs to \code{rerun\_logs/}, and ends with ``ALL CHECKS AS EXPECTED''. It took about 3 minutes on a two-core machine.
+\end{enumerate}
+\emph{In a browser:} paste all of \code{lean/NMA53\_Full.lean} into an empty editor at \code{live.lean-lang.org}. Expect 14 ``depends on axioms'' messages and no errors. This does not run the separate checkers.
+
+\emph{By hand:}
+\begin{quote}\small\ttfamily
+lean -o NMA53\_Full.olean NMA53\_Full.lean\\
+LEAN\_PATH=.\ leanexport NMA53\_Full > full.ndjson\\
+leanchecker -{}-from-export full.ndjson\\
+con-leche -{}-verified full.ndjson\\
+coqc NMA53.v; coqc NMA53\_Real.v; coqc NMA53\_Bridge.v\\
+coqchk -silent -o NMA53 NMA53\_Bridge
+\end{quote}
+
+\section{Two proof systems are not two mathematicians}\label{sec:indep}
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}L{7.6cm}L{7.8cm}@{}}\toprule
+What dual-system verification supports & What it does not supply\\\midrule
+Each proof is free of faulty steps, in two systems with different foundations and separate code. & An independent author. Claude wrote nearly all of both developments, and the second followed the first.\\
+A software fault would have to affect both systems to produce a false result unnoticed. & Assurance that a definition or statement says what was intended. The same misreading could appear in both.\\
+The two definitions of a centre agree (bridge). & Judgement of significance, or of what is already known.\\\bottomrule
+\end{tabular}\end{center}
+The source grades evidence by independence (I0--I3) and coverage (C0--C4, with C4 a proof) \src{16}. The coverage of the theorems in Table~\ref{tab:both} is C4. We do not claim I3, because the implementations share an author. No line of either development has been read, as far as the record shows, by a human mathematician.
+
+\section{What remains unverified}\label{sec:open}
+\textbf{Mathematical claims.}
+\begin{itemize}
+\item \emph{Written proof only:} density in Theorem P(c); disjointness of distinct door tiles, the area fraction $1-(3/4)^d$ and the $3^d$ and $4^d-3^d$ counts; Remarks A and B; the first three implications in Section~\ref{sec:cross}.
+\item \emph{One system only:} the results listed as ``in Rocq only'' above.
+\item \emph{Not examined here:} all circle geometry in the source, including the covered fractions $\frac12+\frac1\pi$ and $\frac12+\frac1{2\pi}$, the stacking of folded copies, the seams, the wheel formulas for other numbers of letters, and Theorem 5b.
+\end{itemize}
+\textbf{Architectural and software claims.}
+\begin{itemize}
+\item \emph{Existing code.} \code{decode51.py}, its serializer and patch, the \code{NMA51.point} format and the checkpoint tests were not supplied with the source and are not verified. In particular, source Theorem 6 (correctness of that decoder) is not confirmed by our verified \code{decode}.
+\item \emph{Navigation.} SEEK, TRAVERSE, ENTER, RETURN, BACK, HOME and REWIND are proposed contracts \src{15}. None is formalized. Full nested reversal was recorded as inconclusive \src{16}.
+\item \emph{Storage.} No advantage in compression, scaling or partial loading is shown. Precision grows linearly with depth.
+\item \emph{Integrity.} Nothing here establishes authenticity. The source reports that a forged archive was accepted \src{16--17}.
+\item \emph{Identity and capacity.} Permanent identity, expandable addressing and overflow behaviour are untested here.
+\item \emph{Interpretation.} The readings of the geometry as memory, and the historical and textual material, are outside the scope of any proof.
+\end{itemize}
+
+\textbf{Relation to known work.} In $(p,q)$ coordinates, $2^{-d}S_d$ is the set of centres of the $2^d\times2^d$ equal cells of $[-1,1]^2$. Theorem 1 is thus close to a familiar fact: a quadtree path identifies its cell, and quaternary cell codes are standard \cite{garg}. Forbidding certain successive letters resembles graph-directed constructions \cite{mw}. Lemma 3 is ordinary binary notation with digits $\pm1$. We know these references from their abstracts and general knowledge, and made only a brief search. We claim no novelty, and expect that much of this is not new.
+
+\section{AI contribution disclosure}
+\begin{itemize}
+\item \textbf{Source.} The T1 text is written by the author of the NMA51 report \src{10}, which the dossier attributes to Claude \src{18}. The dossier does not name who compiled Revisions 2--7 or who gave the ``external review'' behind T1 revision 1.
+\item \textbf{ChatGPT.} The project attributes to ChatGPT the Lean starter file, meaning the definitions of letters, modes, frames, digits and centre, and the first two lemmas, with a first check in a browser. That text is unchanged in \code{NMA53\_Full.lean}, except that \code{import Mathlib} became two notation lines.
+\item \textbf{Claude (Opus 5.6)} wrote the rest of the Lean development, all of the Rocq development, the bridge, the Python program, the false variants, the scripts, Theorem P in its present form, Remarks A and B, Proposition C, the figures and this text. It also ran every check reported here.
+\item \textbf{Human contribution.} The human project author commissioned the work, supplied the source and the starter, enabled the software and set the contents of this document. Their part in the ideas, and any other AI help with planning, should be stated by them: \underline{\hspace{4cm}}.
+\item \textbf{Interest.} Claude is reporting on its own work. The machine checks can be rerun by anyone, which is why the package is supplied, but the choice of definitions and the account of what they mean need a human reader. An AI system cannot take responsibility for a paper; a named person should do so before any submission.
+\end{itemize}
+
+\section{Questions for human mathematical reviewers}
+\textbf{On the formalization (most useful)}
+\begin{enumerate}[label=Q\arabic*.,leftmargin=2.6em]
+\item Do the formal definitions of the letters, frame update, centre, legality, tile and interior match Sections 2 and \ref{sec:part}?
+\item Do the theorems in Table~\ref{tab:both} say what the corresponding written statements say, with no hidden restriction or vacuous hypothesis?
+\item Is the hand-copied Lean text in \code{NMA53\_Bridge.v} faithful to \code{NMA53\_Full.lean}?
+\item Is it adequate to state the tile theorems for rational points, with covering and disjointness repeated for real points?
+\end{enumerate}
+\noindent\textbf{On results without a machine check}
+\begin{enumerate}[label=Q\arabic*.,leftmargin=2.6em,resume]
+\item Are density in Theorem P(c), and disjointness and area in P(d), proved correctly?
+\item Is Remark A right in both modes, and is the case analysis in Remark B exhaustive for every $M\ge2$?
+\item Do the implications listed in Section~\ref{sec:cross} follow from the two norm bounds?
+\end{enumerate}
+\noindent\textbf{On statement and context}
+\begin{enumerate}[label=Q\arabic*.,leftmargin=2.6em,resume]
+\item Theorem P uses only that every extension of an illegal word is illegal. Should it be stated for every such rule?
+\item Which existing results contain Theorems 1--4, Theorem P or Proposition C as special cases?
+\item Does anything here merit separate publication, or is it best presented as a formalized exposition of known ideas?
+\end{enumerate}
+
+\noindent\begin{minipage}{\textwidth}\small\vspace{6pt}
+\textbf{Reviewer record.} Please mark each \emph{correct}, \emph{correct with changes}, \emph{incorrect} or \emph{not checked}.\\[4pt]
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}|p{2.85cm}|p{2.55cm}|p{2.55cm}|p{2.55cm}|p{2.9cm}|@{}}\hline
+Formal definitions & Theorems 1--4 & Theorem P & Proposition C & Remarks A, B\\\hline
+&&&&\\\hline\end{tabular}\\[7pt]
+Name, affiliation and any AI assistance used: \hrulefill\\[6pt]
+Conflicts of interest: \hrulefill\ Date: \underline{\hspace{3cm}}
+\end{minipage}
+
+\section{Next phase: NMA54}\label{sec:next}
+T1 shows that a centre determines a word. It does not show that a centre determines a history: two journeys can end at the same point by different routes. The source gives the example of Iris and Cedar, which share a local centre but have different callers \src{15}. NMA54 will treat this separately. In the source's terms, HOME restores and verifies the enclosing contexts, while REWIND reverses every recorded movement, including completed child journeys \src{15}. Neither is claimed here.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{src} \emph{NMA52 Geometric Foundations, Revision 7}. Unpublished dossier, 73 pp., December 2026.
+\bibitem{lean} \emph{The Lean Language Reference}, chapter ``External Kernels''. \url{https://lean-lang.org/doc/reference/latest/External-Kernels/}, accessed 26 December 2026 through a search extract.
+\bibitem{garg} I. Gargantini, An effective way to represent quadtrees, \emph{Communications of the ACM} \textbf{25} (1982), 905--910.
+\bibitem{mw} R. D. Mauldin and S. C. Williams, Hausdorff dimension in graph directed constructions, \emph{Trans. Amer. Math. Soc.} \textbf{309} (1988), 811--829.
+\end{thebibliography}
+\end{document}

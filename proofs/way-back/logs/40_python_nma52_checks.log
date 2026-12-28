@@ -1,0 +1,12 @@
+$ python3 nma52_checks.py
+C1 Theorem 1 image = S_d, |S_d|=4^d: d<=9, both modes
+C2 round trip and displacement form of legality: 699048 words
+C3 closed-form frame: 87380 exhaustive d<=8 + 20000 random, length<=400
+C4 9841 centres x 364 door tiles = 3582124 pairs; interior 0 boundary 484 non-ancestor 0 contacts per tile {1: 244, 2: 120}
+C5 subtree translate: 200 (door,relative depth) cases
+C6 legal open centres have |x|+|y| >= 3/2: d<=10; min norm by depth [1.5, 2.25, 1.875, 1.6875, 1.59375, 1.546875, 1.5234375, 1.51171875, 1.505859375, 1.5029296875]
+   DD: (3, 0) (1, 0) -> 3/4 and 3*1/4
+C7 GDG -> -2 -3 /8
+C8 flip twin: 8192 cases
+area [75.0, 42.1875, 23.7305, 10.0113, 3.1676, 0.3171] 0.26185950714291506
+[exit code 0]

@@ -1,0 +1,4 @@
+$ lean Starter_NoMathlib.lean
+'NMA53.signedValue_injective_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NMA53.signs_injective' depends on axioms: [propext]
+[exit code 0]

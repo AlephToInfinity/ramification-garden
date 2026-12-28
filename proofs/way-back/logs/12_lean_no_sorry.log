@@ -1,0 +1,2 @@
+$ grep -nE "sorry|admit|^axiom|native_decide|unsafe|implemented_by|debug\." NMA53_Full.lean
+[exit code 1]
