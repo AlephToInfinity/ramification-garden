@@ -160,7 +160,7 @@ window.PROOF_NODES=[
     "requires": [
       "binary"
     ],
-    "note": "Independent higher-dimensional model, K=1/2. Its new results are not formally verified."
+    "note": "Independent higher-dimensional model, K=1/2. The four-dimensional open spectrum and all-dimensional empty centre have Lean proofs of the discrete model; the general product law remains written."
   },
   {
     "id": "cube-model",
@@ -201,7 +201,7 @@ window.PROOF_NODES=[
     "requires": [
       "products"
     ],
-    "note": "Exact examples and written spectrum proof: 3 first in dimension 3, 5 forbidden. Formal verification pending."
+    "note": "The original general spectra remain written proofs. The specific dimension-four open result now has a separately indexed Lean proof; cube and fixed-frame lists remain written."
   },
   {
     "id": "memory",
@@ -253,5 +253,32 @@ window.PROOF_NODES=[
       "reverse"
     ],
     "note": "The garden's existing replay statement; see its original evidence label."
+  },
+  {
+    "id": "empty-centre",
+    "address": "בדבא",
+    "title": "The empty centre",
+    "formulas": [
+      "centre.empty",
+      "centre.bridge"
+    ],
+    "requires": [
+      "cube-model"
+    ],
+    "note": "Lean proves the discrete empty-centre theorem for arbitrary dimension. The higher-dimensional real-limit bridge is a separate written proof. No sphere or finite-address claim."
+  },
+  {
+    "id": "sixteen-formal",
+    "address": "בדגב",
+    "title": "Sixteen doors: formal spectrum",
+    "formulas": [
+      "sixteen.bound",
+      "sixteen.complete"
+    ],
+    "requires": [
+      "cube-model",
+      "empty-centre"
+    ],
+    "note": "Lean-only discrete result, checked for arbitrary optional first-door closure as a bound; completeness is for all first doors open. The general product law is not needed as a formal dependency."
   }
 ];
