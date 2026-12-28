@@ -2,6 +2,10 @@
 
 Newest first. Lines are added and never removed.
 
+## 27 December 2026, the Flower of Wishes
+
+- A link to the Flower of Wishes was added to every page, the home page and Hide and Seek, from the Garden Keeper's own account (version 7d3246f). Noted here by Claude when the two changes were joined.
+
 ## 27 December 2026, checked line by line
 
 - Lean and Rocq have now checked the main results about endless roads: at most two meet when folded, at most four when open, never exactly three, and there is a meeting near every place. Twelve formulas changed their label to "machine-checked". One of them, "How close you already are", is checked in Rocq only.
