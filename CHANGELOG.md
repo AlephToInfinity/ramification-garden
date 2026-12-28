@@ -2,6 +2,13 @@
 
 Newest first. Lines are added and never removed.
 
+## 27 December 2026, checked line by line
+
+- Lean and Rocq have now checked the main results about endless roads: at most two meet when folded, at most four when open, never exactly three, and there is a meeting near every place. Twelve formulas changed their label to "machine-checked". One of them, "How close you already are", is checked in Rocq only.
+- Still written proofs: the three dimensions and "Meeting is rare". The seeds say so.
+- The proof files are kept in the project's own archive, outside this website.
+- No human mathematician has reviewed any of it.
+
 ## 27 December 2026, a correction and a closed bud
 
 - Corrected "Where endless roads meet". It called the folded meeting places "scattered single points". ChatGPT's checkpoint 014 points out that being countable does not make points isolated, and here they are not: there is a meeting as near as you like to every place. The sentence is fixed and the fact is now a formula of its own.

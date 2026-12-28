@@ -25,6 +25,7 @@ There is nothing to install or build. Open `index.html`, or serve the folder.
 ## What is known
 
 - Within one mode, folded or open, one exact point has only one address. This is machine-checked in Lean and Rocq. No human mathematician has reviewed it.
+- Endless roads can meet: at most two at one place when folded, at most four when open, never exactly three. Also machine-checked, and also not reviewed by a human mathematician.
 - The other formulas carry their own labels, from "definition" to "tested, not proved".
 - Whether nested geometry helps people or AIs remember better is not known. No test so far has shown that it does.
 

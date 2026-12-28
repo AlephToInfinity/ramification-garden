@@ -274,7 +274,7 @@ window.GARDEN={
      "name": "The closed door, seen as a direction",
      "formula": "folded: never the same direction twice in a row.   open: never straight back",
      "plain": "The closed letter always stands for exactly one direction. The way the frame turns decides which.",
-     "evidence": "written proof",
+     "evidence": "machine-checked",
      "source": "Infinite Addresses 009, GPT-032; found separately by Claude"
     },
     {
@@ -1795,7 +1795,7 @@ window.GARDEN={
    "icon": "⇥",
    "title": "The first door knows the way",
    "tagline": "The same road, read from the beginning.",
-   "status": "Written proof, awaiting human review",
+   "status": "Machine-checked, awaiting human review",
    "body": "The way back can also be read forwards. The first step is bigger than all the later steps together, so it always shows in the point. Read it, take it away, and the rest is a smaller journey of the same kind.",
    "question": "What else can be read from the beginning without knowing the end?",
    "formulas": [
@@ -1812,7 +1812,7 @@ window.GARDEN={
      "name": "The first direction always wins",
      "formula": "up first:  y − |x| ≥ 2⁻ᵈ > 0",
      "plain": "The bigger coordinate, with its sign, is the first direction. The other three directions work the same way.",
-     "evidence": "written proof",
+     "evidence": "machine-checked",
      "source": "Infinite Addresses 006, GPT-011 and GPT-013"
     },
     {
@@ -1820,7 +1820,7 @@ window.GARDEN={
      "name": "Take the first letter away",
      "formula": "C(w′) = R⁻¹(2 C(αw′) − v)",
      "plain": "α is the first letter, v its direction and R its turn. Double, subtract, turn back, and you have the rest of the road.",
-     "evidence": "written proof",
+     "evidence": "machine-checked",
      "source": "Infinite Addresses 006, GPT-015 and GPT-022"
     },
     {
@@ -1828,7 +1828,7 @@ window.GARDEN={
      "name": "The same in whole numbers",
      "formula": "I(αw′) = 2ᵈ⁻¹ v + R I(w′)",
      "plain": "I is the point times 2ᵈ. No fractions are needed.",
-     "evidence": "written proof",
+     "evidence": "machine-checked",
      "source": "Infinite Addresses 007, GPT-023"
     },
     {
@@ -1836,7 +1836,7 @@ window.GARDEN={
      "name": "Knowing when you are home",
      "formula": "C(w) = 0  only for the empty word",
      "plain": "So the reader stops by itself. Nobody has to say how long the road was.",
-     "evidence": "written proof",
+     "evidence": "machine-checked",
      "source": "Infinite Addresses 007, GPT-024 and GPT-025"
     },
     {
@@ -1857,7 +1857,7 @@ window.GARDEN={
    "icon": "…",
    "title": "Roads without end",
    "tagline": "Keep walking forever, and you still arrive somewhere.",
-   "status": "Written proof, awaiting human review",
+   "status": "Partly machine-checked, awaiting human review",
    "body": "The steps halve each time, so an endless road settles on one exact place. All those places together make a shape that is more than a line and less than a solid square.",
    "question": "How much of the shape can be known from a road that never finishes?",
    "pictures": [
@@ -1885,8 +1885,8 @@ window.GARDEN={
      "id": "endless.near",
      "name": "How close you already are",
      "formula": "after d letters, within κ / 2ᵈ",
-     "plain": "Each letter halves how far there is left to go. (Measured across plus up.)",
-     "evidence": "elementary",
+     "plain": "Each letter halves how far there is left to go. (Measured across plus up.) (Checked in Rocq only.)",
+     "evidence": "machine-checked",
      "source": "Formula addendum 001, GPT-005"
     },
     {
@@ -1902,7 +1902,7 @@ window.GARDEN={
      "name": "Turning changes the letters, not the picture",
      "formula": "K folded = K with a frame that never turns",
      "plain": "Folded or without turning, the rule is never the same direction twice. The same places are reached, spelled with different letters.",
-     "evidence": "written proof",
+     "evidence": "machine-checked",
      "source": "Infinite Addresses 009, GPT-033; found separately by Claude"
     }
    ],
@@ -1915,7 +1915,7 @@ window.GARDEN={
    "icon": "⋎",
    "title": "Where endless roads meet",
    "tagline": "Roads that end never meet. Roads that never end can.",
-   "status": "Written proof, awaiting human review",
+   "status": "Mostly machine-checked, awaiting human review",
    "body": "Every road that ends has a place all its own. Two endless roads can arrive at the same place. There the place alone cannot say which road was taken, so the road has to be kept. ChatGPT and Claude each found the main results without seeing the other’s, and ChatGPT then reviewed Claude’s proof.",
    "question": "When two journeys arrive at one place, what must each still remember?",
    "pictures": [
@@ -1954,14 +1954,14 @@ window.GARDEN={
      "name": "One number, two spellings",
      "formula": "+ − − − …  =  − + + + …",
      "plain": "Just as 0.999… = 1. This is the only way two different roads can reach the same place.",
-     "evidence": "elementary",
+     "evidence": "machine-checked",
      "source": "Infinite Addresses 008; Claude, Infinite Roads That Meet"
     },
     {
      "id": "meeting.folded",
      "name": "Folded: at most two roads",
      "formula": "most roads to one place = 2,   dim M = 0",
-     "plain": "M is the set of meeting places. Folded, there are endlessly many, but they could be listed one by one: first, second, third…",
+     "plain": "M is the set of meeting places. Folded, there are endlessly many, but they could be listed one by one: first, second, third… (The “at most two” and the list are machine-checked. The dimension is a written proof.)",
      "evidence": "written proof",
      "source": "Infinite Addresses 009, GPT-035 and GPT-037; found separately by Claude"
     },
@@ -1970,14 +1970,14 @@ window.GARDEN={
      "name": "Two roads, one place",
      "formula": "א(דאבג)…  and  ב(גבאד)…  →  (−1/3, 1/3)",
      "plain": "The letters in brackets repeat forever.",
-     "evidence": "written proof",
+     "evidence": "machine-checked",
      "source": "Infinite Addresses 011, GPT-041"
     },
     {
      "id": "meeting.open",
      "name": "Open: at most four roads",
      "formula": "most roads to one place = 4,   dim M = 1",
-     "plain": "Open, the meeting places include whole line pieces.",
+     "plain": "Open, the meeting places include whole line pieces. (The “at most four” and a whole line of meetings are machine-checked. The dimension is a written proof.)",
      "evidence": "written proof",
      "source": "Infinite Addresses 009, GPT-038 to GPT-040; found separately by Claude"
     },
@@ -1986,7 +1986,7 @@ window.GARDEN={
      "name": "Four roads, one place",
      "formula": "אדג(דב)…,  אדב(אג)…,  בגד(גא)…,  בגא(בד)…  →  (−9/8, 9/8)",
      "plain": "All four are legal, and all four arrive.",
-     "evidence": "written proof",
+     "evidence": "machine-checked",
      "source": "Infinite Addresses 011, GPT-043; found separately by Claude"
     },
     {
@@ -1994,7 +1994,7 @@ window.GARDEN={
      "name": "Never exactly three",
      "formula": "folded: 1 or 2.   open: 1, 2 or 4",
      "plain": "When both diagonals have two spellings, the choices either cancel or multiply. They never leave three.",
-     "evidence": "written proof",
+     "evidence": "machine-checked",
      "source": "Claude, Infinite Roads That Meet; reviewed in Infinite Addresses 012, GPT-046"
     },
     {
@@ -2002,7 +2002,7 @@ window.GARDEN={
      "name": "A meeting near every place",
      "formula": "M is dense in K",
      "plain": "Any road that stops can be continued in two ways that meet again. So as close as you like to every place, there is a meeting. The meeting places are few, but they are not far apart.",
-     "evidence": "written proof",
+     "evidence": "machine-checked",
      "source": "Claude, after a correction in Infinite Addresses 014"
     },
     {
@@ -2014,7 +2014,7 @@ window.GARDEN={
      "source": "Infinite Addresses 006, GPT-019"
     }
    ],
-   "note": "What is still open: these proofs have not been written out for a computer to check line by line, as was done for “The way back from a point”. ChatGPT closed this investigation on 27 December 2026 and named that as the remaining work.",
+   "note": "Two computer proof checkers, Lean and Rocq, have now checked these results line by line, all but the dimensions and the last formula, “Meeting is rare”. Those still rest on written proofs.",
    "founding": false
   },
   {
