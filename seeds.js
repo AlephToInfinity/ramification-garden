@@ -197,6 +197,12 @@ window.GARDEN={
    "a": "empty-hypercube-centre",
    "b": "meeting",
    "why": "The two-spelling lemma explains why any coordinate at zero must flip between the first two steps."
+  },
+  {
+   "kind": "same formula",
+   "a": "general-hypercube-theorem",
+   "b": "hypercube-multiplicity",
+   "why": "Normalizes the earlier pointwise product rule into the exact minimum-dimension theorem."
   }
  ],
  "seeds": [
@@ -2267,6 +2273,60 @@ window.GARDEN={
      "evidence": "written proof",
      "source": "ChatGPT, higher-dimensional real-limit bridge; Claude's discrete definition meet and recurrence pos",
      "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/sixteen-doors/README.md"
+    }
+   ],
+   "founding": false
+  },
+  {
+   "id": "general-hypercube-theorem",
+   "parent": "hypercube-multiplicity",
+   "branch": "Geometry",
+   "icon": "✧",
+   "title": "The Hypercube Multiplicity Theorem",
+   "tagline": "The binary digits tell us which multiplicities exist and in which dimension.",
+   "status": "Written theorem, constructive witnesses and exact independent tests; general Lean/Rocq verification pending.",
+   "body": "In the alternating-frame 2^D-corner model with shrink ratio 1/2, the earliest binary pivot and the next step contribute two disjoint restrictions. Every positive multiplicity is a power of two times at most two nontrivial Mersenne factors. The new theorem gives the exact minimum dimension and proves the same spectrum for every optional closed first door. The earlier fixed-frame and 22-door models are separate.",
+   "question": "Can the two independent finite choice filters and constructive witnesses be checked in Lean for arbitrary dimension?",
+   "try": [
+    "proof-map.html#general-theorem",
+    "Walk to the theorem"
+   ],
+   "formulas": [
+    {
+     "id": "general.spectrum",
+     "name": "The single classification",
+     "formula": "M = 0, 1, 2^p, 2^p(2^r−1), or 2^p(2^r−1)(2^s−1)",
+     "plain": "For the alternating-frame corner model only; r,s≥2, p≥0. No other positive form can occur. The minimum-dimension conditions on the next card are necessary and sufficient.",
+     "evidence": "written proof",
+     "source": "ChatGPT, The Hypercube Multiplicity Theorem, 28 December 2026; builds on joint work with Claude and Lalo",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/general-hypercube/README.md"
+    },
+    {
+     "id": "general.dimension",
+     "name": "Minimum dimension",
+     "formula": "δ(0)=δ(1)=1; δ(2^p)=max(2,p) (p≥1); δ(2^p(2^r−1))=r+max(p,1); δ(2^p(2^r−1)(2^s−1))=p+r+s",
+     "plain": "Every admitted number occurs precisely in dimensions D≥δ(M). Each nontrivial factor group needs its own coordinates; the single odd group needs one extra coordinate when p=0. These are exact first dimensions, not estimates.",
+     "evidence": "written proof",
+     "source": "ChatGPT, The Hypercube Multiplicity Theorem, 28 December 2026; builds on joint work with Claude and Lalo",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/general-hypercube/README.md"
+    },
+    {
+     "id": "general.closed",
+     "name": "Closing one first door leaves the spectrum unchanged",
+     "formula": "{M_D,h(x)} = {M_D,none(x)}",
+     "plain": "For every individual optional closed corner h. The pointwise number may change; the set of possible counts across all points does not. The proof constructs witnesses with a common first door and reflects one coordinate if needed.",
+     "evidence": "written proof",
+     "source": "ChatGPT, The Hypercube Multiplicity Theorem, 28 December 2026; builds on joint work with Claude and Lalo",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/general-hypercube/README.md"
+    },
+    {
+     "id": "general.binary",
+     "name": "Recognise admissible numbers from bits",
+     "formula": "M=2^p u (u odd); u≡3 mod 4: u+1=2^r; u≡1 mod 4, u>1: 2^bitlength(u)+1−u=2^r+2^s",
+     "plain": "If u=1 use the power-of-two case. For the two-factor case the two set-bit positions must sum to bitlength(u), or a single bit at t encodes r=s=t−1 and 2(t−1)=bitlength(u). Require r,s≥2. This determines the minimum dimension without factor search.",
+     "evidence": "written proof",
+     "source": "ChatGPT, The Hypercube Multiplicity Theorem, 28 December 2026; builds on joint work with Claude and Lalo",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/general-hypercube/README.md"
     }
    ],
    "founding": false
