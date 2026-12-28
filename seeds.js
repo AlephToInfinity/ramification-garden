@@ -154,6 +154,30 @@ window.GARDEN={
    "a": "hypercube-multiplicity",
    "b": "meeting",
    "why": "The square's never-three theorem remains true. The eight-corner cube allows three, and the new product rule describes all hypercube dimensions."
+  },
+  {
+   "kind": "proof map",
+   "a": "proof-garden",
+   "b": "decode",
+   "why": "Finite address uniqueness and decoding are the first formal roots of the proof map."
+  },
+  {
+   "kind": "proof map",
+   "a": "proof-garden",
+   "b": "meeting",
+   "why": "The machine-checked square multiplicity results and written dimension results retain separate evidence."
+  },
+  {
+   "kind": "proof map",
+   "a": "proof-garden",
+   "b": "hypercube-multiplicity",
+   "why": "The newer general product formula is nested as a written proof, with formal checking pending."
+  },
+  {
+   "kind": "proof map",
+   "a": "proof-garden",
+   "b": "journey",
+   "why": "The reversible journey theorems identify the memory model's guarantees."
   }
  ],
  "seeds": [
@@ -2146,6 +2170,23 @@ window.GARDEN={
      "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/hypercube-multiplicity/README.md"
     }
    ]
+  },
+  {
+   "id": "proof-garden",
+   "parent": "road-home",
+   "branch": "Foundation",
+   "icon": "✧",
+   "title": "The Garden of Proofs",
+   "tagline": "Every theorem keeps its statement, evidence and road home.",
+   "status": "Prototype proof map; existing evidence retained.",
+   "body": "An experimental nested index of mathematical research. The four-letter geometry gives each record a legal address and an exact road home. Reading dependencies are sideways connections, distinct from the storage ancestry. The map links to the existing proof evidence without upgrading its status.",
+   "question": "Does geometric organization help a model find relevant lemmas and reconstruct proofs more reliably than a flat index or an ordinary graph?",
+   "try": [
+    "proof-map.html",
+    "Walk the proof map"
+   ],
+   "formulas": [],
+   "founding": false
   }
  ]
 };
