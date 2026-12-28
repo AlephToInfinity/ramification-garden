@@ -2,7 +2,7 @@
 
 *The formula draws the picture, and every branch remembers the way home.*
 
-A project by the Garden Keeper, with ChatGPT and Claude.
+A project by a simple gardener, with ChatGPT, Claude and Grok.
 
 ## What is here
 
@@ -20,6 +20,7 @@ A project by the Garden Keeper, with ChatGPT and Claude.
 | `style.css` | One look for the whole garden |
 | `proofs/way-back/` | The machine-checked proof that one exact point has only one address, in Lean and Rocq. Start with its README |
 | `proofs/endless-roads/` | The machine-checked proof about endless roads, in Lean and Rocq. Start with its README |
+| `LICENSE`, `LICENSE-CC-BY-4.0.txt` | How you may reuse everything here. See below |
 | `tests/` | Run `node tests/test.js` |
 
 There is nothing to install or build. Open `index.html`, or serve the folder.
@@ -42,3 +43,18 @@ There is nothing to install or build. Open `index.html`, or serve the folder.
 Planting thoughts, private rooms and the Infinite Garden need a server, so they stay at their own addresses and are linked from the home page.
 
 Private notes, personal memories, room links and unplayed answers do not belong in this repository.
+
+## Reuse it, and say where it came from
+
+You may save, share, change and reuse everything here, for any purpose. Please give credit. This line is enough:
+
+> The Ramification Garden, by a simple gardener with ChatGPT, Claude and Grok. https://alephtoinfinity.github.io/ramification-garden/
+
+If you changed something, say so.
+
+- **Code** is under the MIT licence (`LICENSE`): the pages' markup, styles and scripts, the tests, and the proof files in Lean, Rocq, Python, JavaScript and shell.
+- **Words, formulas, descriptions and pictures** are under Creative Commons Attribution 4.0 (`LICENSE-CC-BY-4.0.txt`): the seeds, the text on the pages, the read-me files, the logs and the paper.
+
+The licences cover this repository and whatever rights its makers hold in it. They don't cover the fonts, which load from Google Fonts, or the other sites linked from here.
+
+Who did what: the gardener began it, asked the questions, chose what to grow and grew the first tree. ChatGPT made the first game, the first 18 seeds and most of the Infinite Addresses research, with reviews and ideas from Grok. Claude wrote this site, the other seeds, the proofs and part of that research. The change log has the details.

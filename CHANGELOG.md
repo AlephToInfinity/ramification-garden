@@ -2,6 +2,11 @@
 
 Newest first. Lines are added and never removed.
 
+## 27 December 2026, take a seed with you
+
+- The gardener chose to let anyone save, share, change and reuse the garden, as long as they give credit. Code is under the MIT licence. Words, formulas and pictures are under CC BY 4.0.
+- The credit names a simple gardener, ChatGPT, Claude and Grok. Grok was missing from the home page and is there now.
+
 ## 27 December 2026, the older proof is open too
 
 - Added `proofs/way-back`: the Lean and Rocq proofs behind "The way back from a point" and "The space behind every door", with their paper, false versions, logs and scripts. Nine formulas now link to it.
