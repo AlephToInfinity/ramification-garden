@@ -118,6 +118,30 @@ window.GARDEN={
    "a": "roads",
    "b": "road-home",
    "why": "Many roads, one place, nothing forgotten."
+  },
+  {
+   "kind": "same formula",
+   "a": "first-door",
+   "b": "six",
+   "why": "The biggest coordinate, with its sign, is the first direction. With four letters the frame must then be turned back; with six doors it does not turn."
+  },
+  {
+   "kind": "related, not the same",
+   "a": "endless",
+   "b": "depth",
+   "why": "log₂ 3 in both: the size of the shape, and the bits needed to name each new letter. Three choices for every halving give them both."
+  },
+  {
+   "kind": "related, not the same",
+   "a": "meeting",
+   "b": "roads",
+   "why": "In both, several roads reach one place. There it happens after a few steps. Here it needs a road without end."
+  },
+  {
+   "kind": "echo",
+   "a": "meeting",
+   "b": "twins",
+   "why": "Different roads, one place, and a reason to keep both."
   }
  ],
  "seeds": [
@@ -238,6 +262,22 @@ window.GARDEN={
      "plain": "Counting HOME as one.",
      "evidence": "elementary",
      "source": "NMA54 Geometric Foundations, Revision 9, p. 41"
+    },
+    {
+     "id": "letters.direction",
+     "name": "The closed door, seen as a direction",
+     "formula": "folded: never the same direction twice in a row.   open: never straight back",
+     "plain": "The closed letter always stands for exactly one direction. The way the frame turns decides which.",
+     "evidence": "written proof",
+     "source": "Infinite Addresses 009, GPT-032; found separately by Claude"
+    },
+    {
+     "id": "letters.states",
+     "name": "The places a traveller can stand",
+     "formula": "4 closed doors × 4 ways to face = 16 states, 3 ways out of each",
+     "plain": "From home, a folded journey can reach all 16. An open journey reaches 8.",
+     "evidence": "counted",
+     "source": "Infinite Addresses 004; counted from this site’s code by Claude"
     }
    ],
    "about_formulas": "Each letter is an instruction: move, halve the size, and turn the local frame. An address is the list of instructions in order.",
@@ -1741,6 +1781,226 @@ window.GARDEN={
     "walk.html",
     "Watch a journey being written down"
    ]
+  },
+  {
+   "id": "first-door",
+   "parent": "decode",
+   "branch": "Geometry",
+   "icon": "⇥",
+   "title": "The first door knows the way",
+   "tagline": "The same road, read from the beginning.",
+   "status": "Written proof, awaiting human review",
+   "body": "The way back can also be read forwards. The first step is bigger than all the later steps together, so it always shows in the point. Read it, take it away, and the rest is a smaller journey of the same kind.",
+   "question": "What else can be read from the beginning without knowing the end?",
+   "formulas": [
+    {
+     "id": "first-door.tail",
+     "name": "The rest is always smaller",
+     "formula": "½ − 2⁻ᵈ < ½",
+     "plain": "The first step has length ½. All the later steps together fall short of it. (Measured across plus up, with the open scale of 3 taken out.)",
+     "evidence": "elementary",
+     "source": "Formula addendum 001, GPT-009"
+    },
+    {
+     "id": "first-door.margin",
+     "name": "The first direction always wins",
+     "formula": "up first:  y − |x| ≥ 2⁻ᵈ > 0",
+     "plain": "The bigger coordinate, with its sign, is the first direction. The other three directions work the same way.",
+     "evidence": "written proof",
+     "source": "Infinite Addresses 006, GPT-011 and GPT-013"
+    },
+    {
+     "id": "first-door.suffix",
+     "name": "Take the first letter away",
+     "formula": "C(w′) = R⁻¹(2 C(αw′) − v)",
+     "plain": "α is the first letter, v its direction and R its turn. Double, subtract, turn back, and you have the rest of the road.",
+     "evidence": "written proof",
+     "source": "Infinite Addresses 006, GPT-015 and GPT-022"
+    },
+    {
+     "id": "first-door.whole",
+     "name": "The same in whole numbers",
+     "formula": "I(αw′) = 2ᵈ⁻¹ v + R I(w′)",
+     "plain": "I is the point times 2ᵈ. No fractions are needed.",
+     "evidence": "written proof",
+     "source": "Infinite Addresses 007, GPT-023"
+    },
+    {
+     "id": "first-door.end",
+     "name": "Knowing when you are home",
+     "formula": "C(w) = 0  only for the empty word",
+     "plain": "So the reader stops by itself. Nobody has to say how long the road was.",
+     "evidence": "written proof",
+     "source": "Infinite Addresses 007, GPT-024 and GPT-025"
+    },
+    {
+     "id": "first-door.check",
+     "name": "Tried on this garden",
+     "formula": "177,146 cases to depth 10, and 400 long ones:  0 wrong",
+     "plain": "Every road of up to 10 letters in both modes, and random roads of 100 to 999 letters.",
+     "evidence": "counted",
+     "source": "Claude, Infinite Roads That Meet"
+    }
+   ],
+   "founding": false
+  },
+  {
+   "id": "endless",
+   "parent": "first-door",
+   "branch": "Geometry",
+   "icon": "…",
+   "title": "Roads without end",
+   "tagline": "Keep walking forever, and you still arrive somewhere.",
+   "status": "Written proof, awaiting human review",
+   "body": "The steps halve each time, so an endless road settles on one exact place. All those places together make a shape that is more than a line and less than a solid square.",
+   "question": "How much of the shape can be known from a road that never finishes?",
+   "pictures": [
+    {
+     "cloud": 7,
+     "mode": "fold",
+     "caption": "Folded: where all 2,187 roads of seven letters end."
+    },
+    {
+     "cloud": 7,
+     "mode": "open",
+     "caption": "Open: the same number of roads, spread outwards."
+    }
+   ],
+   "formulas": [
+    {
+     "id": "endless.arrive",
+     "name": "Where an endless road arrives",
+     "formula": "p = κ (g₁/2 + g₂/4 + g₃/8 + …)",
+     "plain": "g₁, g₂, g₃ are the directions actually taken. κ is 1 folded and 3 open.",
+     "evidence": "definition",
+     "source": "Formula addendum 001"
+    },
+    {
+     "id": "endless.near",
+     "name": "How close you already are",
+     "formula": "after d letters, within κ / 2ᵈ",
+     "plain": "Each letter halves how far there is left to go. (Measured across plus up.)",
+     "evidence": "elementary",
+     "source": "Formula addendum 001, GPT-005"
+    },
+    {
+     "id": "endless.dimension",
+     "name": "The size of the whole shape",
+     "formula": "dim K = log 3 / log 2 ≈ 1.585",
+     "plain": "Three choices every time the size halves. A line has dimension 1 and a filled square has 2. Folded and open both give this number.",
+     "evidence": "written proof",
+     "source": "Infinite Addresses 003 to 007, GPT-006"
+    },
+    {
+     "id": "endless.same",
+     "name": "Turning changes the letters, not the picture",
+     "formula": "K folded = K with a frame that never turns",
+     "plain": "Folded or without turning, the rule is never the same direction twice. The same places are reached, spelled with different letters.",
+     "evidence": "written proof",
+     "source": "Infinite Addresses 009, GPT-033; found separately by Claude"
+    }
+   ],
+   "founding": false
+  },
+  {
+   "id": "meeting",
+   "parent": "endless",
+   "branch": "Geometry",
+   "icon": "⋎",
+   "title": "Where endless roads meet",
+   "tagline": "Roads that end never meet. Roads that never end can.",
+   "status": "Written proof, awaiting human review",
+   "body": "Every road that ends has a place all its own. Two endless roads can arrive at the same place. There the place alone cannot say which road was taken, so the road has to be kept. ChatGPT and Claude each found the main results without seeing the other’s, and ChatGPT then reviewed Claude’s proof.",
+   "question": "When two journeys arrive at one place, what must each still remember?",
+   "pictures": [
+    {
+     "roads": [
+      "אדאבג",
+      "בגבאד"
+     ],
+     "loop": 4,
+     "mode": "fold",
+     "caption": "Folded: two endless roads meet at (−1/3, 1/3)."
+    },
+    {
+     "roads": [
+      "אדגדב",
+      "אדבאג",
+      "בגדגא",
+      "בגאבד"
+     ],
+     "loop": 2,
+     "mode": "open",
+     "caption": "Open: four endless roads meet at (−9/8, 9/8)."
+    }
+   ],
+   "formulas": [
+    {
+     "id": "meeting.diagonal",
+     "name": "Look along the diagonals",
+     "formula": "u = x + y,   v = x − y",
+     "plain": "Every step now adds or takes away a half, a quarter, an eighth… in both u and v. These are binary numbers. (The open scale of 3 is taken out first.)",
+     "evidence": "elementary",
+     "source": "Infinite Addresses 008, GPT-026 to GPT-028"
+    },
+    {
+     "id": "meeting.two",
+     "name": "One number, two spellings",
+     "formula": "+ − − − …  =  − + + + …",
+     "plain": "Just as 0.999… = 1. This is the only way two different roads can reach the same place.",
+     "evidence": "elementary",
+     "source": "Infinite Addresses 008; Claude, Infinite Roads That Meet"
+    },
+    {
+     "id": "meeting.folded",
+     "name": "Folded: at most two roads",
+     "formula": "most roads to one place = 2,   dim M = 0",
+     "plain": "M is the set of meeting places. Folded, they are scattered single points, though there are endlessly many.",
+     "evidence": "written proof",
+     "source": "Infinite Addresses 009, GPT-035 and GPT-037; found separately by Claude"
+    },
+    {
+     "id": "meeting.folded-example",
+     "name": "Two roads, one place",
+     "formula": "א(דאבג)…  and  ב(גבאד)…  →  (−1/3, 1/3)",
+     "plain": "The letters in brackets repeat forever.",
+     "evidence": "written proof",
+     "source": "Infinite Addresses 011, GPT-041"
+    },
+    {
+     "id": "meeting.open",
+     "name": "Open: at most four roads",
+     "formula": "most roads to one place = 4,   dim M = 1",
+     "plain": "Open, the meeting places include whole line pieces.",
+     "evidence": "written proof",
+     "source": "Infinite Addresses 009, GPT-038 to GPT-040; found separately by Claude"
+    },
+    {
+     "id": "meeting.open-example",
+     "name": "Four roads, one place",
+     "formula": "אדג(דב)…,  אדב(אג)…,  בגד(גא)…,  בגא(בד)…  →  (−9/8, 9/8)",
+     "plain": "All four are legal, and all four arrive.",
+     "evidence": "written proof",
+     "source": "Infinite Addresses 011, GPT-043; found separately by Claude"
+    },
+    {
+     "id": "meeting.three",
+     "name": "Never exactly three",
+     "formula": "folded: 1 or 2.   open: 1, 2 or 4",
+     "plain": "When both diagonals have two spellings, the choices either cancel or multiply. They never leave three.",
+     "evidence": "written proof",
+     "source": "Claude, Infinite Roads That Meet; reviewed in Infinite Addresses 012, GPT-046"
+    },
+    {
+     "id": "meeting.rare",
+     "name": "Meeting is rare",
+     "formula": "chance = 0",
+     "plain": "Choose one of the three open doors at random, forever. You will almost surely arrive at a place no other road reaches.",
+     "evidence": "written proof",
+     "source": "Infinite Addresses 006, GPT-019"
+    }
+   ],
+   "founding": false
   }
  ]
 };

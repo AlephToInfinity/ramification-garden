@@ -17,3 +17,8 @@ const full=new Set();(function f(w){if(w.length>=G.DEPTH)return;full.add(w);G.do
 console.log('random trees',trees,'different',codes.size,'wrong',off,'| full tree: leaves',tips.length,'code length',G.encodeTree(full).length,'| junk refused',G.decodeTree('!!')===null&&G.decodeTree(G.encodeTree(full)+'B')===null);
 const K=G.decodeTree('6Q2CfiI2hkHHw'),mir=w=>[...w].map(c=>({'א':'ג','ג':'א'})[c]||c).join(''),leaves=[...K].flatMap(G.doors).filter(w=>!K.has(w));
 console.log("the Keeper's Tree: leaves",leaves.length,'flowers',leaves.filter(w=>w.length===6).length,'mirror',same(K,new Set([...K].map(mir))));
+// Where endless roads meet: walk 60 letters of each road and see that they close in on one place. Then read every road to depth 8 from the front.
+const far=(w,rep,m,x,y,q)=>{while(w.length<60)w+=rep;const p=L.place(w,m),a=n=>n<0n?-n:n;return L.allowed(w)&&a(p.x*q-x*p.den)+a(p.y*q-y*p.den)<=q*L.kappa(m)};
+console.log('roads that meet:',[['א','דאבג','fold',-1n,1n,3n],['ב','גבאד','fold',-1n,1n,3n],['אדג','דב','open',-9n,9n,8n],['אדב','אג','open',-9n,9n,8n],['בגד','גא','open',-9n,9n,8n],['בגא','בד','open',-9n,9n,8n]].map(r=>far(...r)).join(' '));
+let fn=0,fb=0;const front=(p,m)=>{let x=p.x,y=p.y,d=p.den*L.kappa(m),w='';const a=n=>n<0n?-n:n;while(x||y){const c=a(y)>a(x)?(y>0n?'א':'ג'):(x>0n?'ד':'ב'),[u,v]=L.D[c],s=L.turn(m,u,[1n,1n]);x=(2n*x-u*d)*s[0];y=(2n*y-v*d)*s[1];w+=c;if(w.length>99)break}return w};
+(function f(w){for(const m of['fold','open']){fn++;if(front(L.place(w,m),m)!==w)fb++}if(w.length<8)G.doors(w).forEach(f)})('');console.log('read from the first door:',fn,'wrong',fb);

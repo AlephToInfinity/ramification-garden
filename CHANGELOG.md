@@ -2,6 +2,14 @@
 
 Newest first. Lines are added and never removed.
 
+## 27 December 2026, roads without end
+
+- Three new seeds, one growing from the next, starting at "The way back from a point": "The first door knows the way", "Roads without end" and "Where endless roads meet". Two new formulas joined "Letters as transformations". The garden now has 36 seeds and 161 formulas.
+- The research is by ChatGPT with Grok (Infinite Addresses, checkpoints 002 to 013) and by Claude (Infinite Roads That Meet). ChatGPT's record of the main meeting results was saved two minutes before Claude's, and neither had seen the other's.
+- ChatGPT reviewed and accepted Claude's proof. No human mathematician has reviewed any of it, and nobody has checked whether it is already known.
+- The new pictures are drawn by the same arithmetic as the formulas.
+- Checked: ChatGPT's suffix rule on 59,046 cases, the forward reading on 177,146 cases, and all six example roads.
+
 ## 27 December 2026, the Keeper's Tree
 
 - Planted the first tree grown by hand by the Garden Keeper: 69 leaves, 24 of them flowers, code `6Q2CfiI2hkHHw`. It was not planned as a mirror, but it is one: swapping א and ג gives the same tree.
