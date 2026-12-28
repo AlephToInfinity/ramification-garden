@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Letters walk</title>
+<meta name="claude:search" content="A playable geometry walk. Tap Hebrew letters standing at the doors of a circle to step into smaller and smaller circles, put the path away, then watch the page rebuild the whole road home from one exact point. Dark green garden look with gold paths. Also lets you test your own points and compare exact with rounded numbers. A maths toy, fractal address explorer, prototype.">
+<meta name="description" content="A playable geometry walk. Tap Hebrew letters standing at the doors of a circle to step into smaller and smaller circles, put the path away, then watch the page rebuild the whole road home from one exact point. Dark green garden look with gold paths. Also lets you test your own points and compare exact with rounded numbers. A maths toy, fractal address explorer, prototype.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<nav id="nav" aria-label="Garden"><div><a href="index.html">Home</a><a href="garden.html">Garden</a><a href="walk.html" aria-current=page>Walk</a><a href="play.html">Play</a></div></nav>
+<style>
+#top{padding-block:14px 8px;display:flex;justify-content:space-between;align-items:center;gap:10px}#shape{display:flex;flex:none}#shape button{padding:8px 12px;font-size:16px;min-height:44px}#shape button:first-child{border-radius:22px 0 0 22px}#shape button:last-child{border-radius:0 22px 22px 0;border-left:0}#top p{color:var(--soft);margin-top:4px}
+#stage{display:block;width:100%;height:min(100vw,56vh,560px);min-height:320px;background:radial-gradient(circle at 50% 50%,#14382d,#071a15 72%);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#stage text{font-family:"Frank Ruhl Libre",serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#stage .door{cursor:pointer;outline:none}#stage .door:focus-visible .hit{stroke:var(--rose);stroke-width:3}
+#say{min-height:54px;padding-block:12px 4px;font-size:18px}
+#where{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;padding-block:6px 14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+#where dt{color:var(--soft);font-size:15px}#where dd{margin:0;font-size:22px;overflow-wrap:anywhere;line-height:1.25}#where dd.long{font-size:15px}
+#acts{margin-bottom:12px}
+</style>
+<header class="wrap" id="top"><div><h1>Letters walk</h1><p>Tap a letter to go in.</p></div><div id="shape"><button id="open" aria-pressed="true">Open</button><button id="fold" aria-pressed="false">Folded</button></div></header>
+<svg id="stage" role="group" aria-label="The circle you are in, with a letter at each door"></svg>
+<main class="wrap">
+<p id="say" aria-live="polite"></p>
+<dl id="where"><dt>The path</dt><dt>The point</dt><dd id="path"></dd><dd id="point"></dd></dl>
+<div class="row" id="acts">
+<button id="forget" class="main">Put the path away</button>
+<button id="find" class="main" hidden>Find the way back</button>
+<button id="on" class="main" hidden>Walk on from here</button>
+<button id="back">Back one step</button><button id="home">Home</button><button id="all" aria-pressed="false">See the whole shape</button>
+</div>
+</main>
+
+<style>
+section{padding-block:36px;border-top:1px solid var(--line);margin-top:32px}section p{margin-block:10px 16px;color:var(--soft)}section p.res{color:var(--ink)}
+.xy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+label{font-weight:600;font-size:15px}input[type=text]{display:block;width:100%;margin-top:4px;font:20px Assistant,sans-serif;min-height:48px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--soil);color:var(--ink)}
+.res{min-height:52px;font-size:18px}
+</style>
+<section class="wrap"><h2>Try a point nobody walked to</h2>
+<p>If the road can be read from a point with no journey behind it, it is being rebuilt, not replayed. Type fractions, or let the page pick.</p>
+<div class="xy"><label>Across<input type="text" id="px" value="1/4" autocomplete="off" autocapitalize="off"></label><label>Up<input type="text" id="py" value="5/8" autocomplete="off" autocapitalize="off"></label></div>
+<div class="row"><button id="read" class="main">Read this point</button><button id="dice">Pick one for me</button></div>
+<p class="res" id="ans" aria-live="polite"></p>
+<div class="row" id="samples"></div>
+</section>
+
+<style>
+#deep{width:100%;height:48px;accent-color:var(--gold)}
+.two{display:grid;gap:18px;margin-top:10px}.two h3{font:700 17px Assistant,sans-serif;margin:0 0 4px}.two .he{font-size:22px;line-height:1.5;letter-spacing:2px;min-height:34px}
+.two i{font-style:normal;color:var(--bg);background:var(--rose);border-radius:4px}.two small{font-size:16px;color:var(--soft);display:block;margin-top:2px}
+</style>
+<section class="wrap" id="deep-numbers"><h2>How deep can numbers remember?</h2>
+<p>Both rows are given only the point, and both use the same rule. One keeps exact whole numbers. The other uses ordinary computer decimals. Slide past 50 letters.</p>
+<label for="deep">Letters in the path: <span id="dn"></span></label><input type="range" id="deep" min="4" max="80" value="48">
+<div class="two"><div><h3>Exact numbers</h3><div class="he" id="ex"></div><small id="exs"></small></div><div><h3>Ordinary numbers</h3><div class="he" id="fl"></div><small id="fls"></small></div></div>
+</section>
+
+<style>#mem{margin-block:12px}#mems{list-style:none;margin:16px 0 0;padding:0}#mems li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;border-top:1px solid var(--line);padding:12px 0}#mems p{margin:0;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;grid-column:1/-1}#mems button{min-height:44px;font-size:16px;padding:8px 14px}</style>
+<section class="wrap" id="memories"><h2>Leave a memory here</h2><p>It is kept at the circle you are standing in: <strong id="memat"></strong>. It stays in this browser, on this device, and can be lost if the browser is cleared. Keep a copy of anything important.</p>
+<label for="mem">What belongs here?</label><textarea id="mem" rows="3" maxlength="2000"></textarea><div class="row" style="margin-top:12px"><button id="keep" class="main">Keep it</button><button id="copymem">Copy all my memories</button></div><p class="res" id="memsay" aria-live="polite"></p><ul id="mems"></ul></section>
+
+<style>#log{padding:0;margin:14px 0 0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}#log li{overflow-wrap:anywhere;max-width:100%;border:1px solid var(--line);border-radius:16px;padding:4px 12px;font-size:16px}#log li.no{color:var(--rose)}#log li.un{color:var(--gold)}</style>
+<section class="wrap"><h2>Your journey</h2><p>Every step is written down, even a closed door or a step back. Nothing here is erased, and the way back never reads it.</p><ol id="log"></ol></section>
+
+<section class="wrap"><h2>What this is</h2>
+<p>The four-letter square: each circle is half the size of the one before. Folded, the circles lie inside each other. Open, they stand outside and never cross.</p>
+<p>The rule that one point has only one address is machine-checked in two proof assistants, Lean and Rocq. No human mathematician has reviewed it. That covers the mathematics, not this page.</p>
+<p>To read a point, the page needs some things agreed beforehand: where home is, that ד is closed at home, which way the letters face at the start, the half size, and open or folded.</p>
+<p>Read more in the garden: <a href="garden.html#letters">Letters as transformations</a> and <a href="garden.html#decode">The way back from a point</a>.</p></section>
+
+<footer id="foot">The Ramification Garden<br>Everything keeps a road home.</footer>
+<script src="letters.js"></script><script>{
+const $=i=>document.getElementById(i),A='אבגד',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let mode='open',word='',live=[],log=[],hidden=null,lit=null,whole=false,busy=false,found=null;
+const gcd=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b)[a,b]=[b,a%b];return a};
+const fr=(n,d)=>{const g=gcd(n,d)||1n;n/=g;d/=g;return(n<0n?'−':'')+(n<0n?-n:n)+(d===1n?'':'/'+d)};
+const show=p=>`(${fr(p.x,p.den)}, ${fr(p.y,p.den)})`;
+const kids=w=>[...A].filter(c=>c!==(w.at(-1)||CLOSED_AT_HOME)).map(c=>w+c);
+// where a word stands, seen from `base`: base's circle is the unit. Exact until the last moment.
+function rel(w,base){const p=place(w,mode),b=place(base,mode),r=b.den;return{x:Number(p.x*r-b.x*p.den)/Number(p.den),y:Number(p.y*r-b.y*p.den)/Number(p.den),r:Number(r)/Number(p.den)}}
+const svg=$('stage');let W=360,H=360,cam={x:0,y:0,h:2.5},raf=0;
+const reach=()=>mode==='open'?2.5:1.55;
+function shapes(base){const S=new Map(),add=(w,k)=>{if(!S.has(w)||k==='road')S.set(w,k)};
+ const pre=[...Array(base.length+1).keys()].map(i=>base.slice(0,i));
+ if(whole){let L=[''];for(let i=0;i<4;i++){L.forEach(w=>add(w,'dim'));L=L.flatMap(kids)}L.forEach(w=>add(w,'dim'))}
+ else{pre.slice(-4).forEach(p=>{kids(p).forEach(k=>{add(k,'dim');kids(k).forEach(g=>add(g,'dim'))})});kids(base).forEach(k=>kids(k).forEach(g=>add(g,'dim')))}
+ pre.forEach(p=>add(p,'road'));return[S,pre]}
+function draw(){const u=Math.min(W,H)/2/cam.h,X=x=>W/2+(x-cam.x)*u,Y=y=>H/2-(y-cam.y)*u;let o='';
+ const base=hidden?(lit?lit.word:null):word;
+ if(base===null){const r=u;o=`<circle cx="${X(0)}" cy="${Y(0)}" r="${r}" fill="none" stroke="var(--line)" stroke-dasharray="3 7"/><circle cx="${X(0)}" cy="${Y(0)}" r="9" fill="var(--gold)"/>`;svg.innerHTML=o;return}
+ const[S,pre]=shapes(base),from=lit?lit.from:0,on=w=>w.length>=from&&base.startsWith(w);
+ for(const[w,k]of S){if(hidden&&!(lit&&k==='road'&&on(w))&&!(lit&&from===0))continue;const q=rel(w,base),r=q.r*u;if(r>6000||r<.7)continue;const cx=X(q.x),cy=Y(q.y);if(cx+r<0||cx-r>W||cy+r<0||cy-r>H)continue;const road=k==='road'&&on(w);
+  o+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${w===base?'rgba(224,186,108,.13)':road?'rgba(195,219,176,.05)':'rgba(195,219,176,.035)'}" stroke="${w===base?'var(--gold)':road?'var(--sage)':'var(--line)'}" stroke-width="${w===base?2.5:road?1.8:1}"/>`}
+ const pts=pre.filter(on).map(w=>rel(w,base)).map(q=>[X(q.x),Y(q.y)]).filter(([a,b])=>Math.abs(a)<2e4&&Math.abs(b)<2e4);
+ if(pts.length>1)o+=`<polyline points="${pts.map(p=>p.join()).join(' ')}" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+ if(from===0){const q=rel('',base),a=X(q.x),b=Y(q.y);if(a>-50&&a<W+50&&b>-50&&b<H+50)o+=`<circle cx="${a}" cy="${b}" r="6" fill="var(--sage)"/>${base&&!(!whole&&!hidden&&base.length<2&&mode==='fold')?`<text x="${a}" y="${b-18}" font-size="16" fill="var(--sage)">home</text>`:''}`}
+ if(base)o+=`<circle cx="${X(0)}" cy="${Y(0)}" r="6" fill="var(--gold)"/>`;
+ if(!hidden&&!whole){const shut=base.at(-1)||CLOSED_AT_HOME;for(const c of A){const q=rel(base+c,base),m=mode==='open'?1:1.36,a=X(q.x*m),b=Y(q.y*m),no=c===shut;
+  if(no&&base){const l=Math.hypot(q.x,q.y)||1,e=mode==='open'?.62:.8;o+=door(c,X(q.x/l*e),Y(q.y/l*e),true)}else o+=door(c,no?X(q.x*m*(mode==='open'?.86:1)):a,b,no)}}
+ svg.innerHTML=o}
+const door=(c,x,y,no)=>`<g class="door" data-c="${c}" role="button" tabindex="0" aria-label="${no?'closed door ':'door '}${c}"><circle class="hit" cx="${x}" cy="${y}" r="${no?24:30}" fill="${no?'transparent':'#0c241d'}" stroke="${no?'var(--line)':'var(--sage)'}" stroke-width="1.5" ${no?'stroke-dasharray="3 5"':''}/><text x="${x}" y="${y+1}" font-size="${no?22:32}" fill="${no?'#87a092':'var(--ink)'}">${c}</text></g>`;
+function fly(to,ms=420){return new Promise(res=>{cancelAnimationFrame(raf);const a={...cam},t0=performance.now();if(calm||document.hidden)ms=0;
+ const f=t=>{const k=ms?Math.min(1,Math.max(0,(t-t0)/ms)):1,e=k<.5?2*k*k:1-2*(1-k)*(1-k);cam.h=a.h*Math.pow(to.h/a.h,e);const z=Math.abs(to.h-a.h)<1e-9*a.h?e:(cam.h-a.h)/(to.h-a.h);cam.x=a.x+(to.x-a.x)*z;cam.y=a.y+(to.y-a.y)*z;draw();if(k<1)raf=requestAnimationFrame(f);else res()};ms?raf=requestAnimationFrame(f):f(t0)})}
+const wholeCam=base=>{const q=rel('',base);return{x:q.x,y:q.y,h:(mode==='open'?3.25:1.2)*q.r}};
+const aim=()=>whole?wholeCam(word):{x:0,y:0,h:reach()};
+function rebase(old,now){const q=rel(old,now);cam={x:q.x+cam.x*q.r,y:q.y+cam.y*q.r,h:cam.h*q.r}}
+function go(next){const old=word;word=next;rebase(old,next);panel();return fly(aim())}
+const note=(t,k='')=>{log.push([t,k]);$('log').insertAdjacentHTML('beforeend',`<li class="${k}">${esc(t)}</li>`)};
+const say=t=>$('say').textContent=t;
+function panel(){const p=hidden||place(word,mode),s=show(p);$('point').textContent=s;$('point').className=s.length>26?'long':'';
+ const w=hidden?(found?found.word:null):word;$('path').innerHTML=w===null?'put away':w?`<span class="he" dir="rtl">${w}</span>`:'home';$('path').className=w&&w.length>16?'long':'';
+ $('forget').hidden=!!hidden;$('find').hidden=!hidden||!!found;$('on').hidden=!(hidden&&found);$('forget').disabled=!word;$('back').disabled=!!hidden&&!found;$('all').setAttribute('aria-pressed',whole);
+ $('open').setAttribute('aria-pressed',mode==='open');$('fold').setAttribute('aria-pressed',mode==='fold');mems()}
+function settle(){if(hidden&&found){word=found.word;hidden=lit=found=null;return true}return!hidden}
+function walk(c){if(busy||hidden)return;const shut=word.at(-1)||CLOSED_AT_HOME;if(c===shut){note('closed '+c,'no');say(word?`${c} is closed. It is the door you came in by.`:`${c} is closed at home.`);return}
+ live.push(word);note(c);const n=word+c;go(n);say(n.length===1?'The letters turned with you. Look where each one is now.':n.length<4?'Keep going, or put the path away.':`${n.length} letters deep.`)}
+svg.addEventListener('click',e=>{const g=e.target.closest('.door');if(g)walk(g.dataset.c)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest?.('.door');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const c=g.dataset.c;walk(c)}});
+$('back').onclick=()=>{if(busy)return;settle();if(!live.length){note('nothing to undo','no');say('There is no step to take back.');panel();draw();return}const p=live.pop();note('back','un');go(p);say(p?'One step back. The step you undid is still in your journey.':'Home. Your journey is still written down.')};
+$('on').onclick=()=>{if(busy||!settle())return;const c=wholeCam(word);cam=c;whole=false;panel();fly(aim(),700);say('The doors are open again.')};
+$('home').onclick=()=>{if(busy)return;if(hidden&&!found){hidden=null;lit=null}else settle();if(word)live.push(word);note('home','un');whole=false;go('');say('Home.')};
+$('all').onclick=()=>{if(busy)return;settle();if(hidden)return say('The path is put away. Find the way back first.');whole=!whole;panel();fly(aim(),600);say(whole?'The whole shape, four rounds deep. Tap the button again to go back to the doors.':'Back at the doors.')};
+for(const m of['open','fold'])$(m).onclick=()=>{if(busy||mode===m)return;if(hidden&&!settle())return say('Find the way back first, then change the shape.');mode=m;note(m==='open'?'opened':'folded','un');cam=aim();panel();draw();say(m==='open'?'Open: each circle stands outside the last one.':'Folded: each circle lies inside the last one.')};
+$('forget').onclick=()=>{if(busy||!word)return;note('path put away','un');hidden=place(word,mode);lit=found=null;whole=false;word='';cam={x:0,y:0,h:reach()};panel();draw();say(`The path is gone. All that is left is this point, and that the shape is ${mode==='open'?'open':'folded'}.`)};
+const wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
+async function light(p){busy=true;const r=wayBack(p,mode);// given only the point and the mode
+ if(r.kind==='home'){busy=false;return r}
+ const n=r.word.length,step=Math.max(60,Math.min(520,4200/n));lit={word:r.word,from:n};cam={x:0,y:0,h:reach()};draw();
+ for(let i=n-1;i>=0;i--){lit.from=i;const q=rel(r.word.slice(0,i),r.word);say(`Reading back… ${n-i} of ${n}`);await fly({x:q.x,y:q.y,h:reach()*q.r},step);if(n<12)await wait(120)}
+ await fly(wholeCam(r.word),500);busy=false;return r}
+$('find').onclick=async()=>{if(busy||!hidden)return;const r=await light(hidden);found=r;note('found '+r.word,'un');panel();
+ say(`Home again. The road was ${r.word.length} letter${r.word.length>1?'s':''} long, read from the point alone.`);live=live.length?live:[]};
+// ---------- any point
+function num(t){t=t.trim().replace(/[−–]/g,'-').replace(/\s/g,'');let m=/^(-?\d{1,400})(?:\/(\d{1,400}))?$/.exec(t);if(m){const d=BigInt(m[2]||1);return d>0n?[BigInt(m[1]),d]:null}m=/^(-?)(\d*)\.(\d{1,400})$/.exec(t);return m?[BigInt(m[1]+(m[2]||'0')+m[3]),10n**BigInt(m[3].length)]:null}
+function pt(a,b){const x=num(a),y=num(b);if(!x||!y)return null;let den=x[1]*y[1],X=x[0]*y[1],Y=y[0]*x[1];const g=gcd(gcd(X,Y),den)||1n;return{x:X/g,y:Y/g,den:den/g}}
+async function read(){if(busy)return;const p=pt($('px').value,$('py').value),out=$('ans');if(!p){out.textContent='Please type fractions, such as 1/4 or -5/8.';return}
+ const r=wayBack(p,mode),m=mode==='open'?'open':'folded';note('read '+show(p),'un');
+ if(r.kind==='home'){out.textContent='You are home.';return}
+ if(r.kind==='not an address'){out.textContent=`No word ever lands here when the shape is ${m}.`;return}
+ if(r.kind==='behind a closed door'){out.innerHTML=`Behind a closed door. The road would be <span class="he">${r.word}</span>, which is not allowed.`;return}
+ out.innerHTML=`A road of ${r.word.length} letter${r.word.length>1?'s':''}: <span class="he">${r.word}</span>`;
+ if(r.word.length>300)return;settle();live.push(word);word='';whole=false;hidden=p;found=lit=null;panel();svg.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});const q=await light(p);found=q;panel();say(`Nobody walked here. The road was read from ${show(p)}.`)}
+$('read').onclick=read;for(const i of['px','py'])$(i).addEventListener('keydown',e=>{if(e.key==='Enter')read()});
+const setP=(a,b)=>{$('px').value=a;$('py').value=b};
+$('dice').onclick=()=>{// picks a point by its coordinates, never a word
+ const d=2+Math.floor(Math.random()*3),b=2**d;let x,y;do{x=Math.floor(Math.random()*(2*b+1))-b;y=Math.floor(Math.random()*(2*b+1))-b}while(!((x+y)%2)||Math.abs(x)+Math.abs(y)>=b);const k=kappa(mode);setP(fr(BigInt(x)*k,BigInt(b)),fr(BigInt(y)*k,BigInt(b)));read()};
+const SM=[['Home','0','0'],['Behind a closed door','3/4','0'],['No word here','1/3','1/3']];
+$('samples').innerHTML=SM.map((s,i)=>`<button data-i="${i}">${s[0]}</button>`).join('');$('samples').onclick=e=>{const b=e.target.closest('button');if(b){const s=SM[b.dataset.i];setP(s[1],s[2]);read()}};
+// ---------- exact against ordinary numbers
+let LONG='',seed=231;while(LONG.length<80){seed=(seed*1103515245+12345)%2147483648;const c=A[Math.floor(seed/65536)%4];if(c!==(LONG.at(-1)||CLOSED_AT_HOME))LONG+=c}
+function rough(w){let x=0,y=0,r=1,s=[1,1];const k=mode==='open'?1.5:.5;for(const c of w){const u=Number(D[c][0]),v=Number(D[c][1]);x+=k*r*s[0]*u;y+=k*r*s[1]*v;r/=2;s=mode==='open'?[-s[0],-s[1]]:u?[s[0],-s[1]]:[-s[0],s[1]]}
+ const f=v=>{let d=1n;while(!Number.isInteger(v)){v*=2;d*=2n}return[BigInt(v),d]},[a,b]=f(x),[c,e]=f(y),q=b>e?b:e;return{x:a*(q/b),y:c*(q/e),den:q}}
+function deep(){const n=+$('deep').value,w=LONG.slice(0,n);$('dn').textContent=n;const put=(r,box,line)=>{const g=r.word||'';box.innerHTML=[...g].map((c,i)=>c===w[i]?c:`<i>${c}</i>`).join('');let ok=0;while(ok<n&&g[ok]===w[ok])ok++;
+  line.textContent=g===w?'Every letter is right.':r.kind==='not an address'?'It finds no road at all.':`Right for ${ok} letters, then lost. It reads a road of ${g.length} letters, not ${n}.`};
+ put(wayBack(place(w,mode),mode),$('ex'),$('exs'));put(wayBack(rough(w),mode),$('fl'),$('fls'))}
+$('deep').oninput=deep;$('open').addEventListener('click',deep);$('fold').addEventListener('click',deep);
+// ---------- memories, kept in this browser only
+const MK='ramification-garden.memories.v1',getM=()=>{try{const a=JSON.parse(localStorage.getItem(MK)||'[]');return Array.isArray(a)?a.filter(m=>m&&typeof m.word==='string'&&allowed(m.word)&&[...m.word].every(c=>D[c])&&typeof m.text==='string'):[]}catch{return null}};
+function mems(){const a=getM(),name=hidden?null:word;$('memat').innerHTML=name===null?'find the way back first':name?`<span class="he">${name}</span>`:'home';$('keep').disabled=name===null;$('mems').innerHTML=(a||[]).map((m,i)=>`<li><span>${m.word?`<span class="he">${m.word}</span>`:'home'}</span><span class="row"><button data-go="${i}">Go there</button><button data-del="${i}">Remove</button></span><p>${esc(m.text)}</p></li>`).join('');$('copymem').disabled=!a?.length;if(!a)$('memsay').textContent='This browser is not letting the page keep memories.'}
+const putM=a=>{try{localStorage.setItem(MK,JSON.stringify(a));return true}catch{$('memsay').textContent='It could not be kept. Please copy your words before leaving.';return false}};
+$('keep').onclick=()=>{const t=$('mem').value.trim();if(hidden)return;if(!t){$('memsay').textContent='Write something first.';return}const a=getM()||[];a.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),word,text:t,kept:new Date().toISOString()});if(putM(a)){$('mem').value='';$('memsay').textContent='Kept.';note('left a memory','un');mems()}};
+let sure=-1;$('mems').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=getM()||[];if(b.dataset.go){if(busy)return;const m=a[b.dataset.go];if(!m)return;settle();if(hidden)hidden=lit=null;if(m.word!==word)live.push(word);note('went to '+(m.word||'home'),'un');whole=false;word=m.word;cam=aim();panel();draw();say('Here is where you left it.');svg.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})}else{const i=+b.dataset.del;if(sure!==i){sure=i;b.textContent='Remove for good?';return}sure=-1;a.splice(i,1);putM(a);mems()}};
+$('copymem').onclick=async()=>{const t=(getM()||[]).map(m=>(m.word||'home')+': '+m.text).join('\n');try{await navigator.clipboard.writeText(t);$('memsay').textContent='Copied.'}catch{$('mem').value=t;$('memsay').textContent='Copying was blocked, so they are in the box above. Select and copy them there.'}};
+// ---------- start
+function start(d){if(d&&Array.isArray(d.log)){mode=d.mode==='fold'?'fold':'open';d.log.forEach(l=>note(...l));live=(d.live||[]).filter(allowed);if(typeof d.word==='string'&&allowed(d.word))word=d.word}
+ const size=()=>{const b=svg.getBoundingClientRect();W=b.width||360;H=b.height||360;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);draw()};cam=aim();panel();deep();new ResizeObserver(size).observe(svg);size();
+ say(word?'Welcome back.':'You are home. Three doors are open, and ד is closed.');window.claude?.hot?.snapshot?.(()=>({mode,log,live,word:hidden?(found?found.word:''):word}))}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+window.__t={state:()=>({mode,word,hidden,found,busy,live,log})};
+}</script>
+</body></html>

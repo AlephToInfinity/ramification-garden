@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The research seeds</title>
+<meta name="claude:search" content="A searchable garden of research seeds about geometry and memory. Each seed shows its question, its formulas in plain words, how certain each one is, what it links to and its road home.">
+<meta name="description" content="A searchable garden of research seeds about geometry and memory. Each seed shows its question, its formulas in plain words, how certain each one is, what it links to and its road home.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<nav id="nav" aria-label="Garden"><div><a href="index.html">Home</a><a href="garden.html" aria-current=page>Garden</a><a href="walk.html">Walk</a><a href="play.html">Play</a></div></nav>
+<style>main{padding-top:24px}#lead{margin:8px 0 16px;color:var(--soft)}#find{margin-bottom:12px}#fil{margin-bottom:18px}#fil button{min-height:44px;padding:8px 14px;font-size:16px}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#grid a{display:flex;flex-direction:column;gap:6px;color:var(--ink);text-decoration:none;background:var(--soil);border:1px solid var(--line);border-radius:16px;padding:14px;line-height:1.35}#grid i{font:normal 26px/1 "Frank Ruhl Libre",serif;color:var(--sage)}#grid b{font:500 19px/1.2 "Frank Ruhl Libre",serif}#grid span{font-size:15px;color:var(--soft)}#grid small{font-size:14px;color:var(--gold);margin-top:auto}
+#road{font-size:16px;line-height:2;color:var(--soft)}#seed h1{margin:12px 0 6px}#seed h1:focus{outline:none}#seed .ic{font:40px/1 "Frank Ruhl Libre",serif;color:var(--sage)}#seed .st{color:var(--gold);font-weight:600}#seed>p{margin-top:12px}#seed .note{border:1px solid var(--rose);border-radius:14px;padding:12px 14px}
+.q{background:var(--soil);border-radius:16px;padding:16px;margin:20px 0}.q b{color:var(--gold);font-size:15px;display:block}.q span{font:500 21px/1.35 "Frank Ruhl Libre",serif}
+#seed h2{margin:32px 0 6px;font-size:26px}.f{border-top:1px solid var(--line);padding:16px 0}.f h3{font:700 18px/1.3 Assistant,sans-serif;margin-bottom:8px}.f .m{font:500 20px/1.6 "Frank Ruhl Libre",Georgia,serif;background:var(--soil);border-radius:12px;padding:10px 14px;margin-bottom:8px;overflow-wrap:anywhere}.f p{color:var(--ink)}.f .e{display:block;font-size:15px;color:var(--soft);margin-top:6px}.f .e b{color:var(--sage)}
+.lk{border-top:1px solid var(--line);padding:12px 0}.lk b{color:var(--rose);font-size:15px;display:block}details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;padding-top:8px}dl{margin:0}dt{font-weight:700;color:var(--sage)}dd{margin:0 0 10px;color:var(--soft)}</style>
+<main class="wrap"><div id="list"><h1>The research seeds</h1><p id="lead">Every seed keeps its parent. Open one to see its question, its formulas and its road home.</p><input type="search" id="find" placeholder="Search seeds and formulas" aria-label="Search seeds and formulas"><div class="row" id="fil" role="group" aria-label="Filter"></div><div id="grid"></div><p id="none" class="soft" hidden>Nothing here by that name yet.</p></div><article id="seed" hidden></article>
+<details><summary>How sure are we? What the labels mean</summary><dl id="ev"></dl></details></main>
+<footer id="foot">The Ramification Garden<br>Everything keeps a road home.</footer>
+<script src="seeds.js"></script><script>{
+const G=window.GARDEN,$=i=>document.getElementById(i),by=Object.fromEntries(G.seeds.map(s=>[s.id,s])),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const branches=['All','Foundation','Geometry','Experiments','Perspectives','Play','Open question'];let br='All';
+$('ev').innerHTML=Object.entries(G.evidence).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+const text=s=>[s.title,s.tagline,s.body,s.question,s.status,...s.formulas.flatMap(f=>[f.name,f.formula,f.plain])].join(' ').toLowerCase();
+function list(){const q=$('find').value.trim().toLowerCase(),L=G.seeds.filter(s=>(br==='All'||s.branch===br||br==='Geometry'&&s.formulas.length)&&(!q||text(s).includes(q)));
+ $('fil').innerHTML=branches.map(b=>`<button data-b="${b}" aria-pressed="${b===br}">${b}</button>`).join('');
+ $('grid').innerHTML=L.map(s=>`<a href="#${s.id}"><i aria-hidden="true">${s.icon}</i><b>${esc(s.title)}</b><span>${esc(s.tagline)}</span><small>${s.formulas.length?s.formulas.length+' formulas':esc(s.branch)}</small></a>`).join('');$('none').hidden=!!L.length}
+const road=s=>{const o=[];while(s){o.unshift(s);s=by[s.parent]}return o},A=s=>`<a href="#${s.id}">${esc(s.title)}</a>`;
+function seed(s){const kids=G.seeds.filter(k=>k.parent===s.id),lk=G.links.filter(l=>(l.a===s.id||l.b===s.id)&&l.a!==l.b);
+ $('seed').innerHTML=`<p id="road">Road home: ${road(s).map((x,i,a)=>i===a.length-1?esc(x.title):A(x)).join(' / ')}</p><div class="ic" aria-hidden="true">${s.icon}</div><h1 tabindex="-1">${esc(s.title)}</h1><div class="st">${esc(s.branch)}. ${esc(s.status)}</div><p>${esc(s.body)}</p>${s.note?`<p class="note">${esc(s.note)}</p>`:''}`+
+ `<div class="q"><b>Question to grow</b><span>${esc(s.question)}</span></div><div class="row">${s.try?`<a class="btn main" href="${s.try[0]}">${esc(s.try[1])}</a>`:''}<a class="btn" href="https://sleeping-seed-garden.sheermyrtle2048.chatgpt.site/#plant">Plant a thought</a></div>`+
+ (s.formulas.length?`<h2>The formulas</h2>${s.about_formulas?`<p class="soft">${esc(s.about_formulas)}</p>`:''}${s.formulas.map(f=>`<div class="f" data-f="${f.id}"><h3>${esc(f.name)}</h3><div class="m" dir="ltr">${esc(f.formula)}</div><p>${esc(f.plain)}</p><span class="e"><b>${esc(f.evidence)}</b>. From ${esc(f.source)}</span></div>`).join('')}`:'')+
+ (kids.length?`<h2>Branches from here</h2><div class="row">${kids.map(k=>`<a class="btn" href="#${k.id}">${esc(k.title)}</a>`).join('')}</div>`:'')+
+ (lk.length?`<h2>Sideways links</h2>${lk.map(l=>`<div class="lk"><b>${esc(l.kind[0].toUpperCase()+l.kind.slice(1))}</b>${A(by[l.a===s.id?l.b:l.a])}<p class="soft">${esc(l.why)}</p></div>`).join('')}`:'')+`<p style="margin-top:28px"><a class="btn" href="#seeds">All seeds</a></p>`}
+let first=true;function show(){const s=by[location.hash.slice(1)];$('list').hidden=!!s;$('seed').hidden=!s;if(s){seed(s);document.title=s.title;if(!first){scrollTo(0,0);$('seed').querySelector('h1').focus({preventScroll:true})}}else{document.title='The research seeds';list()}first=false}
+$('find').oninput=list;$('fil').onclick=e=>{const b=e.target.closest('button');if(b){br=b.dataset.b;list()}};addEventListener('hashchange',show);show()}</script></body></html>

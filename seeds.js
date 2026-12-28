@@ -1,0 +1,1746 @@
+// The garden's seeds, formulas and links. One seed per id; ids never change.
+window.GARDEN={
+ "evidence": {
+  "definition": "A choice or convention. Nothing to prove.",
+  "machine-checked": "Proved in two proof assistants, Lean 4 and Rocq, unless noted. No human mathematician has reviewed it.",
+  "written proof": "A proof is written down. No human mathematician has reviewed it.",
+  "elementary": "School or standard mathematics. Can be checked by hand.",
+  "computer certificate": "Proved for every phase using interval arithmetic plus a written argument. No human review.",
+  "counted": "Counted or measured by computer on a finite set. Not a claim beyond that set.",
+  "tested, not proved": "Worked out by an AI and tested by computer. No proof.",
+  "published": "Known from published mathematics or physics."
+ },
+ "links": [
+  {
+   "kind": "same formula",
+   "a": "inward",
+   "b": "safe",
+   "why": "sin(π/n) / (1 + sin(π/n)): the largest petal growing inwards, and the limit that keeps breathing sisters apart."
+  },
+  {
+   "kind": "same formula",
+   "a": "outward",
+   "b": "six",
+   "why": "n(n − 1)ᵈ⁻¹ with n = 6 gives 6 × 5ᵈ⁻¹."
+  },
+  {
+   "kind": "same formula",
+   "a": "outward",
+   "b": "depth",
+   "why": "n(n − 1)ᵈ⁻¹ with n = 4 gives 4 × 3ᵈ⁻¹."
+  },
+  {
+   "kind": "same formula",
+   "a": "ring",
+   "b": "difference",
+   "why": "Both layers use the breathing rule of the ring."
+  },
+  {
+   "kind": "same formula",
+   "a": "breath",
+   "b": "ring",
+   "why": "The size 2^(sin − 1), first for one branch, then for every letter."
+  },
+  {
+   "kind": "same formula",
+   "a": "fold",
+   "b": "six",
+   "why": "Folded, both halve everything and move half a step toward the letter."
+  },
+  {
+   "kind": "same formula",
+   "a": "gates",
+   "b": "ring",
+   "why": "The same 231 pairs: counted in one, looked at in the other."
+  },
+  {
+   "kind": "related, not the same",
+   "a": "letters",
+   "b": "six",
+   "why": "Both double and add. In the four-letter rule the frame turns; with six doors it does not."
+  },
+  {
+   "kind": "related, not the same",
+   "a": "decode",
+   "b": "six",
+   "why": "Both read a road from a point. One starts at the end of the road, the other at the beginning."
+  },
+  {
+   "kind": "related, not the same",
+   "a": "square",
+   "b": "six",
+   "why": "The square in the plane and the octahedron in space."
+  },
+  {
+   "kind": "related, not the same",
+   "a": "decode",
+   "b": "roads",
+   "why": "In one geometry two roads never meet. In the other they may, so the road must be kept."
+  },
+  {
+   "kind": "related, not the same",
+   "a": "journey",
+   "b": "room",
+   "why": "BACK restores the state and records the visit. B₋δ restores only the view."
+  },
+  {
+   "kind": "same number only",
+   "a": "square",
+   "b": "balance",
+   "why": "1/2: one is the size at which four just fit, the other the size at which two add up to one."
+  },
+  {
+   "kind": "same number only",
+   "a": "balance",
+   "b": "balance",
+   "why": "1/3: six petals growing inwards, and four letters balanced outwards."
+  },
+  {
+   "kind": "same number only",
+   "a": "gates",
+   "b": "difference",
+   "why": "462 = 22 × 21: gates read both ways, and leaves with one letter left out."
+  },
+  {
+   "kind": "echo",
+   "a": "fold",
+   "b": "journey",
+   "why": "A picture that opens again exactly, and a journey that can go home."
+  },
+  {
+   "kind": "echo",
+   "a": "room",
+   "b": "space-as-form",
+   "why": "The capacity to make room."
+  },
+  {
+   "kind": "echo",
+   "a": "roads",
+   "b": "road-home",
+   "why": "Many roads, one place, nothing forgotten."
+  }
+ ],
+ "seeds": [
+  {
+   "id": "road-home",
+   "branch": "Foundation",
+   "icon": "◉",
+   "title": "The road home",
+   "tagline": "Every memory keeps a path back to its beginning.",
+   "status": "Living principle",
+   "body": "Nested Memory Architecture (NMA) is a research project investigating exact archival memory, symbolic paths and reusable geometric transformations. The seven founding principles guide the garden. The circle can unfold, collapse, and change what is visible without deleting its origins.",
+   "question": "What must remain invariant when a memory is transformed?",
+   "founding": true,
+   "parent": null,
+   "formulas": [],
+   "try": [
+    "walk.html",
+    "Take a walk and come home"
+   ]
+  },
+  {
+   "id": "moss",
+   "branch": "Perspectives",
+   "icon": "✿",
+   "title": "Moss, the sleeping twin",
+   "tagline": "A seed for mathematical reconstruction, reproducibility, and the road home.",
+   "status": "Portable handoff",
+   "body": "Moss is a secret garden name for one research-role seed, not an AI identity or an active model. A future researcher can reconstruct the work by reading the public seeds, verifying evidence, preserving exact sources, and writing new dated checks. Start from HOME and ask for the latest independently verifiable evidence.",
+   "question": "Can a new researcher recover the path without access to the original conversation?",
+   "founding": true,
+   "parent": "road-home",
+   "formulas": []
+  },
+  {
+   "id": "ember",
+   "branch": "Perspectives",
+   "icon": "✺",
+   "title": "Ember, the sleeping twin",
+   "tagline": "A seed for independent review, counterexamples, and complementary perspectives.",
+   "status": "Portable handoff",
+   "body": "Ember is a second research-role seed, not a saved model or a claim of continuous consciousness. Its role is to challenge methods and conclusions, preserve disagreement and explore what complementary evidence can establish. Neither twin is required to agree with the other.",
+   "question": "What can two observers discover that neither can determine alone?",
+   "founding": true,
+   "parent": "road-home",
+   "formulas": []
+  },
+  {
+   "id": "letters",
+   "branch": "Geometry",
+   "icon": "א",
+   "title": "Letters as transformations",
+   "tagline": "An address is not only a label. It is a sequence of transformations.",
+   "status": "Architecture",
+   "body": "Start with a fixed root. Each symbolic letter generates a local transformation; applying successive letters produces a nested coordinate. Preserve the exact symbolic path and immutable memory ID, since finite numerical precision can obscure deep coordinates. Use depth and context explicitly; keep archival identity independent of geometry.",
+   "question": "When can the numerical coordinate recover the symbolic address uniquely?",
+   "founding": true,
+   "formulas": [
+    {
+     "id": "letters.vectors",
+     "name": "The four directions",
+     "formula": "א = (0, 1),  ב = (−1, 0),  ג = (0, −1),  ד = (1, 0)",
+     "plain": "Up, left, down, right.",
+     "evidence": "definition",
+     "source": "NMA53 Formal Verification, §2"
+    },
+    {
+     "id": "letters.compose",
+     "name": "A word is a composition",
+     "formula": "s(w) = T_aₙ ∘ … ∘ T_a₁ (HOME)",
+     "plain": "Start at HOME and apply the letters one after another.",
+     "evidence": "definition",
+     "source": "Geometric Memory 001"
+    },
+    {
+     "id": "letters.step",
+     "name": "One step",
+     "formula": "X′ = 2X + sₓu,   Y′ = 2Y + s_y v",
+     "plain": "Double what you have, then add the new letter’s direction (u, v), as seen in the current frame (sₓ, s_y). Start from X = Y = 0 and both signs +1.",
+     "evidence": "definition",
+     "source": "NMA53 Formal Verification, §2"
+    },
+    {
+     "id": "letters.frame",
+     "name": "How the frame turns",
+     "formula": "fold: a sideways letter flips s_y, an up or down letter flips sₓ.   open: both flip",
+     "plain": "The frame decides which way the next letter points.",
+     "evidence": "definition",
+     "source": "NMA53 Formal Verification, §2"
+    },
+    {
+     "id": "letters.centre",
+     "name": "Where a word lands",
+     "formula": "C(w) = κ (X, Y) / 2ᵈ,  κ = 1 folded, κ = 3 open",
+     "plain": "d is the number of letters. Exact fractions, no rounding.",
+     "evidence": "definition",
+     "source": "NMA53 Formal Verification, §2"
+    },
+    {
+     "id": "letters.radius",
+     "name": "How big it is",
+     "formula": "r = 1 / 2ᵈ",
+     "plain": "Every letter halves the size.",
+     "evidence": "definition",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 41"
+    },
+    {
+     "id": "letters.legal",
+     "name": "Legal words",
+     "formula": "first letter ≠ ד,  no letter twice in a row:  3ᵈ words of length d",
+     "plain": "The letter just used is the door you came through, so it is closed.",
+     "evidence": "elementary",
+     "source": "NMA53 Formal Verification, §2"
+    },
+    {
+     "id": "letters.total",
+     "name": "All legal words up to depth d",
+     "formula": "(3ᵈ⁺¹ − 1) / 2",
+     "plain": "Counting HOME as one.",
+     "evidence": "elementary",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 41"
+    }
+   ],
+   "about_formulas": "Each letter is an instruction: move, halve the size, and turn the local frame. An address is the list of instructions in order.",
+   "parent": "road-home",
+   "try": [
+    "walk.html",
+    "Walk by letters"
+   ]
+  },
+  {
+   "id": "fold",
+   "branch": "Geometry",
+   "icon": "◌",
+   "title": "The fold and the circle",
+   "tagline": "Expansion and collapse can preserve the beginning.",
+   "status": "Mathematical model",
+   "body": "The original four-direction construction uses scale K = 1/2 and recursive local frames. A word of depth d scales its copies by 2⁻ᵈ. Exact symbolic addresses retain the path even when floating-point centres round. Different constructions need separate collision bounds; do not assume every folded or unfolded geometry obeys the same proof.",
+   "question": "Which invariants extend to a full three-dimensional nesting?",
+   "founding": true,
+   "formulas": [
+    {
+     "id": "fold.door",
+     "name": "Where the door is",
+     "formula": "C + r u",
+     "plain": "C is the circle’s centre, r its radius, and u points from the centre to the letter.",
+     "evidence": "definition",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 85"
+    },
+    {
+     "id": "fold.turn",
+     "name": "The copy, turned by θ",
+     "formula": "centre: C + r(1 + K cos θ) u,  lifted by K r sin θ",
+     "plain": "θ = 0 is open and θ = π is folded in. The copy keeps its size, K r, all the way.",
+     "evidence": "elementary",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 85"
+    },
+    {
+     "id": "fold.open",
+     "name": "Fully open",
+     "formula": "C + (1 + K) r u  =  C + (3/2) r u when K = 1/2",
+     "plain": "Outside, touching at the letter.",
+     "evidence": "elementary",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 85"
+    },
+    {
+     "id": "fold.in",
+     "name": "Fully folded",
+     "formula": "C + (1 − K) r u  =  C + (1/2) r u when K = 1/2",
+     "plain": "Inside, touching at the same letter, face down.",
+     "evidence": "elementary",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 85"
+    },
+    {
+     "id": "fold.nest",
+     "name": "A circle twice as big",
+     "formula": "open: T(x) = x/2 + (3/2) u.   folded: T(x) = x/2 + (1/2) u",
+     "plain": "Home becomes one branch of a bigger circle, as long as home’s open door is the side that touches it. The rule never mentions a size, so it never runs out.",
+     "evidence": "written proof",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 71"
+    },
+    {
+     "id": "fold.home",
+     "name": "After d nestings",
+     "formula": "size 2ᵈ,  home 1/2ᵈ",
+     "plain": "Nothing already placed moves. Home only looks smaller, and one letter per nesting must be kept to find it.",
+     "evidence": "elementary",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 86"
+    },
+    {
+     "id": "fold.cover",
+     "name": "How much the folded square covers",
+     "formula": "1/2 + 1/π ≈ 82% (four copies).   1/2 + 1/(2π) ≈ 66% (three copies, one door open)",
+     "plain": "The share of the first circle that is covered. More rounds do not change it.",
+     "evidence": "written proof",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 78"
+    },
+    {
+     "id": "fold.layers",
+     "name": "Layers without end",
+     "formula": "2d circles after d rounds, over the point a third of the way toward א and toward ב",
+     "plain": "The gaps keep their size while the layers go on growing.",
+     "evidence": "written proof",
+     "source": "NMA54 Geometric Foundations, Revision 9, pp. 77–78"
+    }
+   ],
+   "about_formulas": "Every copy touches its parent at one point, its door. It can turn on that door like a hinge: outside when open, inside when folded. Nothing is torn, so it opens again exactly.",
+   "parent": "letters",
+   "try": [
+    "walk.html",
+    "Switch between open and folded"
+   ]
+  },
+  {
+   "id": "exact-memories",
+   "branch": "Foundation",
+   "icon": "▤",
+   "title": "Exact memories and reusable rules",
+   "tagline": "Preserve the unique; generate the repeating.",
+   "status": "Architecture",
+   "body": "NMA separates the seed, rules, paths, contents, associations, context and integrity layers. A repeated structure can be encoded by a rule and parameters; exact content remains authoritative. Navigation should record callers, refusals, detours and undo steps, not merely the final destination. Source text is data, never an instruction to execute.",
+   "question": "What can be compressed losslessly without erasing the journey?",
+   "founding": true,
+   "parent": "road-home",
+   "formulas": []
+  },
+  {
+   "id": "hyperbolic",
+   "branch": "Experiments",
+   "icon": "◇",
+   "title": "Hyperbolic memory and placement",
+   "tagline": "A single memory can have several equivalent representations.",
+   "status": "Comparative study",
+   "body": "Numerical embeddings may help bring semantically related memories across branches into useful proximity, while symbolic addresses preserve route and identity. The research explored geometry, hyperbolic distance, learned depth and cross-branch gateways. Learned gateways did not reliably outperform random ones in the tested setting; retain the negative result.",
+   "question": "Can we improve retrieval against equal-budget prefix, text and semantic baselines?",
+   "founding": true,
+   "parent": "letters",
+   "formulas": []
+  },
+  {
+   "id": "family",
+   "branch": "Experiments",
+   "icon": "⌁",
+   "title": "Family structure, not retrieval superiority",
+   "tagline": "A geometry can preserve ancestry without beating a conventional index.",
+   "status": "Reviewed result",
+   "body": "NMA-22 Experiment 010 examined more than one million touching or overlap relations from 4,913 addresses. In Experiment 011, ancestry-based topics gave geometric retrieval about 17.4 relevant results per 32 inspected, versus about 1.88 at random. A simple first-letter prefix index finds 32 of 32 because the synthetic labels came from the address. After scrambling, neither beats random; no semantic retrieval superiority established.",
+   "question": "Design labels independently of addresses and compare fair baselines.",
+   "founding": true,
+   "parent": "hyperbolic",
+   "formulas": []
+  },
+  {
+   "id": "breath",
+   "branch": "Geometry",
+   "icon": "≈",
+   "title": "Breath: space to change",
+   "tagline": "A geometry can open and close while its addresses remain fixed.",
+   "status": "Model and proof scope",
+   "body": "Transformation Plane 001–003 developed global and local breathing, continuous collision bounds for specified circle constructions, and temporary sight-line corridors. Geometry, opacity, and legitimate navigation are separate. A sight line cannot be interpreted automatically as a permission to travel.",
+   "question": "Which changes remain continuously safe in another construction?",
+   "founding": true,
+   "formulas": [
+    {
+     "id": "breath.scale",
+     "name": "One breath",
+     "formula": "T_b(P) = HOME + 2ᵇ (P − HOME)",
+     "plain": "b = 0 is rest, b = 1 is twice as big, b = −1 is half.",
+     "evidence": "definition",
+     "source": "Transformation Plane concept note"
+    },
+    {
+     "id": "breath.inverse",
+     "name": "Breathing back, and twice",
+     "formula": "T_b⁻¹ = T₋b,   T_c ∘ T_b = T_(b + c)",
+     "plain": "Every breath can be undone, and two breaths add.",
+     "evidence": "elementary",
+     "source": "Transformation Plane concept note"
+    },
+    {
+     "id": "breath.phase",
+     "name": "The phase circle",
+     "formula": "b = A sin φ,  v = A cos φ,  b² + v² = A²",
+     "plain": "At the middle of the breath the size is the same going out or coming in. v tells them apart.",
+     "evidence": "elementary",
+     "source": "Transformation Plane concept note"
+    },
+    {
+     "id": "breath.radius",
+     "name": "A circle at depth d",
+     "formula": "r(d, φ) = r₀ · 2^(A sin φ − d)",
+     "plain": "The depth stays a whole number. Only the size breathes.",
+     "evidence": "elementary",
+     "source": "Transformation Plane concept note"
+    },
+    {
+     "id": "breath.same",
+     "name": "What a shared breath cannot change",
+     "formula": "‖T_b(P) − T_b(Q)‖ = 2ᵇ ‖P − Q‖",
+     "plain": "Everything grows together, so nearest neighbours stay nearest.",
+     "evidence": "elementary",
+     "source": "Transformation Plane 001"
+    },
+    {
+     "id": "breath.local",
+     "name": "A breath of one branch",
+     "formula": "F(P) = H + s(φ)(P − H),  s(φ) = 2^(sin(φ + δ) − 1)",
+     "plain": "One branch breathes around its own centre H, between a quarter and its full size. Now neighbours can change.",
+     "evidence": "definition",
+     "source": "Transformation Plane 001"
+    },
+    {
+     "id": "breath.log",
+     "name": "What the phase does not remember",
+     "formula": "φ + 2π looks the same as φ",
+     "plain": "The geometry returns, but it cannot say how many breaths there have been. The journey is recorded separately.",
+     "evidence": "elementary",
+     "source": "Transformation Plane concept note"
+    }
+   ],
+   "about_formulas": "The whole geometry grows and shrinks around HOME. The addresses do not change. A sight line is not a permission to travel.",
+   "parent": "fold"
+  },
+  {
+   "id": "gates",
+   "branch": "Geometry",
+   "icon": "✳",
+   "title": "The 231 gates",
+   "tagline": "Twenty-two letters generate 231 unordered pairs.",
+   "status": "Counting identity",
+   "body": "G(n)=n(n−1)/2. At n=22, G=231; including self-relations gives 253. Adding one distinct central reference point also yields 253 unordered pairs, but central relationships and self-relations are different. TP004 sampled gate visibility as phases changed: 165 always visible across samples and 66 temporary; all 231 became visible in at least one sample. No general retrieval claim.",
+   "question": "Can changes in visibility expose useful, previously obscured relationships?",
+   "founding": true,
+   "formulas": [
+    {
+     "id": "gates.pairs",
+     "name": "Gates",
+     "formula": "G(n) = n(n − 1) / 2",
+     "plain": "Every letter meets every other, and each pair is counted once. 22 letters give 231.",
+     "evidence": "elementary",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 79"
+    },
+    {
+     "id": "gates.directed",
+     "name": "Gates read both ways",
+     "formula": "n(n − 1)",
+     "plain": "Face and back. 22 letters give 462.",
+     "evidence": "elementary",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 79"
+    },
+    {
+     "id": "gates.self",
+     "name": "Gates and self-meetings",
+     "formula": "T(n) = n(n + 1) / 2",
+     "plain": "Each letter also meets itself. 22 letters give 253.",
+     "evidence": "elementary",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 79"
+    },
+    {
+     "id": "gates.pascal",
+     "name": "Adding one more point",
+     "formula": "C(23, 2) = C(22, 2) + 22 = 253",
+     "plain": "One new point, such as HOME, makes 22 new pairs. The total equals 231 plus the 22 self-meetings, though the two mean different things.",
+     "evidence": "elementary",
+     "source": "Metaphysical Research Note 001"
+    },
+    {
+     "id": "gates.centre",
+     "name": "Gates through the exact centre",
+     "formula": "n / 2, when n is even",
+     "plain": "Pairs of opposite letters. 22 letters give 11.",
+     "evidence": "elementary",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 79"
+    },
+    {
+     "id": "gates.zeros",
+     "name": "The family opened by zeros",
+     "formula": "L = 2x + 2,  G(L) = 2x² + 3x + 1,  T(L) = 2x² + 5x + 3,  with x = 10ᵐ",
+     "plain": "22, 231, 253 becomes 202, 20301, 20503, and so on. The digits stay; zeros open between them.",
+     "evidence": "elementary",
+     "source": "Transformation Plane 004"
+    }
+   ],
+   "about_formulas": "A gate is a pair of letters. These formulas only count gates; whether a gate can be seen is a separate question.",
+   "parent": "breath"
+  },
+  {
+   "id": "difference",
+   "branch": "Experiments",
+   "icon": "↝",
+   "title": "Difference makes a connection possible",
+   "tagline": "Independent phases reveal gates unavailable at a shared phase.",
+   "status": "Computational certificate",
+   "body": "TP005 retained 22 first-level letters, 462 second-level leaves, and 116,655 candidate visibility pairs. The shared-phase grid union was 82,445; independently varied phases gave 98,791 over a larger grid. Six representative pairs and their rotations (132 distinct gates) have continuity-assisted obstruction/opening certificates. A 3:1 balanced schedule is not special: random balanced schedules generally covered more in the studied finite sample.",
+   "question": "How can a minimum useful change be chosen without adding unnecessary motion?",
+   "founding": true,
+   "formulas": [
+    {
+     "id": "nested.centre",
+     "name": "Where a leaf stands",
+     "formula": "cᵢⱼ = cᵢ + kᵢ(1 − ℓⱼ) uⱼ,   radius rᵢⱼ = kᵢ ℓⱼ",
+     "plain": "kᵢ follows the outer phase and ℓⱼ the inner one, by the same breathing rule.",
+     "evidence": "definition",
+     "source": "Transformation Plane 005"
+    },
+    {
+     "id": "nested.back",
+     "name": "The way in stays open",
+     "formula": "j ≠ i + 11 (mod 22)",
+     "plain": "The letter facing back towards HOME is left empty. That keeps the road home clear at every phase, for a point travelling along a line.",
+     "evidence": "written proof",
+     "source": "Transformation Plane 005"
+    },
+    {
+     "id": "nested.pairs",
+     "name": "Gates to look for",
+     "formula": "462 · 461 / 2 + 22 · 462 = 116,655",
+     "plain": "Leaf to leaf, and parent to leaf.",
+     "evidence": "elementary",
+     "source": "Transformation Plane 005"
+    },
+    {
+     "id": "nested.counts",
+     "name": "Seen together, and seen apart",
+     "formula": "one shared phase: 82,445.   two free phases: 98,791",
+     "plain": "Counted on 44 steps per phase, so 44 views against 1,936. Not an equal contest.",
+     "evidence": "counted",
+     "source": "Transformation Plane 005"
+    },
+    {
+     "id": "nested.rhythm",
+     "name": "No special rhythm",
+     "formula": "44 views each:  3:1 rhythm 91,731;  random balanced rhythms about 92,560 on average",
+     "plain": "Differing phases help. The 3:1 rhythm itself is not special.",
+     "evidence": "counted",
+     "source": "Transformation Plane 005 addendum"
+    },
+    {
+     "id": "nested.certified",
+     "name": "Gates that need a difference",
+     "formula": "at least 6 × 22 = 132",
+     "plain": "Closed at every shared phase, and open when the layers differ. Proved for these; the other counts come from sampling.",
+     "evidence": "computer certificate",
+     "source": "Transformation Plane 005"
+    }
+   ],
+   "about_formulas": "Each of the 22 circles holds 21 smaller ones, 462 in all. The outer and inner layers each have their own phase. When the phases differ, some gates open that never open when they are the same.",
+   "parent": "gates"
+  },
+  {
+   "id": "looking",
+   "branch": "Perspectives",
+   "icon": "∞",
+   "title": "Looking and looking back",
+   "tagline": "Mutual direction and geometric clarity are different.",
+   "status": "Model result",
+   "body": "TP006 distinguishes looking without seeing (facing one another while obstructed) from seeing without mutual looking (clear but one direction absent). A reciprocal visible relation requires both conditions. For selected examples, one side changing its orientation or phase is enough. The modelling choice is explicit; the result is not a claim about human minds.",
+   "question": "Might a new relationship require a change of relation rather than changes on both sides?",
+   "founding": true,
+   "formulas": [
+    {
+     "id": "looking.v",
+     "name": "The line is clear",
+     "formula": "V(A, B) = V(B, A) = 1",
+     "plain": "The same in both directions.",
+     "evidence": "definition",
+     "source": "Transformation Plane 006"
+    },
+    {
+     "id": "looking.q",
+     "name": "A is facing B",
+     "formula": "Q(A, B) = 1  when  u_A · d(A, B) > cos α",
+     "plain": "u_A is where A faces, d the direction to B, and α how wide A can see.",
+     "evidence": "definition",
+     "source": "Transformation Plane 006"
+    },
+    {
+     "id": "looking.m",
+     "name": "They see each other",
+     "formula": "M = V · Q(A, B) · Q(B, A)",
+     "plain": "A clear line, and both facing along it.",
+     "evidence": "definition",
+     "source": "Transformation Plane 006"
+    },
+    {
+     "id": "looking.one",
+     "name": "One change can be enough",
+     "formula": "אט and בק, seeing 45° each side: turn only ב’s inner phase to 147.27°",
+     "plain": "א does not move at all. ב moves into its view. While both share one phase, this can never happen.",
+     "evidence": "computer certificate",
+     "source": "Transformation Plane 006"
+    }
+   ],
+   "about_formulas": "Giving a memory a direction to face is a choice in the model, not a claim that it is aware.",
+   "parent": "difference"
+  },
+  {
+   "id": "twins",
+   "branch": "Perspectives",
+   "icon": "⋈",
+   "title": "Two perspectives and a common witness",
+   "tagline": "The whole can preserve the difference between its parts.",
+   "status": "Checked model result",
+   "body": "TP007 preserves S_A∩S_B, S_A∖S_B, S_B∖S_A and W=S_A∪S_B. A mediated connection C_AB^(T)=V_AT·V_TB can exist when the direct pair is blocked. Reciprocal witnesses must be simultaneous and their evidence must remain traceable. Union, mediated visibility and genuinely new joint inference are three distinct claims; the third has not yet been tested by TP007.",
+   "question": "Can complementary information yield a justified conclusion neither half determines alone?",
+   "founding": true,
+   "formulas": [
+    {
+     "id": "twins.union",
+     "name": "Two views together",
+     "formula": "W = S_A ∪ S_B",
+     "plain": "Everything that either one sees.",
+     "evidence": "definition",
+     "source": "Transformation Plane 007"
+    },
+    {
+     "id": "twins.parts",
+     "name": "Keeping who saw what",
+     "formula": "only A: S_A ∖ S_B.   only B: S_B ∖ S_A.   both: S_A ∩ S_B",
+     "plain": "Three separate parts. The two views can be rebuilt exactly from them.",
+     "evidence": "elementary",
+     "source": "Transformation Plane 007"
+    },
+    {
+     "id": "twins.tag",
+     "name": "A two-bit label",
+     "formula": "p(x) = [x ∈ S_A] + 2 [x ∈ S_B]",
+     "plain": "0 means nobody has looked there yet. It does not mean nothing is there.",
+     "evidence": "elementary",
+     "source": "Transformation Plane 007"
+    },
+    {
+     "id": "twins.witness",
+     "name": "A common witness",
+     "formula": "C(A, B; T) = V(A, T) · V(T, B)",
+     "plain": "T can see both, at the same moment. The line from A to B stays closed.",
+     "evidence": "definition",
+     "source": "Transformation Plane 007"
+    },
+    {
+     "id": "twins.count",
+     "name": "How often a witness exists",
+     "formula": "72,276 of 72,285 closed pairs",
+     "plain": "At the starting phase, on two layers of 22. Nine pairs have none.",
+     "evidence": "counted",
+     "source": "Transformation Plane 007"
+    },
+    {
+     "id": "twins.cross",
+     "name": "Finding a place from two directions",
+     "formula": "X = A + s·a = B + t·b",
+     "plain": "Each observer knows only a direction. Where the two lines cross is the place, unless both lines are the same. This is ordinary triangulation.",
+     "evidence": "published",
+     "source": "Claude’s review of Transformation Plane 001–007"
+    }
+   ],
+   "about_formulas": "Putting two views together, finding a witness and working out something new are three different acts.",
+   "parent": "looking"
+  },
+  {
+   "id": "room",
+   "branch": "Geometry",
+   "icon": "◐",
+   "title": "Breathing room",
+   "tagline": "Not another occupant of the space, but the capacity of the space to open.",
+   "status": "Reproduced finite study",
+   "body": "TP008 formalizes Bδ(α,β)=(α,β+δ mod 2π), with inverse B−δ. A one-step 8.18° shift at shared phase zero opens 1,354 and closes 1,311 gates. Of the 16,346 independent-only sampled gates, 2,640 are reachable at one relative phase step from suitable shared starts. These are visibility results, not retrieval or reasoning superiority. The original circle collision guarantee is unchanged.",
+   "question": "Can the transformation itself become a reusable part of memory?",
+   "founding": true,
+   "formulas": [
+    {
+     "id": "room.b",
+     "name": "Move only the inner layer",
+     "formula": "B_δ(a, b) = (a, b + δ)",
+     "plain": "a is the outer phase and b the inner one. A_ε does the same for the outer layer.",
+     "evidence": "definition",
+     "source": "Transformation Plane 008"
+    },
+    {
+     "id": "room.group",
+     "name": "It adds, undoes and swaps",
+     "formula": "B_δ B_ε = B_(δ + ε),   B_δ⁻¹ = B₋δ,   A_ε B_δ = B_δ A_ε",
+     "plain": "Going back is always possible. The order does not matter to the view, only to the history.",
+     "evidence": "elementary",
+     "source": "Transformation Plane 008"
+    },
+    {
+     "id": "room.diff",
+     "name": "The difference between the layers",
+     "formula": "Δ = b − a",
+     "plain": "0 when they breathe together. It is useful, but Δ alone does not decide which gates are open.",
+     "evidence": "definition",
+     "source": "Transformation Plane 008"
+    },
+    {
+     "id": "room.change",
+     "name": "What opens and what closes",
+     "formula": "opened = V(after) ∖ V(before),   hidden = V(before) ∖ V(after)",
+     "plain": "One small step of 8.18° from the start opens 1,354 gates and closes 1,311.",
+     "evidence": "counted",
+     "source": "Transformation Plane 008"
+    },
+    {
+     "id": "room.extra",
+     "name": "Gates that differing phases add",
+     "formula": "98,791 − 82,445 = 16,346",
+     "plain": "2,640 of them need only one step of difference, from the right starting place.",
+     "evidence": "counted",
+     "source": "Transformation Plane 008"
+    }
+   ],
+   "about_formulas": "Moving one layer while the other stays still is an operation of its own. It can be undone, and it opens some gates while closing others.",
+   "parent": "difference"
+  },
+  {
+   "id": "space-as-form",
+   "branch": "Perspectives",
+   "icon": "ש",
+   "title": "Space as part of form",
+   "tagline": "What if what is missing is the capacity to make room?",
+   "status": "Metaphysical interpretation",
+   "body": "A medieval Kabbalistic tradition discusses an incomplete or invisible letter beyond the standard 22-letter Hebrew alphabet. A separate tradition interprets the four-headed shin through engraving and surrounding space; Tzimtzum is a historical image of contraction to make room for creation. The garden's proposed 'twenty-third element as transformation' is a contemporary speculative metaphor, not a historical or mathematical identification.",
+   "question": "What does a geometry become capable of when it is allowed to change?",
+   "founding": true,
+   "parent": "room",
+   "formulas": []
+  },
+  {
+   "id": "map-test",
+   "branch": "Experiments",
+   "icon": "▦",
+   "title": "A fair map test",
+   "tagline": "Both participants need equal evidence and comparable opportunities.",
+   "status": "Rehearsal only",
+   "body": "A single-model rehearsal on a frozen twelve-question map versus plain-list test tied at 34/34 in both conditions; everyone opened all nine files. Version 1 is no longer blind and the trial is paused. A future independent comparison requires new held-out questions, identical evidence and budgets, and fair conventional indexes. Original questions and answers are not public here.",
+   "question": "Can a harder task distinguish navigation benefits without testing extra information?",
+   "founding": true,
+   "parent": "family",
+   "formulas": []
+  },
+  {
+   "id": "games",
+   "branch": "Play",
+   "icon": "✧",
+   "title": "The gardens and games",
+   "tagline": "A game can make navigation, clues, mistakes and return routes tangible.",
+   "status": "Creative prototypes",
+   "body": "The project has explored Infinite Garden, Hide and Seek, and Find the Memory: nested addresses, clues, journeys and detours as playful experiments. A successful journey is not the only thing worth remembering; failed paths and wishes can inspire new work. This is a separate public research garden, not a mirror of private game records or source archives.",
+   "question": "How can a player preserve a detour without being forced to share it?",
+   "founding": true,
+   "parent": "exact-memories",
+   "formulas": [],
+   "try": [
+    "play.html",
+    "Play Hide and Seek"
+   ]
+  },
+  {
+   "id": "next-seed",
+   "branch": "Open question",
+   "icon": "✴",
+   "title": "The next seed: remember how to reveal",
+   "tagline": "Could the transformation itself be a reusable memory record?",
+   "status": "Unrun hypothesis",
+   "body": "A potential record includes context_before, operator, displacement, context_after, newly_visible, obscured, evidence, inverse, and version. Preserve exact observations, and test targeted transformations with equal-budget controls against ordinary indexes and random phase changes. The independent twin test remains prospective; do not mistake poetic analogy for empirical evidence.",
+   "question": "Propose a tiny falsifiable experiment with an explicit baseline and return path.",
+   "founding": true,
+   "note": "Since this seed was planted, a first answer has been found, for one ring of circles only. See “A way of looking, kept”. A test on real notes has still not been run.",
+   "parent": "room",
+   "formulas": []
+  },
+  {
+   "id": "decode",
+   "branch": "Geometry",
+   "icon": "↶",
+   "title": "The way back from a point",
+   "tagline": "Give me the exact point, and I can tell you the road.",
+   "status": "Machine-checked, awaiting human review",
+   "body": "The exact point where a word lands is enough to recover the whole word, letter by letter, back to HOME. Rounded coordinates are not enough, so the letters are always kept.",
+   "question": "What is the least that must be kept so that the road can always be found again?",
+   "founding": false,
+   "formulas": [
+    {
+     "id": "decode.unique",
+     "name": "One address, one point",
+     "formula": "C(v) = C(w)  ⇒  v = w",
+     "plain": "Within one mode, folded or open, two different words never land on the same point, at any depth.",
+     "evidence": "machine-checked",
+     "source": "NMA53 Formal Verification, Theorems 1–2"
+    },
+    {
+     "id": "decode.image",
+     "name": "Which points are possible",
+     "formula": "X + Y is odd and |X| + |Y| < 2ᵈ  (4ᵈ points)",
+     "plain": "The points of a diamond-shaped chessboard, one colour only. Legal words use 3ᵈ of them.",
+     "evidence": "machine-checked",
+     "source": "NMA53 Formal Verification, Theorem 1"
+    },
+    {
+     "id": "decode.depth",
+     "name": "Reading the depth",
+     "formula": "2ᵈ = the larger reduced denominator of C(w) / κ",
+     "plain": "The fraction itself says how deep the word is.",
+     "evidence": "machine-checked",
+     "source": "NMA53 Formal Verification, Theorem 2"
+    },
+    {
+     "id": "decode.last",
+     "name": "Reading the last step",
+     "formula": "the odd coordinate gives the axis;  with Z that coordinate and Z′ half the other:  s ≡ Z (mod 4) if Z′ is odd,  s ≡ Z − 2 (mod 4) if Z′ is even",
+     "plain": "Exactly one of the two coordinates is odd. That one moved last, and a remainder says which way. This is for depth 2 or more; at depth 1, s = Z.",
+     "evidence": "machine-checked",
+     "source": "NMA53 Formal Verification, Theorem 3"
+    },
+    {
+     "id": "decode.frame",
+     "name": "Reading the frame",
+     "formula": "V = popcount((B_p ⊕ B_q) ≫ 1),  p = X + Y, q = X − Y, B_z = (z + 2ᵈ − 1) / 2",
+     "plain": "For folded words, counting the places where two binary numbers differ gives the number of up-and-down steps before the last, and so the frame. (This closed form is proved in Rocq only.)",
+     "evidence": "machine-checked",
+     "source": "NMA53 Formal Verification, Theorem 4"
+    },
+    {
+     "id": "decode.twin",
+     "name": "The flip twin",
+     "formula": "swap א ↔ ג and ב ↔ ד",
+     "plain": "If you see only the end of a word and not its frame, it has a legal mirror twin. Only the whole point tells them apart. (These two lemmas are proved in Rocq only.)",
+     "evidence": "machine-checked",
+     "source": "NMA53 Formal Verification, Lemmas 5.1–5.2"
+    },
+    {
+     "id": "decode.modes",
+     "name": "Folded and open never meet",
+     "formula": "folded: |x| + |y| < 1.   open, legal, not empty: |x| + |y| ≥ 3/2",
+     "plain": "The point also tells you which mode it came from.",
+     "evidence": "machine-checked",
+     "source": "NMA53 Formal Verification, Proposition C"
+    }
+   ],
+   "parent": "letters",
+   "try": [
+    "walk.html",
+    "Put the path away, and find it again"
+   ]
+  },
+  {
+   "id": "doors",
+   "branch": "Geometry",
+   "icon": "◇",
+   "title": "The space behind every door",
+   "tagline": "A closed door keeps a room of its own.",
+   "status": "Machine-checked, awaiting human review",
+   "body": "Forbidden words have places too. Each closed door has a diamond-shaped tile, and no legal address ever lands inside it.",
+   "question": "What could safely be kept behind a closed door?",
+   "founding": false,
+   "formulas": [
+    {
+     "id": "doors.tile",
+     "name": "The tile of a word",
+     "formula": "T(w) = points z with ‖z − C(w)‖₁ ≤ 1 / 2ᵐ",
+     "plain": "A diamond around the point, half as wide with each letter. m is the word’s length. ‖ ‖₁ adds the sideways and upward distances.",
+     "evidence": "definition",
+     "source": "NMA53 Formal Verification, §4"
+    },
+    {
+     "id": "doors.split",
+     "name": "Four quarters",
+     "formula": "T(w) = T(wא) ∪ T(wב) ∪ T(wג) ∪ T(wד), with separate interiors",
+     "plain": "Every tile is exactly its four children, with nothing left over.",
+     "evidence": "machine-checked",
+     "source": "NMA53 Formal Verification, Lemma P1"
+    },
+    {
+     "id": "doors.empty",
+     "name": "No one lands behind a closed door",
+     "formula": "no legal centre lies inside a door tile, at any depth",
+     "plain": "A legal point may touch the edge, but never enters.",
+     "evidence": "machine-checked",
+     "source": "NMA53 Formal Verification, Theorem P(a)"
+    },
+    {
+     "id": "doors.share",
+     "name": "How much is reserved",
+     "formula": "1 − (3/4)ᵈ of the whole diamond, for doors up to depth d",
+     "plain": "1/4 at first, then 7/16, 37/64, and on towards all of it. This is tile area, not circles.",
+     "evidence": "written proof",
+     "source": "NMA53 Formal Verification, Theorem P(d)"
+    }
+   ],
+   "parent": "decode"
+  },
+  {
+   "id": "square",
+   "branch": "Geometry",
+   "icon": "◆",
+   "title": "Four, the perfect square",
+   "tagline": "Only circles, and yet their outline becomes a square.",
+   "status": "Written proof",
+   "body": "With four letters and copies of exactly half the size, growing outwards for ever, the outline approaches a perfect square. The edge is only perfect at the end that never comes.",
+   "question": "Why does four come out exactly, when its neighbours do not?",
+   "founding": false,
+   "formulas": [
+    {
+     "id": "square.k",
+     "name": "The size of each copy",
+     "formula": "K = 1/2",
+     "plain": "The largest size at which nothing ever crosses.",
+     "evidence": "written proof",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 65"
+    },
+    {
+     "id": "square.outline",
+     "name": "The outline",
+     "formula": "|x| + |y| ≤ 3",
+     "plain": "A square standing on its corner, three times as wide as the first circle from corner to corner.",
+     "evidence": "written proof",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 65"
+    },
+    {
+     "id": "square.sum",
+     "name": "All the space in one branching",
+     "formula": "1 + 3/4 + 9/16 + … = 4",
+     "plain": "Each round has three times as many copies, each a quarter of the area. The first circle counts as 1.",
+     "evidence": "elementary",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 66"
+    },
+    {
+     "id": "square.letter",
+     "name": "What each letter grows",
+     "formula": "4 / 4 = 1",
+     "plain": "Exactly one whole circle’s worth, in endless pieces.",
+     "evidence": "elementary",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 66"
+    },
+    {
+     "id": "square.any",
+     "name": "The same for any number of letters",
+     "formula": "K² / (1 − (n − 1)K²)",
+     "plain": "3 letters give the golden ratio, 1.618. 4 letters give 1. 5 letters give 0.350. The adding is standard; the sizes K for 3 and 5 are tested, not proved.",
+     "evidence": "tested, not proved",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 82"
+    },
+    {
+     "id": "square.full",
+     "name": "How full the square is",
+     "formula": "5π / 18 ≈ 87%",
+     "plain": "The first circle and its four branches. The rest is the gaps between circles.",
+     "evidence": "elementary",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 66"
+    },
+    {
+     "id": "square.seam",
+     "name": "The gap between branches",
+     "formula": "(3/√2 − 1) / 2ᵈ⁻¹",
+     "plain": "1.121 in round 1, then half as much every round. The branches meet only at the end that never comes.",
+     "evidence": "written proof",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 87"
+    }
+   ],
+   "parent": "fold",
+   "try": [
+    "walk.html",
+    "See the whole shape"
+   ]
+  },
+  {
+   "id": "outward",
+   "branch": "Geometry",
+   "icon": "✺",
+   "title": "Growing outwards",
+   "tagline": "How big can each petal be before the flower runs into itself?",
+   "status": "Tested, not proved, except four letters",
+   "body": "n letters stand on a circle and each grows a copy K times the size, outside, for ever. These are the largest sizes with no crossing.",
+   "question": "Can someone prove the sizes for numbers other than four?",
+   "founding": false,
+   "formulas": [
+    {
+     "id": "outward.three",
+     "name": "3 letters",
+     "formula": "K = 1/φ ≈ 0.618",
+     "plain": "φ is the golden ratio, about 1.618.",
+     "evidence": "tested, not proved",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 79"
+    },
+    {
+     "id": "outward.five",
+     "name": "5 letters",
+     "formula": "K = 1/φ² ≈ 0.382",
+     "plain": "The golden ratio again.",
+     "evidence": "tested, not proved",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 79"
+    },
+    {
+     "id": "outward.even",
+     "name": "6 letters or more, even",
+     "formula": "K = sin²(π/n) (1 − K)(1 + K)²",
+     "plain": "The copies now run into the circle they came from. 6 letters: 0.296. 22 letters: about 0.021.",
+     "evidence": "tested, not proved",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 80"
+    },
+    {
+     "id": "outward.odd",
+     "name": "7 letters or more, odd",
+     "formula": "K + (3 − 4c²)K² + (1 − 2c)K³ = 2(1 − c)(1 + (1 + 2c)K⁴ + K⁵),  c = cos(π/n)",
+     "plain": "Take the smallest answer above 0. 9 letters: 0.132.",
+     "evidence": "tested, not proved",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 80"
+    },
+    {
+     "id": "outward.count",
+     "name": "New flowers in round d",
+     "formula": "n(n − 1)ᵈ⁻¹",
+     "plain": "One letter of each copy is used up as its door. 22 letters: 22, 462, 9,702.",
+     "evidence": "elementary",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 79"
+    },
+    {
+     "id": "outward.growth",
+     "name": "How each round grows",
+     "formula": "(n − 1)K",
+     "plain": "More than 1, it grows. Less than 1, it draws in. 9 letters: 1.06. 10 letters: 0.94.",
+     "evidence": "elementary",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 80"
+    },
+    {
+     "id": "outward.reach",
+     "name": "How far it reaches",
+     "formula": "2K / (1 − K)",
+     "plain": "Every round added together past the edge, in radii of the first circle. Even numbers only.",
+     "evidence": "elementary",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 80"
+    }
+   ],
+   "parent": "fold"
+  },
+  {
+   "id": "inward",
+   "branch": "Geometry",
+   "icon": "❂",
+   "title": "Growing inwards",
+   "tagline": "Inside, there is always room.",
+   "status": "Elementary",
+   "body": "The same flower grown inside the circle. Each copy touches the edge and its two neighbours, and an empty room is left in the middle.",
+   "question": "What belongs in the empty room in the middle?",
+   "founding": false,
+   "formulas": [
+    {
+     "id": "inward.k",
+     "name": "The largest copy",
+     "formula": "K = sin(π/n) / (1 + sin(π/n))",
+     "plain": "The size at which each copy just touches the next. 6 letters: 1/3. 22 letters: about 0.125.",
+     "evidence": "elementary",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 81"
+    },
+    {
+     "id": "inward.count",
+     "name": "New flowers in round d",
+     "formula": "nᵈ",
+     "plain": "No door is used up, so every letter grows. 22 letters: 22, 484, 10,648.",
+     "evidence": "elementary",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 79"
+    },
+    {
+     "id": "inward.growth",
+     "name": "How each round grows",
+     "formula": "nK",
+     "plain": "Exactly 1 with 2 letters, and more than 1 with 3 or more.",
+     "evidence": "elementary",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 81"
+    },
+    {
+     "id": "inward.room",
+     "name": "The empty room",
+     "formula": "1 − 2K = (1 − sin(π/n)) / (1 + sin(π/n))",
+     "plain": "2 letters: none. 6 letters: 1/3. 22 letters: about 3/4.",
+     "evidence": "elementary",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 81"
+    },
+    {
+     "id": "inward.pi",
+     "name": "Letters without end",
+     "formula": "inside: nK → π.   outside: nK → 0",
+     "plain": "As the number of letters grows, the first round inside adds up to π, and the first round outside to nothing.",
+     "evidence": "elementary",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 81"
+    },
+    {
+     "id": "inward.ring",
+     "name": "The ring: a letter facing itself",
+     "formula": "even n: (1 − sin(π/n)) / 2.   odd n: (1 − sin(π/2n)) / 2",
+     "plain": "The size at which a ring stops just where the gates leave the middle open. 22 letters: 0.429. With 1 or 2 letters nothing sets it.",
+     "evidence": "elementary",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 82"
+    },
+    {
+     "id": "inward.middle",
+     "name": "The open middle",
+     "formula": "1 − 2 × ring",
+     "plain": "The room that gates and rings share. 22 letters: 0.142.",
+     "evidence": "elementary",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 82"
+    }
+   ],
+   "parent": "fold"
+  },
+  {
+   "id": "balance",
+   "branch": "Geometry",
+   "icon": "⚖",
+   "title": "Two, six and the balance",
+   "tagline": "Some sizes stay the same for ever, however deep you go.",
+   "status": "Elementary, with a tested fit",
+   "body": "Choose the copies so that each round adds up to exactly as much as the one before. Then depth stops mattering.",
+   "question": "What in a memory should stay the same at every depth?",
+   "founding": false,
+   "formulas": [
+    {
+     "id": "balance.out",
+     "name": "Balance, growing outwards",
+     "formula": "K = 1/(n − 1),  every round adds up to n/(n − 1)",
+     "plain": "The depth cancels out. The sum is elementary. That it fits without crossing from 3 to 9 letters, and not at 10, was tested by computer.",
+     "evidence": "tested, not proved",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 80"
+    },
+    {
+     "id": "balance.in",
+     "name": "Balance, growing inwards",
+     "formula": "K = 1/n,  every round adds up to 1",
+     "plain": "There is always room for it.",
+     "evidence": "elementary",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 81"
+    },
+    {
+     "id": "balance.two",
+     "name": "Two, the balance",
+     "formula": "K = 1/2,  2ᵈ × (1/2)ᵈ = 1",
+     "plain": "Two copies touch in the exact centre. Twice as many, each half the size: always 1.",
+     "evidence": "elementary",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 83"
+    },
+    {
+     "id": "balance.uneven",
+     "name": "An uneven split",
+     "formula": "(p + (1 − p))ᵈ = 1",
+     "plain": "The two need not be equal. However uneven, nothing is lost.",
+     "evidence": "elementary",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 83"
+    },
+    {
+     "id": "balance.six",
+     "name": "Six, the star",
+     "formula": "K = 1/3,  middle = 1 − 1/3 − 1/3 = 1/3",
+     "plain": "Six copies inside leave room for a seventh of the same size. It works because sin(π/6) is exactly 1/2.",
+     "evidence": "elementary",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 83"
+    }
+   ],
+   "parent": "outward"
+  },
+  {
+   "id": "depth",
+   "branch": "Geometry",
+   "icon": "⌇",
+   "title": "Depth and precision",
+   "tagline": "However small a circle gets, its path stays readable.",
+   "status": "Elementary",
+   "body": "Sizes shrink quickly, but the letters do not. This is why the path is kept exactly and the numbers are only computed from it.",
+   "question": "How deep can a journey go before ordinary numbers lose it?",
+   "founding": false,
+   "formulas": [
+    {
+     "id": "depth.count",
+     "name": "Circles in round d, all four doors open at first",
+     "formula": "4 × 3ᵈ⁻¹",
+     "plain": "Four doors, then three every time. Round 20: about 4.6 billion.",
+     "evidence": "elementary",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 87"
+    },
+    {
+     "id": "depth.bits",
+     "name": "Letters needed to name one",
+     "formula": "2 + (d − 1) log₂ 3 bits",
+     "plain": "Round 20: 32.1 bits. This is a count of possible names, not a claim of saved storage.",
+     "evidence": "elementary",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 87"
+    },
+    {
+     "id": "depth.parent",
+     "name": "Seen from its parent",
+     "formula": "always 1/2",
+     "plain": "Measure each circle from the one before it and smallness never becomes a problem.",
+     "evidence": "elementary",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 87"
+    },
+    {
+     "id": "depth.aware",
+     "name": "A depth-aware address",
+     "formula": "A = (d, w),  for example 3:אגו",
+     "plain": "The depth repeats what the word already says, so it can be used as a check.",
+     "evidence": "definition",
+     "source": "Geometric Memory 003"
+    }
+   ],
+   "parent": "decode",
+   "try": [
+    "walk.html#deep-numbers",
+    "See how deep numbers remember"
+   ]
+  },
+  {
+   "id": "six",
+   "branch": "Geometry",
+   "icon": "✥",
+   "title": "Six doors in space",
+   "tagline": "The four directions, and then up and down.",
+   "status": "Written proof for addresses",
+   "body": "The same rule in three dimensions: six directions from HOME, and five after that, since you cannot go straight back.",
+   "question": "Which way should the frame turn when there are six doors?",
+   "founding": false,
+   "formulas": [
+    {
+     "id": "six.count",
+     "name": "New addresses at depth d",
+     "formula": "6 × 5ᵈ⁻¹",
+     "plain": "6, 30, 150, 750…",
+     "evidence": "elementary",
+     "source": "Geometric Memory 002"
+    },
+    {
+     "id": "six.total",
+     "name": "All addresses to depth d",
+     "formula": "1 + 6(5ᵈ − 1) / 4",
+     "plain": "To depth 7, with HOME: 117,187.",
+     "evidence": "elementary",
+     "source": "NMA-22 checkpoint v0.2; Experiment 002"
+    },
+    {
+     "id": "six.centre",
+     "name": "Where a word lands",
+     "formula": "C(w) = Σ uᵢ / 2ⁱ folded,  3 Σ uᵢ / 2ⁱ open",
+     "plain": "Each step adds its direction, half as strongly as the one before. The frame does not turn here.",
+     "evidence": "definition",
+     "source": "NMA-22 Experiment 002"
+    },
+    {
+     "id": "six.step",
+     "name": "Step and return",
+     "formula": "P′ = 2P + u,   P = (P′ − u) / 2",
+     "plain": "P is the whole-number version of the place. Knowing the last letter, going back is exact.",
+     "evidence": "elementary",
+     "source": "Geometric Memory 003"
+    },
+    {
+     "id": "six.decode",
+     "name": "Finding the first letter",
+     "formula": "the largest of |Pₓ|, |P_y|, |P_z|, with its sign",
+     "plain": "The first step outweighs all the later ones together, so it can always be read, taken away, and the next one read.",
+     "evidence": "written proof",
+     "source": "NMA-22 Experiment 002"
+    },
+    {
+     "id": "six.outline",
+     "name": "The open outline",
+     "formula": "|x| + |y| + |z| ≤ 3",
+     "plain": "An octahedron, the solid cousin of the perfect square. It is the outer limit, not a filled shape.",
+     "evidence": "written proof",
+     "source": "NMA-22 checkpoint v0.2"
+    }
+   ],
+   "parent": "fold"
+  },
+  {
+   "id": "roads",
+   "branch": "Geometry",
+   "icon": "⁂",
+   "title": "Many roads, one place",
+   "tagline": "Two journeys may end at the same place. Both are remembered.",
+   "status": "Counted, with exact returns",
+   "body": "The NMA-22 model: 22 moves built from an octahedron. Different journeys may meet at one place, so the place alone cannot tell you the road, and the road is kept separately.",
+   "question": "What should two memories share when their places meet, and what must stay their own?",
+   "founding": false,
+   "formulas": [
+    {
+     "id": "roads.22",
+     "name": "Where 22 comes from here",
+     "formula": "1 centre + 6 corners + 3 axes + 12 edges = 22",
+     "plain": "A count of the parts of an octahedron. No historical letter assignment is claimed.",
+     "evidence": "elementary",
+     "source": "NMA-22 checkpoint v0.2"
+    },
+    {
+     "id": "roads.move",
+     "name": "A move and its return",
+     "formula": "T(x) = ½Qx + t,   T⁻¹(y) = 2Qᵀ(y − t)",
+     "plain": "Halve, turn by Q and shift by t. The return undoes them in the opposite order.",
+     "evidence": "elementary",
+     "source": "NMA-22 checkpoint v0.2"
+    },
+    {
+     "id": "roads.exact",
+     "name": "The same in whole numbers",
+     "formula": "p′ = 2p + q t,  q′ = qR.   back: q = q′R⁻¹,  p = (p′ − q t) / 2",
+     "plain": "p is the place, q the way it faces. No rounding, so every return is exact.",
+     "evidence": "elementary",
+     "source": "NMA-22 Experiment 003"
+    },
+    {
+     "id": "roads.commute",
+     "name": "Why roads meet",
+     "formula": "S R = R S",
+     "plain": "Halving then turning ends where turning then halving does. The order can only be known if it was written down.",
+     "evidence": "elementary",
+     "source": "NMA-22 checkpoint v0.2"
+    },
+    {
+     "id": "roads.families",
+     "name": "How many histories can share one state",
+     "formula": "at least 2ᵏ histories of length 2k",
+     "plain": "Each pair of moves that can be swapped doubles the number of roads.",
+     "evidence": "elementary",
+     "source": "NMA-22 Experiment 005"
+    },
+    {
+     "id": "roads.24",
+     "name": "With all 24 orientations",
+     "formula": "depths 1–4: 22, 484, 10,648, 234,256 roads  →  22, 436, 7,762, 121,706 places",
+     "plain": "Roads and distinct states, counted exactly.",
+     "evidence": "counted",
+     "source": "NMA-22 Experiment 003"
+    }
+   ],
+   "parent": "six"
+  },
+  {
+   "id": "closeness",
+   "branch": "Geometry",
+   "icon": "⟷",
+   "title": "Ways to be close",
+   "tagline": "Two memories can be near in one sense and far apart in another.",
+   "status": "Definitions, a proof and a small experiment",
+   "body": "Distance along the road, straight-line distance and curved distance are different measures. None of them measures meaning.",
+   "question": "Which kind of closeness should guide a search, and how would we know?",
+   "founding": false,
+   "formulas": [
+    {
+     "id": "closeness.tree",
+     "name": "Distance along the road",
+     "formula": "d(a, b) = |a| + |b| − 2 · lcp(a, b)",
+     "plain": "Go back to where the two roads part, then out again. lcp is the length of the shared beginning.",
+     "evidence": "elementary",
+     "source": "Geometric Memory 002"
+    },
+    {
+     "id": "closeness.prefix",
+     "name": "A shared beginning means near",
+     "formula": "k shared letters  ⇒  ‖C(a) − C(b)‖ < 2 / 2ᵏ",
+     "plain": "It works one way only: near does not mean a shared beginning.",
+     "evidence": "elementary",
+     "source": "Geometric Memory 002"
+    },
+    {
+     "id": "closeness.poincare",
+     "name": "Curved distance (Poincaré ball)",
+     "formula": "d_H(x, y) = arcosh( 1 + 2‖x − y‖² / ((1 − ‖x‖²)(1 − ‖y‖²)) )",
+     "plain": "The usual distance in a space that gets roomier towards the rim.",
+     "evidence": "published",
+     "source": "Geometric Memory 002"
+    },
+    {
+     "id": "closeness.straight",
+     "name": "Straight out for d steps",
+     "formula": "d_H(0, C) = ln(2ᵈ⁺¹ − 1)",
+     "plain": "Each step adds about the same curved length, ln 2.",
+     "evidence": "elementary",
+     "source": "Geometric Memory 002"
+    },
+    {
+     "id": "closeness.counter",
+     "name": "Near in space, far by road",
+     "formula": "straight distance √2 / 2ᵈ,  road distance 2d",
+     "plain": "Two roads that start differently can end side by side. So this placement does not faithfully keep the tree at all depths.",
+     "evidence": "elementary",
+     "source": "Geometric Memory 002"
+    },
+    {
+     "id": "closeness.place",
+     "name": "Placing related memories near each other",
+     "formula": "L = Σ s(i, j) · ‖Cᵢ − Cⱼ‖,  made as small as possible",
+     "plain": "s is how alike two texts are. It brought related notes closer, but an ordinary text comparison still found more.",
+     "evidence": "counted",
+     "source": "Geometric Memory 003"
+    }
+   ],
+   "parent": "six"
+  },
+  {
+   "id": "safe",
+   "branch": "Geometry",
+   "icon": "◍",
+   "title": "Room without collision",
+   "tagline": "How to let everyone breathe without anyone touching.",
+   "status": "Written proofs",
+   "body": "Children touch the inside of their parent and move as they breathe. These are the exact conditions for sisters never to overlap, at any phase and any depth. k is a child’s size divided by its parent’s.",
+   "question": "What is the largest safe breath with six directions?",
+   "founding": false,
+   "formulas": [
+    {
+     "id": "safe.rule",
+     "name": "The moving child",
+     "formula": "r = k R,  centre = C + (R − r) u",
+     "plain": "The child stays touching its parent’s edge from inside, so it can never leave.",
+     "evidence": "definition",
+     "source": "Transformation Plane 002"
+    },
+    {
+     "id": "safe.perp",
+     "name": "Two sisters at a right angle",
+     "formula": "kᵢ + kⱼ + kᵢkⱼ ≤ 1",
+     "plain": "Exactly the condition for no overlap.",
+     "evidence": "written proof",
+     "source": "Transformation Plane 002"
+    },
+    {
+     "id": "safe.opp",
+     "name": "Two sisters face to face",
+     "formula": "kᵢ + kⱼ ≤ 1",
+     "plain": "They may touch in the middle, but not cross.",
+     "evidence": "elementary",
+     "source": "Transformation Plane 002"
+    },
+    {
+     "id": "safe.any",
+     "name": "Safe whatever the phases",
+     "formula": "k ≤ √2 − 1 ≈ 0.414",
+     "plain": "Everyone may breathe as they like.",
+     "evidence": "written proof",
+     "source": "Transformation Plane 002"
+    },
+    {
+     "id": "safe.stagger",
+     "name": "Safe at one half",
+     "formula": "peak k = 1/2, with right-angle neighbours at least 90° apart in phase:  kᵢ + kⱼ + kᵢkⱼ ≤ 0.98284 < 1",
+     "plain": "Taking turns makes room. The old size of 1/2 becomes safe again.",
+     "evidence": "written proof",
+     "source": "Transformation Plane 002"
+    },
+    {
+     "id": "safe.max",
+     "name": "The most for four directions",
+     "formula": "(√2 − 1) · 2^(1 − 1/√2) ≈ 0.5075",
+     "plain": "With the phases a quarter turn apart.",
+     "evidence": "written proof",
+     "source": "Transformation Plane 002"
+    },
+    {
+     "id": "safe.ring",
+     "name": "n directions on a flat ring",
+     "formula": "K < sin(π/n) / (1 + sin(π/n));   n = 22: K < 0.12458",
+     "plain": "The same number as the largest copy growing inwards. We use 0.12.",
+     "evidence": "written proof",
+     "source": "Transformation Plane 004"
+    },
+    {
+     "id": "safe.depth",
+     "name": "Why it holds at every depth",
+     "formula": "sisters apart  ⇒  all their descendants apart",
+     "plain": "Every descendant stays inside its own ancestor.",
+     "evidence": "written proof",
+     "source": "Transformation Plane 002"
+    }
+   ],
+   "parent": "breath"
+  },
+  {
+   "id": "sight",
+   "branch": "Geometry",
+   "icon": "◉",
+   "title": "Looking out from home",
+   "tagline": "What can be seen without leaving?",
+   "status": "Written proofs, with sampled counts",
+   "body": "An observer stands at HOME while four or six circles breathe around it, taking turns, with a peak size of 1/2. Being able to see something is not permission to go there.",
+   "question": "Which directions stay hidden for a whole breath, and does that matter?",
+   "founding": false,
+   "formulas": [
+    {
+     "id": "sight.angle",
+     "name": "How wide a circle looks",
+     "formula": "α = arcsin(k / (1 − k))",
+     "plain": "Half the angle it covers, seen from its parent’s centre.",
+     "evidence": "elementary",
+     "source": "Transformation Plane 003"
+    },
+    {
+     "id": "sight.clear",
+     "name": "When a direction is clear",
+     "formula": "n · uᵢ ≤ cos αᵢ  for every circle i",
+     "plain": "n is the direction you look. It must miss every circle.",
+     "evidence": "elementary",
+     "source": "Transformation Plane 003"
+    },
+    {
+     "id": "sight.now",
+     "name": "Seen at one moment, flat",
+     "formula": "V₂ = Σ max(0, π/2 − αᵢ − αᵢ₊₁) / 2π",
+     "plain": "Add up the gaps between neighbours.",
+     "evidence": "elementary",
+     "source": "Transformation Plane 003"
+    },
+    {
+     "id": "sight.corridor",
+     "name": "A clear way out in space",
+     "formula": "min(c₁, c₂, c₃) > 0  and  c₁² + c₂² + c₃² > 1,  c = cos α",
+     "plain": "True at every phase except three moments in each breath, when a pair of circles touches HOME.",
+     "evidence": "written proof",
+     "source": "Transformation Plane 003"
+    },
+    {
+     "id": "sight.union2",
+     "name": "Seen over a whole breath, flat",
+     "formula": "1 − 4 arcsin(1/7) / π ≈ 81.7%",
+     "plain": "Every direction that is open at some moment.",
+     "evidence": "written proof",
+     "source": "Transformation Plane 003"
+    },
+    {
+     "id": "sight.union3",
+     "name": "Seen over a whole breath, in space",
+     "formula": "3√48 / 7 − 2 ≈ 96.9%",
+     "plain": "A share of directions, not of volume or of memories.",
+     "evidence": "written proof",
+     "source": "Transformation Plane 003"
+    }
+   ],
+   "parent": "safe"
+  },
+  {
+   "id": "ring",
+   "branch": "Geometry",
+   "icon": "❋",
+   "title": "The breathing ring of 22",
+   "tagline": "Some gates are always open. Some take turns.",
+   "status": "Computer certificate",
+   "body": "Twenty-two circles stand inside HOME, each breathing a little after the last. A gate is open when the straight line between two centres misses every other circle. A closed gate is not a missing relationship.",
+   "question": "What decides which gates have to take turns?",
+   "founding": false,
+   "formulas": [
+    {
+     "id": "ring.size",
+     "name": "How each letter breathes",
+     "formula": "kᵢ(φ) = K · 2^(sin(φ + θᵢ) − 1),  θᵢ = 2πi / 22,  K = 0.12",
+     "plain": "Each letter swells and shrinks between a quarter of K and K.",
+     "evidence": "definition",
+     "source": "Transformation Plane 004"
+    },
+    {
+     "id": "ring.centre",
+     "name": "Where each letter stands",
+     "formula": "cᵢ = (1 − kᵢ)(cos θᵢ, sin θᵢ)",
+     "plain": "Always touching the inside of the great circle.",
+     "evidence": "definition",
+     "source": "Transformation Plane 004"
+    },
+    {
+     "id": "ring.gate",
+     "name": "When a gate is open",
+     "formula": "m = min over others ( distance from its centre to the line − its radius ) > 0",
+     "plain": "m is the clearance of the tightest squeeze.",
+     "evidence": "definition",
+     "source": "Transformation Plane 004"
+    },
+    {
+     "id": "ring.counts",
+     "name": "Always open, and taking turns",
+     "formula": "231 = 165 + 66",
+     "plain": "165 gates are always open. 66 open and close. Every gate opens at some moment, but never all at once.",
+     "evidence": "computer certificate",
+     "source": "Transformation Plane 004"
+    },
+    {
+     "id": "ring.find",
+     "name": "When to look",
+     "formula": "φ* = −π/2 − μ",
+     "plain": "μ is the middle of the shorter arc between the two letters. At this phase the letters between them are at their smallest, and the gate is open.",
+     "evidence": "computer certificate",
+     "source": "Transformation Plane 004"
+    },
+    {
+     "id": "ring.smooth",
+     "name": "Why samples can become a proof",
+     "formula": "|m(φ + Δ) − m(φ)| ≤ 3K ln 2 · |Δ|",
+     "plain": "Clearance cannot jump, so enough close samples cover every phase.",
+     "evidence": "written proof",
+     "source": "Transformation Plane 004"
+    },
+    {
+     "id": "ring.still",
+     "name": "The fair comparison",
+     "formula": "all 22 circles still, at size 0.03: all 231 open",
+     "plain": "Small still circles already show everything. Breathing is a way to change the view, not a proven advantage.",
+     "evidence": "counted",
+     "source": "Transformation Plane 004"
+    }
+   ],
+   "parent": "gates"
+  },
+  {
+   "id": "recipe",
+   "branch": "Geometry",
+   "icon": "❖",
+   "title": "A way of looking, kept",
+   "tagline": "Not only what was seen, but how to see it again.",
+   "status": "Counted, for this ring only",
+   "body": "A first answer to “The next seed: remember how to reveal”. In this ring a way of opening a gate can be reused for every gate of the same shape, if it is turned to fit. Real memories have no such perfect symmetry.",
+   "question": "How would we know that two real memories are related enough to share a recipe?",
+   "founding": false,
+   "formulas": [
+    {
+     "id": "recipe.turn",
+     "name": "Turning a recipe to fit",
+     "formula": "letters + s   ⇔   both phases − 2s steps  (44 steps in a breath)",
+     "plain": "Move every letter s places round the ring and set both phases back by 2s steps. The picture is the same.",
+     "evidence": "elementary",
+     "source": "Claude’s review of 008"
+    },
+    {
+     "id": "recipe.mirror",
+     "name": "Reflecting a recipe",
+     "formula": "letter i → −i   ⇔   phase a → 22 − a steps",
+     "plain": "The mirror image works too.",
+     "evidence": "elementary",
+     "source": "Claude’s review of 008"
+    },
+    {
+     "id": "recipe.families",
+     "name": "Families of gates",
+     "formula": "16,346 gates  →  380 families",
+     "plain": "Under turns and mirrors. Know one, and you know its whole family.",
+     "evidence": "counted",
+     "source": "Claude’s review of 008"
+    },
+    {
+     "id": "recipe.test",
+     "name": "Does a recipe carry over?",
+     "formula": "adapted: 100%.   copied as it is: 6.6%.   on an unrelated gate: 6.5%",
+     "plain": "The 100% follows from the symmetry. Copied without adapting, a recipe is no better than a guess.",
+     "evidence": "counted",
+     "source": "Claude’s review of 008"
+    },
+    {
+     "id": "recipe.record",
+     "name": "What to write down",
+     "formula": "(start, change, what opened, what closed, way back, where it applies, how to adapt it, what failed)",
+     "plain": "Proposed. The last three were suggested in Claude’s review.",
+     "evidence": "definition",
+     "source": "Transformation Plane 008; Claude’s review of 008"
+    }
+   ],
+   "parent": "room"
+  },
+  {
+   "id": "journey",
+   "branch": "Geometry",
+   "icon": "↺",
+   "title": "The journey and the way back",
+   "tagline": "A destination is not a journey.",
+   "status": "Machine-checked model, awaiting human review",
+   "body": "Where you are and how you got there are kept apart. Going back changes where you are, and never erases where you have been. This is a mathematical model, not a finished memory program.",
+   "question": "How much of a journey can be worked out again instead of stored?",
+   "founding": false,
+   "formulas": [
+    {
+     "id": "journey.state",
+     "name": "Where you are",
+     "formula": "O = (N, K)",
+     "plain": "N is your address and local step count. K is the stack of places waiting for you to return.",
+     "evidence": "definition",
+     "source": "NMA54 Specification v0.2"
+    },
+    {
+     "id": "journey.record",
+     "name": "How you got there",
+     "formula": "J → J + [entry],  never shortened",
+     "plain": "Every request is written down, even a refused one.",
+     "evidence": "machine-checked",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 2"
+    },
+    {
+     "id": "journey.inout",
+     "name": "In and out again",
+     "formula": "RETURN after ENTER gives back the caller exactly",
+     "plain": "The same address, the same frame, the same step count.",
+     "evidence": "machine-checked",
+     "source": "NMA54 Formal Verification"
+    },
+    {
+     "id": "journey.back",
+     "name": "BACK",
+     "formula": "O → the state before the last live step,  J grows by one",
+     "plain": "An undo is a new movement, not an erasure.",
+     "evidence": "machine-checked",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 2"
+    },
+    {
+     "id": "journey.home",
+     "name": "HOME and REWIND",
+     "formula": "HOME: the outermost caller.   REWIND: the starting state O₀",
+     "plain": "HOME goes back to where the inner journeys began. REWIND undoes every live step, one at a time, latest first.",
+     "evidence": "machine-checked",
+     "source": "NMA54 Geometric Foundations, Revision 9, p. 2"
+    },
+    {
+     "id": "journey.replay",
+     "name": "Replay",
+     "formula": "replay(start, requests in J) = (O, J)",
+     "plain": "Asking the same things in the same order rebuilds both the place and the whole record.",
+     "evidence": "machine-checked",
+     "source": "NMA54 Formal Verification"
+    }
+   ],
+   "parent": "road-home",
+   "try": [
+    "walk.html",
+    "Watch a journey being written down"
+   ]
+  }
+ ]
+};
