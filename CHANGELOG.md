@@ -1,3 +1,7 @@
+## 28 December 2026, formal verification of the Hypercube Multiplicity Theorem
+
+- Claude's Lean proof checks the general discrete admissibility spectrum (both directions), optional first-door closure, finite counts, and open product law, in every positive dimension. Rocq separately checks the real-limit bridge. ChatGPT reviewed admissible and the supplied source/log hashes, and independently checked the compact parameter spectrum through dimension 40. Binary recognition, factor uniqueness, δ as a single arithmetic function, and fixed-frame results remain written proofs. All addresses and seed/formula counts remain unchanged. Credit wording from a8a4100 retained: the gardener.
+
 ## 28 December 2026, The Hypercube Multiplicity Theorem
 
 - Added the written theorem, exact minimum dimension classification and direct binary recognition; a complete constructive proof for any optional closed first door. New seed and proof-map child בדבג (42 seeds, 178 formulas; 22 map records, 62 formula cards, 24 reading prerequisites). Reproduced the previous parameter formula through dimension 30, verified 696 constructed witness settings in dimensions 1–8 and tested 3000 rational points. General Lean/Rocq checking remains pending; all prior records retained.
