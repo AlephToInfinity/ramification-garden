@@ -315,6 +315,28 @@ window.PROOF_NODES=[
       "general-theorem",
       "empty-centre"
     ],
-    "note": "Lean: which changes of the step lengths keep every meeting (exact_iff), and the exact empty room of half-width 1 − 2K² around the centre (exact_room), for the open corner model. Empty of the ends of legal endless roads, not of finite road segments. The outward and inward wheels are not joined."
+    "note": "Lean: which changes of the step lengths keep every meeting (exact_iff), and the exact empty room of half-width 1 − 2K² around the centre (exact_room), for the open corner model. Empty of the ends of legal endless roads, not of finite road segments. How the outward and inward wheels join is one door further in."
+  },
+  {
+    "id": "zero-to-pi",
+    "address": "בדבגאב",
+    "title": "The breath from 0 to π",
+    "formulas": [
+      "pi.hinge",
+      "pi.number",
+      "pi.ends",
+      "pi.both",
+      "pi.home",
+      "pi.quarter",
+      "pi.inward",
+      "pi.leap",
+      "pi.single",
+      "pi.four"
+    ],
+    "requires": [
+      "breathing-room",
+      "empty-centre"
+    ],
+    "note": "Lean, for the open corner model with steps of one half: meetings only where sin θ = 0, none at both ends, the centre never reached, and the inward room of exactly 1/4. Written: the hinged wheels, the leap and the inward counts. Not in Lean: any statement about circles or discs."
   }
 ];

@@ -1,3 +1,11 @@
+## 29 December 2026 UTC, the breath from 0 to π
+
+- New page `the-breath.html`: a wheel of circles, hinged where they touch, that folds from the outward wheel at 0 to the inward wheel at π and out again. The gardener gave the movement and asked how the wheels join.
+- New seed "The breath from 0 to π" with ten formulas, below The Breathing Room (44 seeds, 197 formulas), three sideways links, and the proof-map place בדבגאב (24 records, 81 formula cards, 28 reading links). It is the last stop of both guided walks. The home page has eight ways in.
+- New folder `proofs/zero-to-pi`: four Lean files about the cube, seven deliberately wrong versions, five programs, the written proofs, and a script that reruns all 23 checks. It also names earlier mathematics that is close to ours.
+- Three sentences that said the outward and inward wheels were not joined now lead to the new branch: on the page and in the seed of The Breathing Room, and in the note of its proof-map place.
+- No earlier formula, address or proof was changed.
+
 ## 29 December 2026 UTC, reading paths
 
 - 001. Added a guided entrance on the home page alongside the existing destinations.

@@ -216,6 +216,24 @@ window.GARDEN={
    "a": "breathing-room",
    "b": "meeting",
    "why": "Seen along its diagonals, the open garden with four doors is the corner square. However its two directions breathe, the possible numbers of roads to one place stay 0, 1, 2 and 4."
+  },
+  {
+   "kind": "two ends of one breath",
+   "a": "outward",
+   "b": "zero-to-pi",
+   "why": "At angle 0 the hinged wheel is the outward wheel."
+  },
+  {
+   "kind": "two ends of one breath",
+   "a": "inward",
+   "b": "zero-to-pi",
+   "why": "At angle π the hinged wheel is the inward wheel."
+  },
+  {
+   "kind": "two ends of one breath",
+   "a": "fold",
+   "b": "zero-to-pi",
+   "why": "With four letters and halving steps, folding every hinge from 0 to π turns the open garden into the folded one."
   }
  ],
  "seeds": [
@@ -2352,7 +2370,7 @@ window.GARDEN={
    "title": "The Breathing Room",
    "tagline": "An empty room around the centre, where no legal endless road ends. It breathes with the cube.",
    "status": "Checked in Lean. The definitions and the written argument were reviewed by ChatGPT. No human mathematician has reviewed it.",
-   "body": "The gardener asked whether the cube can breathe, in and out, without losing its relationships. It can, as long as every direction keeps its own halving. Then the gardener said what must never be lost: the empty centre, because it is what makes the home. Around it there is a whole room where no legal endless road ends. The meetings are lost as soon as the half changes. The room stays until the ratio reaches 1/√2. This is about the open corner model, and about where endless roads end. It does not join the outward and inward wheels of circles.",
+   "body": "The gardener asked whether the cube can breathe, in and out, without losing its relationships. It can, as long as every direction keeps its own halving. Then the gardener said what must never be lost: the empty centre, because it is what makes the home. Around it there is a whole room where no legal endless road ends. The meetings are lost as soon as the half changes. The room stays until the ratio reaches 1/√2. This is about the open corner model, and about where endless roads end. How the outward and inward wheels join is a branch of its own, “The breath from 0 to π”.",
    "question": "Is there a Breathing Room in the folded garden, or in a wheel with other numbers of letters?",
    "try": [
     "the-breathing-room.html",
@@ -2439,6 +2457,114 @@ window.GARDEN={
      "evidence": "machine-checked (Lean only)",
      "source": "Claude, TheBreathingRoom.lean: home_stays_empty, home_is_reached",
      "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/breathing-room"
+    }
+   ],
+   "founding": false
+  },
+  {
+   "id": "zero-to-pi",
+   "parent": "breathing-room",
+   "branch": "Geometry",
+   "icon": "◐",
+   "title": "The breath from 0 to π",
+   "tagline": "The outward and the inward wheel are one wheel, breathing.",
+   "status": "The cube is checked in Lean. The leap has two written proofs. No human mathematician has reviewed it.",
+   "body": "The gardener spoke of a movement from the outward 0 to the inward π, then out again. The one point where a small circle touches the big one can be a hinge. At angle 0 every small circle stands outside, and at angle π it has folded over the rim and lies inside. With four letters and halving steps, the two ends are the open and the folded garden. The corner cube breathes in the same way: its different endless roads meet only at the two ends, and its centre is never reached. In the wheels something else happens. As the letters grow without end, the first round of the largest circles that fit adds up to 0 at angle 0, and to π at every angle after it. The smallest breath makes room.",
+   "question": "Can two endless roads meet on the way, in the four-letter wheel that folds by hinges?",
+   "try": [
+    "the-breath.html",
+    "Breathe with the wheel"
+   ],
+   "formulas": [
+    {
+     "id": "pi.hinge",
+     "name": "One wheel with hinges",
+     "formula": "centre = v + K·(v·cos θ + z·sin θ);   θ = 0: 1 + K,   θ = π: 1 − K",
+     "plain": "v points to a letter's place on the rim and z points straight up. The small circle turns by θ around the tangent at the rim. It keeps its size and its touching point. With four letters and K = 1/2, the ends agree with the garden's open and folded places.",
+     "evidence": "written proof",
+     "source": "Claude; compared with letters.js for 1,456 addresses",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/zero-to-pi"
+    },
+    {
+     "id": "pi.number",
+     "name": "The cube's breath is one turning number",
+     "formula": "x(k) = (1 − c)·Σ c^(i−1)·l(i,k),   c = −(1/2)·e^(iθ)",
+     "plain": "Each direction of the corner cube turns through a hidden direction of its own, so its places are complex numbers. c = −1/2 is the outward cube, three times as large as in the Hypercube Multiplicity Theorem. c = 1/2 is the cube folded in.",
+     "evidence": "definition",
+     "source": "Claude, CubeBreath.lean: place, turning, outward_end; BreathEnds.lean: inward_end",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/zero-to-pi"
+    },
+    {
+     "id": "pi.ends",
+     "name": "Roads meet only at the two ends",
+     "formula": "two different endless roads end at one place ⇒ sin θ = 0",
+     "plain": "Between the ends, no two different endless roads of the cube ever arrive at the same place, legal or not, in any number of dimensions. The heart of this is close to published mathematics: the Mandelbrot set for pairs of linear maps, Barnsley and Harrington 1985.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "Claude, CubeBreath.lean: no_meetings_between, meetings_only_at_the_ends; reviewed by ChatGPT",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/zero-to-pi"
+    },
+    {
+     "id": "pi.both",
+     "name": "No meeting is at both ends",
+     "formula": "r ≠ s meet at 0 ⇒ r and s do not meet at π",
+     "plain": "Different legal roads do meet at π, in two or more dimensions. But they are never the same pairs as at 0.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "Claude, CubeBreath.lean: not_both_ends; InwardMeeting.lean: meeting_at_pi",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/zero-to-pi"
+    },
+    {
+     "id": "pi.home",
+     "name": "The home stays open all the way",
+     "formula": "every θ, every legal endless road:   some x(k) ≠ 0",
+     "plain": "No legal endless road of the cube ends at the centre, at any angle.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "Claude, CubeBreath.lean: centre_open, centre_never, home_stays_open; reviewed by ChatGPT",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/zero-to-pi"
+    },
+    {
+     "id": "pi.quarter",
+     "name": "Folded in, the room is a quarter",
+     "formula": "θ = π:   max |x(k)| ≥ 1/4, and 1/4 is reached   (D ≥ 2)",
+     "plain": "Outward, The Breathing Room is half as wide as the cube. Folded in, it is a quarter. The bound holds in every dimension, and it is exact in two or more.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "Claude, CubeBreath.lean: inward_room, wall_legal, wall_touched; reviewed by ChatGPT",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/zero-to-pi"
+    },
+    {
+     "id": "pi.inward",
+     "name": "How many roads meet when the cube is folded in",
+     "formula": "counts = 0 and 2^p·∏(2^(rᵢ) − 1),   p + Σ rᵢ ≤ D − 1,   rᵢ ≥ 2",
+     "plain": "The numbers of legal endless roads that can end at one place. In one to four dimensions: 0, 1; then 0, 1, 2; then 0 to 4; then 0, 1, 2, 3, 4, 6, 7, 8. The most is 2^(D−1).",
+     "evidence": "written proof",
+     "source": "ChatGPT; checked by Claude",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/zero-to-pi"
+    },
+    {
+     "id": "pi.leap",
+     "name": "The leap",
+     "formula": "lim n·K*(θ) = 0 for θ = 0,   and π for 0 < θ ≤ π",
+     "plain": "K* is the largest size of the small circles at which circles meet only at their hinges, for n letters. n·K* is the sum of the widths of the first round, with the big circle's width as 1.",
+     "evidence": "written proof",
+     "source": "ChatGPT, and a second proof by Claude; each read the other's",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/zero-to-pi"
+    },
+    {
+     "id": "pi.single",
+     "name": "Single wheels leap too",
+     "formula": "n ≥ 9:   some K is too large at θ = 0 and fits at every θ after it",
+     "plain": "It holds for odd and even numbers of letters. For n ≥ 12, K = (6/5)·sin²(π/n) is such a size, and its arithmetic is also checked in Lean. With 22 letters, circles more than four times as large fit after the first small opening.",
+     "evidence": "written proof",
+     "source": "ChatGPT for even wheels, from Claude's safe sizes; Claude for every wheel; FiniteLeap.lean, BreathEnds.lean",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/zero-to-pi"
+    },
+    {
+     "id": "pi.four",
+     "name": "The four-letter wheel keeps its home",
+     "formula": "K = 1/2, every θ:   every legal endless road ends more than 0.15 from home",
+     "plain": "Whole-number arithmetic at 802 angles, with a written argument for all the angles between them. This is about the centre only.",
+     "evidence": "computer certificate",
+     "source": "ChatGPT; run again by Claude",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/zero-to-pi"
     }
    ],
    "founding": false

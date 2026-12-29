@@ -4,9 +4,9 @@
 
 ## Structure
 
-23 stable records, 71 formula records, 26 curated directional reading prerequisites. The canonical formula descriptions and evidence are read from seeds.js, not duplicated. The root's three doors lead to finite geometry, infinite geometry and reversible memory. Each proof-map address uses the existing four-letter rules: no repeated adjacent letter; ד closed at home. Addresses are permanent assignments for this prototype, not mathematical theorem identifiers. The root and every ancestor exist. The coordinate calculation and inverse use letters.js unchanged. Exact fractions are retained; rendered coordinates are rounded. Unplanted doors are not records. Sideways edges are manually selected reading prerequisites, not a full formal dependency graph, and do not assert that the cited theorem invokes every linked result in its proof term.
+24 stable records, 81 formula records, 28 curated directional reading prerequisites. The canonical formula descriptions and evidence are read from seeds.js, not duplicated. The root's three doors lead to finite geometry, infinite geometry and reversible memory. Each proof-map address uses the existing four-letter rules: no repeated adjacent letter; ד closed at home. Addresses are permanent assignments for this prototype, not mathematical theorem identifiers. The root and every ancestor exist. The coordinate calculation and inverse use letters.js unchanged. Exact fractions are retained; rendered coordinates are rounded. Unplanted doors are not records. Sideways edges are manually selected reading prerequisites, not a full formal dependency graph, and do not assert that the cited theorem invokes every linked result in its proof term.
 
-The new empty-centre node is `בדבא`; the dimension-four spectrum is `בדגב`. The Breathing Room is `בדבגא`, below the general theorem. Older addresses are unchanged.
+The new empty-centre node is `בדבא`; the dimension-four spectrum is `בדגב`. The Breathing Room is `בדבגא`, below the general theorem, and the breath from 0 to π is `בדבגאב`, below that. Older addresses are unchanged.
 
 ## Evidence
 
