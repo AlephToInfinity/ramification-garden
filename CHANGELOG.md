@@ -1,3 +1,10 @@
+## 29 December 2026, the address of the way home
+
+- New page `the-way-home.html`: a journey and its place, seen from behind in turned letters, and two drawings that show the road home and the road back in as one steps homeward. The gardener gave the mirror and the address of the way home.
+- A letter chosen twice in a row is a step back, called "homeward". No address in the garden changes.
+- The page says what is well-known mathematics, what is a short written argument with exact tests, and that nothing on it is machine-checked. The passage from the Talmud is read in extracts only, and is a picture and not a proof.
+- The home page has nine ways in. No seed, formula, proof or proof-map place was added or changed.
+
 ## 29 December 2026 UTC, the breath from 0 to π
 
 - New page `the-breath.html`: a wheel of circles, hinged where they touch, that folds from the outward wheel at 0 to the inward wheel at π and out again. The gardener gave the movement and asked how the wheels join.

@@ -19,6 +19,7 @@ The [finite proofs](proofs/only-home/README.md) cover centres of legal four-lett
 | `proof-map.html` | 24 nested records, 81 formula cards and 28 curated reading links; exact lawful addresses |
 | `the-breathing-room.html` | A cube to turn and breathe with, and the empty room at its centre |
 | `the-breath.html` | A wheel to fold from 0 to π and out again, with 4, 6 or 22 letters |
+| `the-way-home.html` | A journey seen from behind, in turned letters, and the road home as one steps homeward |
 | `walk.html` | Letters walk: step into smaller circles, put the path away, and find it again from one point |
 | `play.html` | Hide and Seek, the first game, with the same 729 rounds |
 | `tree.html` | Grow a tree: open buds, light a leaf's road home, share the tree as a link |

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The address of the way home</title>
+<meta name="description" content="Every address in the garden has a back. Seen from behind, with its letters turned over, it is the road home. Walk a journey, look at it from behind, and step homeward one letter at a time.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css?v=3a5ef86c">
+<style>main{padding-top:22px}#lead{margin-top:8px;font-size:19px;color:var(--soft)}section p{margin-top:12px}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}.keys button{justify-content:center;font:500 28px/1.1 "Frank Ruhl Libre",serif}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.two button{justify-content:center}
+.lab{color:var(--soft);font-weight:600;margin-top:22px}.pair{display:grid;grid-template-columns:minmax(0,1fr) 3px minmax(0,1fr);gap:8px;align-items:center;margin-top:4px;direction:ltr}.pair i{background:var(--rose);align-self:stretch;min-height:44px}.big{font:500 34px/1.25 "Frank Ruhl Libre",serif;overflow-wrap:anywhere}.lat{font:600 20px/1.3 Assistant,sans-serif}.turn{transform:scaleX(-1);color:var(--gold)}
+#say,#tell{min-height:54px;color:var(--soft)}
+blockquote{margin:20px 0 0;font:500 24px/1.35 "Frank Ruhl Libre",serif;color:var(--gold)}blockquote footer{font:400 16px/1.5 Assistant,sans-serif;color:var(--soft);margin-top:6px}
+select{width:100%;min-height:48px;font:600 18px Assistant,sans-serif;background:var(--soil);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-top:6px}
+#line{display:flex;justify-content:center;align-items:center;gap:7px;min-height:62px;font:500 38px/1 "Frank Ruhl Libre",serif;direction:rtl;margin-top:14px}#line i{width:3px;height:48px;background:var(--rose)}.h{color:var(--gold)}.b{color:var(--sage)}
+.sq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;direction:rtl}.sq>div{direction:ltr}canvas{display:block;width:100%;aspect-ratio:1}
+.tab{width:100%;border-collapse:collapse;margin-top:18px}.tab th,.tab td{text-align:left;vertical-align:top;border-top:1px solid var(--line);padding:12px 10px 12px 0}.tab th{color:var(--soft);font-weight:600}.tab bdi{font:500 24px/1.2 "Frank Ruhl Libre",serif;color:var(--gold)}ul{padding-left:1.2em;margin:12px 0 0}li{margin-top:8px}</style>
+</head><body>
+<nav id="nav" aria-label="Garden"><div><a href="index.html">Home</a><a href="garden.html">Garden</a><a href="proof-map.html">Proofs</a><a href="walk.html">Walk</a><a href="play.html">Play</a><a href="tree.html">Tree</a><a href="https://nma-hide-and-seek.sheermyrtle2048.chatgpt.site/flower">Wishes</a></div></nav>
+<main class="wrap"><h1>The address of the way home</h1>
+<p id="lead">Every address has a back. Seen from behind, with its letters turned over, it is the road home. Choose letters and take a walk.</p>
+<div class="keys" role="group" aria-label="Letters"><button data-c="A"><bdi>א</bdi></button><button data-c="B"><bdi>ב</bdi></button><button data-c="C"><bdi>ג</bdi></button><button data-c="D"><bdi>ד</bdi></button></div>
+<div class="two"><button id="undo">Erase one</button><button id="clear">Start again</button></div>
+<p class="lab">Your whole journey, and from behind: every step again, backwards</p>
+<div class="pair"><div class="big turn" id="jt" role="img" style="text-align:left"></div><i></i><div class="big" id="j" style="text-align:left"></div></div>
+<p class="lab">Where you are, and from behind: the way home</p>
+<div class="pair"><div class="big turn" id="pt" role="img" style="text-align:left"></div><i></i><div class="big" id="p" style="text-align:left"></div></div>
+<div class="pair"><div class="lat" id="pl" style="text-align:right"></div><i style="min-height:30px"></i><div class="lat turn" id="plt" role="img" style="text-align:right"></div></div>
+<p id="say" aria-live="polite" style="margin-top:12px"></p>
+
+<section><h2>A letter that meets itself</h2>
+<p>In this garden no address has the same letter twice in a row. So what happens if you choose the letter you have just used? <strong>You step back.</strong> The letter meets itself and folds away, and you stand one circle nearer to home. We call that a step <strong>homeward</strong>.</p>
+<p>That is why the way home is the address in the mirror. At the mirror line the last letter meets itself, then the one before it, and so on, until nothing is left. Nothing left is home.</p>
+<p>Folding tells you where you are, but it forgets the turns you took. So the garden keeps the whole journey, and folds only the road.</p></section>
+
+<section><h2>The way home has its own geometry</h2><blockquote>The way back home can have its own address to build its own geometry.<footer>The gardener</footer></blockquote>
+<p>Put a line in the word at the place where you stand. On one side is the road home, on the other the road back in. Choose a place, and step homeward.</p>
+<label class="lab" for="s" style="display:block">Start at</label><select id="s"></select>
+<div id="line" role="img"></div>
+<div class="sq"><div><canvas id="ch" role="img" aria-label="The road home, drawn as rooms inside rooms"></canvas><p class="soft">The road home</p></div><div><canvas id="cb" role="img" aria-label="The road back in, drawn as rooms inside rooms"></canvas><p class="soft">The road back in</p></div></div>
+<div class="two"><button id="home" class="main">Step homeward</button><button id="in">Step back in</button></div><p id="tell" aria-live="polite" style="margin-top:12px"></p>
+<p>Each step carries one letter over the line. One room opens by exactly as much as the other closes, so nothing is lost, and every step can be undone.</p>
+<p>The two sides know different things. In front, places that <em>began</em> the same way are close together. Behind, places that <em>ended</em> the same way are close. If each room is less than a third as wide as the one around it, the distance alone tells how many letters two places share.</p></section>
+
+<section><h2>One word, seen from two sides</h2>
+<p>There is an old picture of this. The Talmud says of the tablets of the Ten Commandments that their writing could be read from inside and from outside, and it gives words that become other words from the back:</p>
+<table class="tab"><tr><th>From one side</th><th>From the other</th></tr><tr><td><bdi dir="rtl">נבוב</bdi> nevuv, hollow</td><td><bdi dir="rtl">בובן</bdi> buvan</td></tr><tr><td><bdi dir="rtl">בהר</bdi> behar, on the mountain</td><td><bdi dir="rtl">רהב</bdi> rahav</td></tr><tr><td><bdi dir="rtl">סרו</bdi> saru, they turned away</td><td><bdi dir="rtl">ורס</bdi> veras</td></tr></table>
+<p class="soft">Babylonian Talmud, Shabbat 104a. We have read it in extracts only. Another reading says that the words could be read the right way round from both sides.</p>
+<p>The same passage says that the closed letters, <bdi dir="rtl">ם</bdi> and <bdi dir="rtl">ס</bdi>, stood by a miracle. Cut a closed letter right through stone, and nothing holds the piece in its middle. The garden’s centre is the other way round. Nothing stands there, and that is what makes it <a href="the-breathing-room.html">home</a>.</p>
+<p class="soft">The garden borrows a picture here. It does not say that the Talmud speaks of addresses or of a way home.</p></section>
+
+<section><h2>How sure are we?</h2><ul>
+<li><strong>Folding, and the way home in the mirror:</strong> well-known mathematics. Words in which a letter cancels itself form what is called a universal Coxeter group, and each letter in it is a mirror.</li>
+<li><strong>One side opens as the other closes:</strong> known at its heart. It is close to the “baker’s map”, which stretches one side of a square and squeezes the other. For the garden we have a short written argument, and exact tests on 5,000 random words.</li>
+<li><strong>Less than a third:</strong> a written argument, and exact tests on all 363 addresses of up to five letters.</li>
+<li>None of this page is machine-checked, and no human mathematician has reviewed it.</li>
+<li>Nothing here shows that it helps people or AIs to remember. In our first small test, an AI that could step back hardly ever did.</li></ul></section>
+
+<section><h2>Who found what</h2><p>The gardener gave the mirror, the turned letters and the address of the way home. ChatGPT gave the first example, a journey with its place, its way home and its reverse. Claude found the two geometries, and built this page.</p><div class="row" style="margin-top:16px"><a class="btn" href="walk.html">Walk the letters</a><a class="btn" href="the-breathing-room.html">The Breathing Room</a></div></section></main>
+<footer id="foot">The Ramification Garden<br>Everything keeps a road home.</footer>
+<script>
+const H={A:'א',B:'ב',C:'ג',D:'ד'},K={A:[-1,1],B:[1,1],C:[1,-1],D:[-1,-1]},$=i=>document.getElementById(i),he=w=>[...w].map(c=>H[c]).join(''),rev=w=>[...w].reverse().join('');
+const fold=w=>{const s=[];for(const c of w)s[s.length-1]===c?s.pop():s.push(c);return s.join('')};
+const NAMES={A:'Alef',B:'Bet',C:'Gimel',D:'Dalet'},spell=w=>[...w].map(c=>NAMES[c]).join(', ')||'nothing';
+let J='ABCCBD';
+function walk(msg){const p=fold(J);$('j').textContent=$('jt').textContent=he(J)||'·';$('p').textContent=$('pt').textContent=he(p)||'·';$('pl').textContent=$('plt').textContent=p||'·';
+$('jt').setAttribute('aria-label','From behind: '+spell(rev(J)));$('pt').setAttribute('aria-label','From behind: '+spell(rev(p)));$('plt').setAttribute('aria-label','From behind: '+(rev(p)||'nothing'));
+$('say').textContent=msg||(p?'You are at '+p+'. The way home is '+[...rev(p)].join(', ')+'.':J?'You are home, and the whole journey is still kept.':'You are at home. Choose a letter.')}
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const c=b.dataset.c;if(J.length>=12)return walk('Twelve letters is the limit here. Erase one, or start again.');if(c==='D'&&!fold(J))return walk('The door ד is closed at home.');J+=c;walk()});
+$('undo').onclick=()=>{J=J.slice(0,-1);walk()};$('clear').onclick=()=>{J='';walk()};
+const S=300,q=Math.min(devicePixelRatio||1,2),ctx=id=>{const c=$(id);c.width=c.height=S*q;const x=c.getContext('2d');x.scale(q,q);return x},xh=ctx('ch'),xb=ctx('cb');
+function rooms(x,w,col){const X=v=>S/2+v*(S/2-6);x.clearRect(0,0,S,S);let u=0,v=0,f=1,h=1;for(let n=0;n<=w.length;n++){const z=h*(S/2-6),a=X(u)-z,b=X(-v)-z,last=n===w.length;if(last){x.fillStyle=col;x.globalAlpha=.3;x.fillRect(a,b,2*z,2*z);x.globalAlpha=1}x.strokeStyle=last?col:'#6f9182';x.lineWidth=last?3:1.5;x.strokeRect(a,b,2*z,2*z);if(!last){const d=K[w[n]];u+=f*d[0]*h/2;v+=f*d[1]*h/2;h/=2;f=-f}}}
+const P=['BAC','CBD','BDCB','BDCBA','ABDAC'];let W='BDCBA',m=5;for(const w of P){const o=document.createElement('option');o.value=w;o.textContent=w;$('s').appendChild(o)}$('s').value=W;
+function stand(msg){const a=W.slice(0,m),b=W.slice(m),L=$('line');L.textContent='';const put=(c,k)=>{const e=document.createElement('span');e.textContent=H[c];e.className=k;L.appendChild(e)};[...a].forEach(c=>put(c,'h'));L.appendChild(document.createElement('i'));[...b].forEach(c=>put(c,'b'));L.setAttribute('aria-label',spell(a)+'. You are here. '+spell(b));rooms(xh,rev(a),'#e0ba6c');rooms(xb,b,'#c3dbb0');
+$('tell').textContent=msg||(m?'You stand at '+a+'. The rooms are 1/'+2**m+' and 1/'+2**b.length+' as wide as the whole. Multiplied, always 1/'+2**W.length+'.':'You are home, and the whole road back in is still known.')}
+$('s').onchange=()=>{W=$('s').value;m=W.length;stand()};$('home').onclick=()=>{if(m){m--;stand()}else stand('You are already home.')};$('in').onclick=()=>{if(m<W.length){m++;stand()}else stand('You are back where you started.')};
+walk();stand();
+</script></body></html>
