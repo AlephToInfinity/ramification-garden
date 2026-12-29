@@ -4,6 +4,12 @@
 
 A project by a simple gardener, with ChatGPT, Claude and Grok.
 
+## Follow the letters
+
+Start at [the guided entrance](index.html#letter-journey). The [research seeds](garden.html) include a side visit to meetings. The [proof map](proof-map.html) orders its guided stops by prerequisite. [Walk](walk.html) links to [the four-letter room](the-breathing-room.html#four-letters).
+
+The [finite proofs](proofs/only-home/README.md) cover centres of legal four-letter addresses at every depth, with step ratio 1/2 and D closed at HOME. The cube's [endless-road proofs](proofs/breathing-room) have their own assumptions. To check the finite package, run `cd proofs && sha256sum -c only-home/MANIFEST.sha256` from the project root.
+
 ## What is here
 
 | File | What it is |
