@@ -1,3 +1,12 @@
+## 29 December 2026 UTC, reading paths
+
+- 001. Added a guided entrance on the home page alongside the existing destinations.
+- 002. Added a six-stop seed walk and identified the side branch.
+- 003. Added a proof walk with prerequisites, including binary spellings.
+- 004. Added the four-letter finite-centre result and Lean package in `proofs/only-home`. The comparison script uses a relative path. Updated its guide and checksums. Lean sources and archived logs are unchanged.
+- 005. Linked the walk controls to the finite-centre explanation.
+- 006. Documented both routes and the verification commands in README.md.
+
 ## 28 December 2026, the eighth founding principle
 
 - "Always leave room to breathe." joins the founding principles on the home page. ChatGPT proposed it after The Breathing Room was found, and the gardener chose it. The first seven are unchanged.
