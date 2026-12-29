@@ -119,7 +119,7 @@ A first search, not a full study.
 - **Angles and touching** have been studied for flat branching trees, for example by Pagon (2003), https://doi.org/10.1143/PTPS.150.176, a source ChatGPT found and Claude has not read. Those trees stay in a plane and differ from this hinge.
 - We have not found the hinge or the leap elsewhere. That doesn't show that they are new.
 
-ChatGPT found the last two and compared the first two more closely.
+ChatGPT found the Steiner chain and the branching trees, and compared the first two relatives more closely.
 
 ## Checks
 
