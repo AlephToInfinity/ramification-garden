@@ -1,0 +1,11 @@
+@open_wall : ∀ {w : Road}, 2 * away Mode.opn w 1 = 2 ^ 1
+@open_outside : ∀ {w : Road}, legal w → ∀ (j : Nat), 2 ^ (j + 2) < 2 * away Mode.opn w (j + 2)
+@fold_one : ∀ {w : Road}, 2 ^ 1 < 4 * away Mode.fold w 1
+@fold_two : ∀ {w : Road}, legal w → 2 ^ 2 ≤ 4 * away Mode.fold w 2
+@fold_outside : ∀ {w : Road}, legal w → ∀ (j : Nat), 2 ^ (j + 3) < 4 * away Mode.fold w (j + 3)
+@only_home_open : ∀ {w : Road}, legal w → ∀ {n : Nat}, 1 ≤ n → 2 ^ n ≤ 2 * away Mode.opn w n
+@only_home_fold : ∀ {w : Road}, legal w → ∀ {n : Nat}, 1 ≤ n → 2 ^ n ≤ 4 * away Mode.fold w n
+'Garden.only_home_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Garden.only_home_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Garden.open_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Garden.fold_outside' depends on axioms: [propext, Classical.choice, Quot.sound]

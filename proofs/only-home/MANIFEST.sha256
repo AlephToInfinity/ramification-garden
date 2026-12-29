@@ -1,0 +1,13 @@
+7e952983a383fb56830457684d8c83f654f714034cc1a49c0aafed20776866a1  ./only-home/README.md
+800338fa400e0d6979dd6af06247409358d9bc9dd5c9c4571bcaa9c3c751c4b7  ./only-home/match.js
+065724bc48f316212841580cdd1f38dfde7a33072019769ef505ac7375b181bb  ./only-home/logs/1_proof.log
+75e985af9336ab0937c8272734f0cefc5238288fe62ce64144a66ccb8b2ffb11  ./only-home/logs/3_other_checkers.log
+1a8bbadcf30b0050010afe6881472acf7c8db7b230e58bc9be18e5b9e02553d4  ./only-home/logs/2_statements_and_axioms.log
+6faeec0bbb1dc216e2ad44c160aa9c1c0fbea49bb1190bcc9daa8d7dfa34e120  ./only-home/logs/4_wrong_versions.log
+05d40de2f80f985f952e4acdddb6583749299399589ee600d639f4857407bb34  ./only-home/logs/5_same_places_as_letters_js.log
+425c4d7cc9b27d191b2a7ce9b17d033383fa78be98a4a4fd5a46eb968d742902  ./only-home/neg/F2_open_room_larger.lean
+5c45cba94f8a1c865a4452de16a545b8fbe550b7c0992b66524a1ef5541707b1  ./only-home/neg/F3_letters_may_repeat.lean
+a69f30ee86030c615b33cb9241f1af177c4d9adba29fc89dea4cda176be5e585  ./only-home/neg/F1_fold_room_as_large_as_open.lean
+7f3a5f22a972b00886aa1b9fc9c940171dec3a27ed4ad949f8053ddcb948ee26  ./only-home/lean/OnlyHome.lean
+4c20a59f8da0ade2f3520f4529fd2305e6ae00a54b4924b46a296e7aac6cb9dd  ./only-home/lean/Audit.lean
+5b21fc837ab983851a6825d4515774d8708a045fa0bf75eecc87626fa5cb8d6d  ./only-home/lean/InfiniteRoads.lean

@@ -1,0 +1,3 @@
+F1_fold_room_as_large_as_open.lean exit 1 error: Application type mismatch: The argument
+F2_open_room_larger.lean exit 1 error: omega could not prove the goal:
+F3_letters_may_repeat.lean exit 1 error: Application type mismatch: The argument
