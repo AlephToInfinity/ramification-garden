@@ -1,3 +1,7 @@
+## 28 December 2026, the eighth founding principle
+
+- "Always leave room to breathe." joins the founding principles on the home page. ChatGPT proposed it after The Breathing Room was found, and the gardener chose it. The first seven are unchanged.
+
 ## 28 December 2026, The Breathing Room
 
 - New page `the-breathing-room.html`: a cube that breathes, and the empty room at its centre. The gardener asked the question, said that the empty centre must not be lost, and named the room.
