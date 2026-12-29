@@ -2469,7 +2469,7 @@ window.GARDEN={
    "title": "The breath from 0 to π",
    "tagline": "The outward and the inward wheel are one wheel, breathing.",
    "status": "The cube is checked in Lean. The leap has two written proofs. No human mathematician has reviewed it.",
-   "body": "The gardener spoke of a movement from the outward 0 to the inward π, then out again. The one point where a small circle touches the big one can be a hinge. At angle 0 every small circle stands outside, and at angle π it has folded over the rim and lies inside. With four letters and halving steps, the two ends are the open and the folded garden. The corner cube breathes in the same way: its different endless roads meet only at the two ends, and its centre is never reached. In the wheels something else happens. As the letters grow without end, the first round of the largest circles that fit adds up to 0 at angle 0, and to π at every angle after it. The smallest breath makes room.",
+   "body": "The gardener spoke of a movement from the outward 0 to the inward π, then out again. The one point where a small circle touches the big one can be a hinge. At angle 0 every small circle stands outside, and at angle π it has folded over the rim and lies inside. With four letters and halving steps, the two ends are the open and the folded garden. The corner cube breathes in the same way: its different endless roads meet only at the two ends, and its centre is never reached. In the wheels something else happens. As the letters grow without end, the first round of the largest circles that fit adds up to 0 at angle 0, and to π at every angle from just above 0 through π. The smallest breath makes room.",
    "question": "Can two endless roads meet on the way, in the four-letter wheel that folds by hinges?",
    "try": [
     "the-breath.html",
@@ -2551,8 +2551,8 @@ window.GARDEN={
     {
      "id": "pi.single",
      "name": "Single wheels leap too",
-     "formula": "n ≥ 9:   some K is too large at θ = 0 and fits at every θ after it",
-     "plain": "It holds for odd and even numbers of letters. For n ≥ 12, K = (6/5)·sin²(π/n) is such a size, and its arithmetic is also checked in Lean. With 22 letters, circles more than four times as large fit after the first small opening.",
+     "formula": "n ≥ 9:   some K is too large at θ = 0 and fits for 0 < θ ≤ π",
+     "plain": "It holds for odd and even numbers of letters. For n ≥ 12, K = (6/5)·sin²(π/n) is such a size, and its arithmetic is also checked in Lean. With 22 letters, circles more than four times as large fit from just above 0 through π.",
      "evidence": "written proof",
      "source": "ChatGPT for even wheels, from Claude's safe sizes; Claude for every wheel; FiniteLeap.lean, BreathEnds.lean",
      "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/zero-to-pi"
@@ -2561,7 +2561,7 @@ window.GARDEN={
      "id": "pi.four",
      "name": "The four-letter wheel keeps its home",
      "formula": "K = 1/2, every θ:   every legal endless road ends more than 0.15 from home",
-     "plain": "Whole-number arithmetic at 802 angles, with a written argument for all the angles between them. This is about the centre only.",
+     "plain": "Whole-number arithmetic at 801 angles, with a written argument for all the angles between them. This is about the centre only.",
      "evidence": "computer certificate",
      "source": "ChatGPT; run again by Claude",
      "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/zero-to-pi"

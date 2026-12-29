@@ -33,7 +33,15 @@ For every D ≥ 1 the possible numbers of legal endless roads that end at one pl
 
 2^p · ∏(2^(rᵢ) − 1), with p + Σ rᵢ ≤ D − 1, p ≥ 0 and every rᵢ ≥ 2.
 
-At c = 1/2 every direction is ordinary binary. A place has at most two spellings there: a common beginning, then + − − − … or − + + + …. If every direction had two, the whole door would repeat in the end. So at least one direction has only one spelling, and it changes for ever. Group the directions with two spellings by the step where they split. A group of r always changes just after its split, and never again. The only step that depends on the choice is the one *into* the split. There, either the other directions already change and all 2^r choices are legal, or they don't, and exactly one choice repeats the door. So a group gives 2^r or 2^r − 1. Every such product can be built: let one direction change at every step except on the way into the chosen splits, and keep the splits three steps apart.
+At c = 1/2 every direction is ordinary binary. A place has at most two spellings there: a common beginning, then + − − − … or − + + + …. If every direction had two, the whole door would repeat in the end. So at least one direction has only one spelling, and it changes for ever. Group the directions with two spellings by the digit where they split. A group of r always changes just after its split, and stays constant from then on. So the only step that depends on the choice is the one *into* the split.
+
+- If the group splits at the **first digit**, there is no step into it, and all 2^r choices are free.
+- Otherwise, if some other direction changes at that step, all 2^r choices are legal. If none does, exactly one choice repeats the whole door, and 2^r − 1 are left.
+- Every other step is the same for all choices. If one of them repeats the door, no choice is legal, and the count is 0.
+
+Different groups are tested at different steps, so their counts multiply. A factor 2^1 − 1 = 1 changes nothing, so rᵢ ≥ 2 is enough.
+
+*Every such product can be built.* Keep one direction as a guard. Give each wanted factor 2^(rᵢ) − 1 a group of its own, and put the p free directions in one more group, with all splits at least three digits apart and later than the first two. Each direction is constant before its split. The guard changes at every step, also on the way into the free split, and pauses only on the way into the splits that should give 2^(rᵢ) − 1.
 
 ## 3. The hinged wheel (written)
 
@@ -74,17 +82,17 @@ As n grows, (a) and (b) allow n·K as close to π as we like.
 
 **4b. Not more than π.** The upright plane halfway between two neighbouring doors is a mirror that exchanges the two first circles. The centre of one is (1 + K cos θ)·s away from it, and the circle reaches K·√(cos²(π/n) + s² cos² θ) towards it. If it reaches the mirror, the two circles meet there. As n grows this happens for n·K above any number larger than π.
 
-**4c. At angle 0 (Claude).** Take the second circle beside a hinge, so ψ = 2π/n. Everything is flat, and its centre is at distance (1 + K)·|1 − K·e^(iψ)| from HOME's. If
+**4c. At angle 0 (Claude).** Let 0 < K < 1 and n ≥ 7, and take the second circle beside a hinge, so ψ = 2π/n. Everything is flat, and its centre is at distance (1 + K)·|1 − K·e^(iψ)| from HOME's. If
 
 **s²(1 + K)² < K,**
 
-that is less than 1 + K² (`petal_overlaps` in Lean is this step of algebra). It is at least 1 − K², so the two circles run into each other. So K*(0) is at most the smaller solution of K = s²(1 + K)², which is about π²/n², and n·K*(0) goes to 0.
+that is less than 1 + K² (`petal_overlaps` in Lean is this step of algebra). It is at least 1 − K², so the two circles run into each other. The equation K = s²(1 + K)² has two different solutions for n ≥ 7. Their product is 1, so the larger one is above 1. So every K between the smaller solution and 1 collides, and K*(0) is at most the smaller solution. That is about π²/n², and n·K*(0) goes to 0.
 
 **ChatGPT's proof.** It came first, and takes K = (1 − ε)s. The upward direction of the second circle differs from HOME's by exactly S·d in length, with d the distance between the two doors on the unit circle. After j turns, the upward direction leans by at most j·S. So all later rounds together can lower a point by at most S·2K²(2 − K)/(1 − K)², in units of the second circle. The height of every point in the second branch, divided by K·S·d²/2, is then at least 1 − K − K·T/s − K·C/(2s²), with C = 2K²(2 − K)/(1 − K)². This goes to ε > 0. Each of us checked the other's proof.
 
 ## 5. Single wheels leap too (written)
 
-**For every n ≥ 9, odd or even, there is a size K that is too large at angle 0 and fits at every angle after it.**
+**For every n ≥ 9, odd or even, there is a size K that is too large at angle 0 and fits at every angle θ with 0 < θ ≤ π.** (From π to 2π is the mirror image. At 2π, as at 0, it is too large again.)
 
 By 4c and 4a it is enough to find K with s²(1 + K)² < K, (a) and (b).
 
@@ -93,11 +101,11 @@ By 4c and 4a it is enough to find K with s²(1 + K)² < K, (a) and (b).
 
 ChatGPT found the choice (6/5)·s², for even n ≥ 10, with an older formula of ours for the outward wheel. Claude replaced that formula with the direct collision in 4c, which also covers odd n. For n = 8 the older formula still gives a leap. For fewer letters nothing is decided here.
 
-With 22 letters, circles larger than 0.0212 collide at angle 0, and circles of 0.094 fit at every angle after it.
+With 22 letters, circles larger than 0.0212 collide at angle 0, and circles of 0.094 fit at every angle from just above 0 through π.
 
 ## 6. The four-letter wheel, K = 1/2 (computer certificate, by ChatGPT)
 
-No legal endless road ends within 0.15 of HOME's centre at any angle. `checks/four_letters.py` uses only whole numbers. It shows, at 802 angles, that no road ends within 0.16. An end moves by at most 4 for each radian: a hinge on a circle of radius r moves it by at most 2r, and these radii add up to 2. Every angle from 0 to π is within 1/400 of one that was checked, and 4/400 = 0.01.
+No legal endless road ends within 0.15 of HOME's centre at any angle. `checks/four_letters.py` uses only whole numbers. It shows that no road ends within 0.16 at 801 different angles. (It runs 802 times, because π/2 comes twice.) An end moves by at most 4 for each radian: a hinge on a circle of radius r moves it by at most 2r, and these radii add up to 2. Every angle from 0 to π is within 1/400 of one that was checked, and 4/400 = 0.01.
 
 **Open:** can two endless roads meet on the way, in this wheel?
 
@@ -106,8 +114,12 @@ No legal endless road ends within 0.15 of HOME's centre at any angle. `checks/fo
 A first search, not a full study.
 
 - **The meetings of the cube** are close to a known subject. With λ for c, each direction is the pair of maps λz + 1 and λz − 1. M. F. Barnsley and A. N. Harrington introduced the set of λ where two roads can meet in *A Mandelbrot set for pairs of linear maps*, Physica D 15 (1985), 421–432. See also B. Solomyak and H. Xu, https://arxiv.org/abs/math/0209229, where that set is described by zeros of power series with coefficients −1, 0 and 1, and is said to lie in |λ| ≥ 1/2.
-- **The flat outward wheel** is related to T. Keleti and E. Paquette, *The trouble with von Koch curves built from n-gons*, American Mathematical Monthly 117 (2010), 124–137, https://doi.org/10.4169/000298910x476040. A bound with sin²(π/n) appears there too.
+- **The flat outward wheel** is related to T. Keleti and E. Paquette, *The trouble with von Koch curves built from n-gons*, American Mathematical Monthly 117 (2010), 124–137, https://doi.org/10.4169/000298910x476040. Their bound for even n is s²/(2 − s²). It has the same order as our limit, about half as large, and need not be sharp.
+- **The inward wheel at its limiting size** begins with a concentric Steiner chain (https://mathworld.wolfram.com/SteinerChain.html): n equal circles inside a big one, each touching its neighbours, around an inner circle of radius 1 − 2K that our wheel does not draw. It gives K = s/(1 + s), and so n·K → π. The match is exact for the first ring, at angle π.
+- **Angles and touching** have been studied for flat branching trees, for example by Pagon (2003), https://doi.org/10.1143/PTPS.150.176, a source ChatGPT found and Claude has not read. Those trees stay in a plane and differ from this hinge.
 - We have not found the hinge or the leap elsewhere. That doesn't show that they are new.
+
+ChatGPT found the last two and compared the first two more closely.
 
 ## Checks
 
