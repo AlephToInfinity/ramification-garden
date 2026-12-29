@@ -35,4 +35,5 @@ function show(){
 }
 $('find').addEventListener('input',()=>{const q=$('find').value.trim().toLowerCase();$('results').hidden=!q;if(!q)return;const found=N.filter(n=>[n.id,n.address,n.title,n.note,...n.formulas.flatMap(id=>[id,F[id].name,F[id].formula,F[id].plain,F[id].evidence])].join(' ').toLowerCase().includes(q));$('results').innerHTML=found.length?found.map(n=>'<a class="searchresult" href="'+href(n)+'">'+esc(n.title)+' <span class="muted">'+esc(n.address||'HOME')+'</span></a>').join(''):'No matching proofs.'});$('results').addEventListener('click',e=>{if(e.target.closest('a')){$('find').value='';$('results').hidden=true}});addEventListener('hashchange',show);show();
 })();
+document.querySelector('main details ol').addEventListener('click',e=>{if(e.target.closest('a'))setTimeout(()=>{const n=document.getElementById('node');n.tabIndex=-1;n.scrollIntoView();n.focus({preventScroll:true})},60)});
 </script></body></html>

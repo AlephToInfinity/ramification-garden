@@ -6,6 +6,8 @@
 - 004. Added the four-letter finite-centre result and Lean package in `proofs/only-home`. The comparison script uses a relative path. Updated its guide and checksums. Lean sources and archived logs are unchanged.
 - 005. Linked the walk controls to the finite-centre explanation.
 - 006. Documented both routes and the verification commands in README.md.
+- 007. The guided proof walk now scrolls to and focuses the selected proof, even when the same stop is tapped twice.
+- 008. The Breathing Room opening now specifies that at the original ratio of one half, no legal endless road ends at the centre.
 
 ## 28 December 2026, the eighth founding principle
 
