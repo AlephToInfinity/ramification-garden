@@ -338,5 +338,122 @@ window.PROOF_NODES=[
       "empty-centre"
     ],
     "note": "Lean, for the open corner model with steps of one half: meetings only where sin θ = 0, none at both ends, the centre never reached, and the inward room of exactly 1/4. Written: the hinged wheels, the leap and the inward counts. Not in Lean: any statement about circles or discs."
+  },
+  {
+    "id": "way-home",
+    "address": "גבא",
+    "title": "The Way Home",
+    "requires": [
+      "rules"
+    ],
+    "formulas": [],
+    "note": "Every address carries the possibility of its return. Read inward, it tells us where to go. Read from behind, it tells us how to come home."
+  },
+  {
+    "id": "mirror",
+    "address": "גבאב",
+    "title": "The Mirror",
+    "requires": [
+      "rules"
+    ],
+    "formulas": [],
+    "note": "A letter cancels its twin. The journey ABCCBD folds first to ABBD, then to AD.",
+    "argument": {
+      "status": "Established mathematics",
+      "formula": "cc → ∅",
+      "proof": "Read from left to right. If the next letter matches the last letter of the current address, remove that last letter. Otherwise append the new letter. Acting twice with the same letter restores the address, so deleting any adjacent pair leaves the final result unchanged. Every deletion shortens the word. Any fully reduced result therefore equals the one the rule gives. This is the normal form in the universal Coxeter group. The Garden separately closes D at the root."
+    }
+  },
+  {
+    "id": "road-home",
+    "address": "גבאבא",
+    "title": "The Road Home",
+    "requires": [
+      "mirror"
+    ],
+    "formulas": [],
+    "note": "From AD, take D and then A. Retracing the entire journey ABCCBD would take DBCCBA.",
+    "argument": {
+      "status": "Written proof",
+      "formula": "fold(w · reverse(w)) = ∅",
+      "proof": "For a folded address w, each successive letter of its reverse cancels the last remaining letter. After |w| steps we reach the root. A step changes the length by one, so no shorter walk along these doors can reach it. A homeward step goes to the parent. NMA54’s HOME closes open contexts and may end elsewhere."
+    }
+  },
+  {
+    "id": "two-geometries",
+    "address": "גבאג",
+    "title": "Two Geometries",
+    "requires": [
+      "road-home",
+      "cube-model"
+    ],
+    "formulas": [],
+    "note": "BDCBA and BCBA share a beginning of one letter and an ending of three. Their roads home start with ABC.",
+    "argument": {
+      "status": "Written proof",
+      "formula": "suffix length(u, v) = prefix length(reverse(u), reverse(v))",
+      "proof": "Reversal takes each matching final letter to a matching initial letter and preserves the rule against adjacent repeats. Allow every first door on the reverse side, including D. With F_c(z) = (1 − K)c − Kz for corners c with entries ±1, each shared letter scales distances by K. A shared run of d letters puts both points in a room of width 2Kᵈ. This describes routes, without assuming similarity of subject."
+    }
+  },
+  {
+    "id": "cursor-breath",
+    "address": "גבאד",
+    "title": "The Breath",
+    "requires": [
+      "road-home",
+      "cube-model"
+    ],
+    "formulas": [],
+    "note": "A step homeward moves one letter across the line. BDC|BA becomes BD|CBA. Read each side away from the line.",
+    "argument": {
+      "status": "Algebraically verified",
+      "formula": "(y, x) → (F_c⁻¹(y), F_c(x))",
+      "proof": "Let y encode the reversed left part and x the right part. For 0 < K < 1 set F_c(z) = (1 − K)c − Kz. Removing c applies F_c⁻¹(z) = ((1 − K)c − z)/K. Prepending it applies F_c. Moving inward applies F_c on the left and its inverse on the right. Substitution restores both points. Keep the word and cursor so the crossing letter is known. Each direction needs a letter on its departing side."
+    }
+  },
+  {
+    "id": "width-product",
+    "address": "גבאדא",
+    "title": "The Conservation Law",
+    "requires": [
+      "cursor-breath"
+    ],
+    "formulas": [],
+    "note": "One room opens as the other closes. Their widths, measured relative to the whole, have a constant product.",
+    "argument": {
+      "status": "Algebraically verified",
+      "formula": "Kᵐ × Kᴺ⁻ᵐ = Kᴺ",
+      "proof": "In a fixed word of N letters, the cursor leaves m letters to its left and N − m to its right. A homeward step divides the left width by K and multiplies the right by K. The factors cancel. At either end one width is 1 and the other is Kᴺ. This invariant concerns scale. Recovering the journey still requires the history."
+    }
+  },
+  {
+    "id": "drawing-remembers",
+    "address": "גבאגא",
+    "title": "The Drawing Remembers",
+    "requires": [
+      "two-geometries"
+    ],
+    "formulas": [],
+    "note": "For a finite word and 0 < K ≤ 1/2, exact corner coordinates give back every letter.",
+    "argument": {
+      "status": "Independently reviewed written proof",
+      "formula": "cᵢ F_c(z)ᵢ ≥ 1 − 2K + Kⁿ > 0",
+      "proof": "Start the empty word at zero. Each application of F_c bounds every absolute coordinate by 1 − K plus K times the previous bound. After n − 1 letters this gives 1 − Kⁿ⁻¹. Subtract K times that bound from 1 − K to get the displayed inequality. Read the signs, remove the corner with F_c⁻¹ and repeat until zero. At half the margin is 2⁻ⁿ. Rounded pixels can lose it."
+    }
+  },
+  {
+    "id": "distance-remembers",
+    "address": "גבאגב",
+    "title": "Distance Remembers",
+    "requires": [
+      "two-geometries"
+    ],
+    "formulas": [],
+    "note": "For distinct finite addresses, the largest absolute coordinate difference reveals the shared length when 0 < K ≤ 1/3. Reverse both words to read endings.",
+    "argument": {
+      "status": "Written proof and computational checks",
+      "formula": "2Kᵈ⁺¹ ≤ distance < 2Kᵈ",
+      "proof": "Remove the d common letters, dividing distance by Kᵈ. Two different next corners separate by at least 2(1 − 2K) ≥ 2K on a differing axis. If one word ends, a single remaining letter has norm 1 − K. For two or more, the first two corners differ on some axis, so the alternating signs reinforce there. Even after the tail, the norm is at least 1 − 2K² ≥ 2K. Finite points lie strictly inside the cube, giving the strict upper bound. These bands do not overlap. Use K < 1/3 for endless roads. Exact checks covered all 363 nonempty Garden addresses through five letters plus the root, on both sides at 33/100 and 1/3."
+    }
   }
 ];

@@ -1,11 +1,9 @@
-## 29 December 2026, corrections to the address of the way home
+## 29 December 2026, ChatGPT's review of the way home
 
-ChatGPT reviewed the page after it went live, and found these.
-
-- A step homeward uses the last letter of the place where you stand. The page said "the letter you have just used", which is wrong after a step homeward. The buttons always worked correctly.
-- The drawing uses halves, and the rule about distance needs rooms less than a third as wide. The page now says so, and says what distance means.
-- The passage from the Talmud is described more carefully, and a second reading without a named source was taken out.
-- "How sure are we?" now names the room sizes that were tested and who tested them.
+- ChatGPT reviewed the page after it went live, and corrected it. A step homeward uses the last letter of the place where you stand. The page had said "the letter you have just used", which is wrong after a step homeward. The buttons always worked correctly.
+- ChatGPT also made the words about distance, the reflections and the passage from the Talmud more exact, and took out a second reading that had no named source.
+- The proof map has a new corner, The Way Home, with seven cards by ChatGPT.
+- "How sure are we?" now names the room sizes that were tested, and who tested them.
 
 ## 29 December 2026, the address of the way home
 
