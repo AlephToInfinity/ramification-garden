@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The breath from 0 to π</title>
+<meta name="description" content="A wheel of circles that breathes. Every small circle is hinged where it touches the big one. At angle 0 they stand outside, at π they lie inside, and at 2π they are out again. Slide the breath, turn the wheel, and see why the smallest breath makes room.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css?v=3a5ef86c">
+<style>main{padding-top:22px}#lead{margin-top:8px;font-size:19px;color:var(--soft)}canvas{display:block;width:100%;height:min(100vw,56vh,560px);cursor:grab;touch-action:pan-y;margin-top:6px}canvas:active{cursor:grabbing}
+.at0{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-top:4px}#now{font:500 32px/1.2 "Frank Ruhl Libre",serif;color:var(--gold);white-space:nowrap}#say{text-align:right;font-weight:700}#tell{min-height:54px;color:var(--soft);margin-top:4px}
+input[type=range]{width:100%;height:46px;margin:0;accent-color:var(--gold)}.ends{display:flex;justify-content:space-between;color:var(--soft);font-weight:600}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.three button{justify-content:center;padding:10px 6px}
+section p{margin-top:12px}blockquote{margin:20px 0 0;font:500 24px/1.35 "Frank Ruhl Libre",serif;color:var(--gold)}blockquote footer{font:400 16px/1.5 Assistant,sans-serif;color:var(--soft);margin-top:6px}
+.tab{width:100%;border-collapse:collapse;margin-top:18px}.tab th,.tab td{text-align:left;vertical-align:top;border-top:1px solid var(--line);padding:12px 10px 12px 0}.tab th{color:var(--soft);font-weight:600}.tab td:last-child{font:500 24px/1.2 "Frank Ruhl Libre",serif;color:var(--gold)}
+.find{display:grid;gap:12px;margin-top:18px}.find div{background:var(--soil);border:1px solid var(--line);border-radius:18px;padding:18px}.find h3{color:var(--gold)}.find p{margin-top:6px}@media(min-width:640px){.find{grid-template-columns:1fr 1fr}}
+.m{font:500 20px/1.5 "Frank Ruhl Libre",serif;background:var(--soil);border-radius:12px;padding:12px 16px;overflow-wrap:anywhere}ul{padding-left:1.2em;margin:12px 0 0}li{margin-top:8px}</style>
+</head><body>
+<nav id="nav" aria-label="Garden"><div><a href="index.html">Home</a><a href="garden.html#zero-to-pi">Garden</a><a href="proof-map.html#zero-to-pi">Proofs</a><a href="walk.html">Walk</a><a href="play.html">Play</a><a href="tree.html">Tree</a><a href="https://nma-hide-and-seek.sheermyrtle2048.chatgpt.site/flower">Wishes</a></div></nav>
+<main class="wrap"><h1>The breath from 0 to π</h1>
+<p id="lead">Every small circle is hinged where it touches the big one. Slide the breath, and they all fold together. Turn the wheel with your finger.</p>
+<canvas id="c" role="img" aria-label="A wheel of circles, hinged on a golden circle"></canvas>
+<div class="at0"><span id="now">0</span><span id="say">The outward wheel</span></div>
+<input id="t" type="range" min="0" max="360" step="1" value="0" aria-label="The breath, from 0 to 2π"><div class="ends"><span>0 out</span><span>π in</span><span>2π out</span></div>
+<p id="tell"></p>
+<div class="three"><button id="play" class="main">Breathe</button><button id="top" aria-pressed="false">From above</button><button id="near" aria-pressed="false">Look closer</button></div>
+<div class="three" id="nums" role="group" aria-label="Number of letters"><button data-n="4" aria-pressed="true">4 letters</button><button data-n="6" aria-pressed="false">6 letters</button><button data-n="22" aria-pressed="false">22 letters</button></div>
+
+<section><h2>How it began</h2><blockquote>Lets think about the movement, from outward 0 to inward pi, then out again. This is the breathing.<footer>The gardener</footer></blockquote>
+<p>The garden has an outward wheel, with its small circles outside, and an inward wheel, with its small circles inside. For a long time we did not know how to join them.</p><p>Then we looked at the one point where a small circle touches the big one. Let that point be a hinge. At angle 0 the small circle stands outside. At angle π it has folded over the rim and lies inside. No letter is lost, and every circle keeps its size and its hinge. <strong>The two wheels are one wheel, breathing.</strong></p>
+<p>With four letters and halving steps, the two ends are the open and the folded garden of the <a href="walk.html">Letters walk</a>.</p></section>
+
+<section id="leap"><h2>The smallest breath makes room</h2>
+<p>How large can the small circles be, if no circle may run into another? Take more and more letters, each time with the largest circles that fit. Then add up the widths of the first round, with the big circle’s own width as 1.</p>
+<table class="tab"><tr><th>Angle</th><th>The sum goes to</th></tr><tr><td>0, the outward wheel</td><td>0</td></tr><tr><td>Any angle after it, however small</td><td>π</td></tr><tr><td>π, the inward wheel</td><td>π</td></tr></table>
+<p>It does not climb slowly. It leaps.</p>
+<p><strong>Why?</strong> At angle 0 everything lies flat, and the petals beside a hinge bump into the big circle. As soon as the wheel folds at all, every petal is lifted above it. The angle decides how high they are lifted, but not whether.</p>
+<p>It happens in single wheels too, with any number of letters from 9 on. With 22 letters, circles more than four times as large fit after the first small opening. To see it, choose 22 letters, look closer, and fold the wheel slowly. You are looking from the side, just above the golden circle.</p></section>
+
+<section><h2>The cube breathes too</h2>
+<p>The cube of <a href="the-breathing-room.html">The Breathing Room</a>, with a door at each corner, can make the same movement. It needs three hidden directions, so nobody could build it, but both ends can be built. Its whole breath is one number going round a small circle:</p>
+<p class="m" dir="ltr">c = −(1/2)·e^(iθ)</p>
+<div class="find"><div><h3>Roads meet only at the ends</h3><p>At 0 and at π, different endless roads can end at the same place. Anywhere between, no two ever do.</p></div>
+<div><h3>No meeting is at both ends</h3><p>Two different roads that meet at 0 do not meet at π.</p></div>
+<div><h3>The home stays open</h3><p>No legal endless road ends at the centre, at any angle.</p></div>
+<div><h3>A half and a quarter</h3><p>Outward, The Breathing Room is half as wide as the cube. Folded in, it is a quarter. Both are exact in two or more dimensions.</p></div></div></section>
+
+<section><h2>How sure are we?</h2><ul>
+<li><strong>The cube:</strong> everything in the four boxes is machine-checked in Lean.</li>
+<li><strong>The hinge and the leap:</strong> two written proofs, one by ChatGPT and one by Claude. Each read the other’s.</li>
+<li><strong>The four-letter wheel:</strong> no legal endless road ends within 0.15 of home at any angle. This is an exact computer check with a written argument. Whether roads can meet on the way is still open.</li></ul>
+<p>No human mathematician has reviewed any of it. Nothing here shows that this geometry helps anyone remember.</p>
+<p><strong>What was known before.</strong> The meetings of the cube are close to a known subject. In 1985 Barnsley and Harrington introduced <a href="https://arxiv.org/abs/math/0209229">a Mandelbrot set for pairs of linear maps</a>, and our breath walks along the inner edge of it. In 2010 Keleti and Paquette studied <a href="https://doi.org/10.4169/000298910x476040">von Koch curves built from n-gons</a>, where a limit much like our outward one appears. We have not found the hinge or the leap elsewhere, and we don’t claim that they are new.</p>
+<div class="row" style="margin-top:16px"><a class="btn main" href="garden.html#zero-to-pi">The seed and its formulas</a><a class="btn" href="proof-map.html#zero-to-pi">Its place on the proof map</a><a class="btn" href="https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/zero-to-pi">The proof files</a></div></section>
+<section><h2>Who grew it</h2><p>The gardener gave the movement, asked how the wheels join, and asked us to look at what was still missing. ChatGPT kept the question alive, first proved the leap, and found how to follow it through single wheels without end. Claude found the hinge, noticed the leap in tests, gave the second proof, and wrote the machine-checked proofs.</p><p>The garden’s eighth principle says: always leave room to breathe. Here the wheel says it too.</p></section></main>
+<footer id="foot">The Ramification Garden<br>Everything keeps a road home.</footer>
+<script>{
+const $=i=>document.getElementById(i),cv=$("c"),g=cv.getContext("2d"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+// letters: size of each step, rounds drawn, half the width of the view
+const S={4:[.5,5,3.1],6:[.199,3,1.7],22:[.09,2,1.32]},C=["#c3dbb0","#a9cfe0","#e3a3ae","#d9b8ec"];
+let n=4,yaw=.35,tilt=.95,top=false,near=false,raf=0,t0=0,drag=null;
+const mul=(A,B)=>{const R=[];for(let i=0;i<9;i+=3)for(let j=0;j<3;j++)R.push(A[i]*B[j]+A[i+1]*B[3+j]+A[i+2]*B[6+j]);return R},ap=(A,v)=>[0,3,6].map(i=>A[i]*v[0]+A[i+1]*v[1]+A[i+2]*v[2]);
+// one step through each door: where the small circle's centre goes, and how its own directions turn (Q about the tangent, then a half turn in the plane)
+const maps=(n,K,a)=>Array.from({length:n},(_,i)=>{const f=Math.PI/2+2*Math.PI*i/n,v=[Math.cos(f),Math.sin(f),0],[x,y]=[v[1],-v[0]],c=Math.cos(a),s=Math.sin(a),d=1-c,Q=[c+d*x*x,d*x*y,s*y,d*x*y,c+d*y*y,-s*x,-s*y,s*x,c],q=ap(Q,v);return[v.map((e,j)=>e+K*q[j]),mul(Q,[-1,0,0,0,-1,0,0,0,1])]});
+const I=[1,0,0,0,1,0,0,0,1];
+const circles=(n,K,L,a)=>{const M=maps(n,K,a),o=[];(function go(p,F,R,last,d,h,a0){if(d===L)return;for(let i=0;i<n;i++)if(i!==last){const q=ap(F,M[i][0]),c=p.map((e,j)=>e+R*q[j]),H=mul(F,M[i][1]),k=h??i%4;o.push({p:c,F:H,r:R*K,d,k,a:a0??i});go(c,H,R*K,i,d+1,k,a0??i)}})([0,0,0],I,1,-1,0);return o};
+window.breath={circles,sizes:S};
+function draw(){
+  const r=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==Math.round(W*r)||cv.height!==Math.round(H*r)){cv.width=Math.round(W*r);cv.height=Math.round(H*r)}
+  const deg=+$("t").value,[K,L,E]=S[n],k=Math.min(W,H)/2/(near?n===22?.05:K*2.6:E)*r,T=top?0:tilt,Y=top?0:yaw,cy=Math.cos(Y),sy=Math.sin(Y),ct=Math.cos(T),st=Math.sin(T);
+  const pr=v=>{const b=v[0]*sy+v[1]*cy;return[v[0]*cy-v[1]*sy,-(b*ct+v[2]*st)]},O=near?pr([0,1,0]):[0,0],X=cv.width/2,Z=cv.height/2;
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
+  const ring=(p,F,R,col,lw,fill)=>{const o=pr(p),a=pr([F[0],F[3],F[6]]),b=pr([F[1],F[4],F[7]]),ox=X+(o[0]-O[0])*k,oy=Z+(o[1]-O[1])*k;if(Math.abs(ox-X)>X+R*k||Math.abs(oy-Z)>Z+R*k)return;g.setTransform(a[0]*R*k,a[1]*R*k,b[0]*R*k,b[1]*R*k,ox,oy);g.beginPath();g.arc(0,0,1,0,7);g.setTransform(1,0,0,1,0,0);if(fill){g.globalAlpha=.14;g.fillStyle=col;g.fill();g.globalAlpha=1}g.strokeStyle=col;g.lineWidth=lw*r;g.stroke()};
+  ring([0,0,0],I,1,"#e0ba6c",2,true);for(const c of circles(n,K,L,deg*Math.PI/180))if(!near||n!==22||c.a===0)ring(c.p,c.F,c.r,C[c.k],Math.max(.6,1.7-c.d*.35)*(near?1.2:1));
+  const o=pr([0,0,0]);g.beginPath();g.arc(X+(o[0]-O[0])*k,Z+(o[1]-O[1])*k,3.5*r,0,7);g.fillStyle="#e0ba6c";g.fill();
+  const put=(i,s)=>{if($(i).textContent!==s)$(i).textContent=s},flat=deg%360===0;
+  put("now",deg===0?"0":deg===180?"π":deg===360?"2π":(deg/180).toFixed(2)+" π");const say=flat?"The outward wheel":deg===180?"The inward wheel":deg<180?"Folding in":"Opening out";put("say",say);
+  put("tell",n===4?(flat?"Halving steps. This end is the open garden.":deg===180?"This end is the folded garden. The circles overlap here, but no endless road ends at home.":"On the way between the open and the folded garden."):n===6?"Circles small enough that they never touch, except at their hinges.":flat?"Too large to lie flat: petals beside the hinge run into the golden circle.":deg===180?"All inside, and no circle crosses another.":deg<180?"The same circles, lifted. Every petal floats above the golden circle.":"Now they open out on the other side, and still nothing touches.");
+  cv.setAttribute("aria-label",`${say}, ${n} letters, angle ${$("now").textContent}`)}
+const press=()=>{$("play").textContent=raf?"Pause":"Breathe";$("top").setAttribute("aria-pressed",top);$("near").setAttribute("aria-pressed",near);document.querySelectorAll("#nums button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.n===n))};
+const stop=()=>{cancelAnimationFrame(raf);raf=0;press()},step=t=>{t0||=t;const u=(t-t0)/14000%1;$("t").value=Math.round(360*(u-Math.sin(4*Math.PI*u)/(4*Math.PI)));draw();raf=requestAnimationFrame(step)};
+$("play").onclick=()=>{if(raf)stop();else{t0=0;raf=requestAnimationFrame(step);press()}};$("t").oninput=()=>{stop();draw()};
+$("top").onclick=()=>{top=!top;press();draw()};const look=()=>{if(near&&n===22){top=false;tilt=1.48;yaw=0}else if(tilt>1.4){tilt=.95;yaw=.35}press();draw()};$("near").onclick=()=>{near=!near;look()};
+$("nums").onclick=e=>{const b=e.target.closest("button");if(b){n=+b.dataset.n;look()}};
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!drag)return;if(top){top=false;tilt=.05;yaw=0;press()}yaw+=(e.clientX-drag[0])*.009;tilt=Math.max(0,Math.min(1.5,tilt+(e.clientY-drag[1])*.007));drag=[e.clientX,e.clientY];if(!raf)draw()};cv.onpointerup=cv.onpointercancel=()=>drag=null;
+new ResizeObserver(draw).observe(cv);press();draw();if(!still)$("play").click();
+}</script></body></html>
