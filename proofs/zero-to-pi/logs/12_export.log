@@ -1,0 +1,4 @@
+$ lean --version >/dev/null; echo "import InwardMeeting
+import FiniteLeap" > All.lean; lean -o All.olean All.lean && leanexport All -- $(cat names) > full.ndjson && wc -c full.ndjson
+84470600 full.ndjson
+[exit code 0]

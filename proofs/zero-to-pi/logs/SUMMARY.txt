@@ -1,0 +1,24 @@
+00_version                         expected ok   exit 0   PASS
+01_CubeBreath                      expected ok   exit 0   PASS
+02_BreathEnds                      expected ok   exit 0   PASS
+03_InwardMeeting                   expected ok   exit 0   PASS
+04_FiniteLeap                      expected ok   exit 0   PASS
+10_statements_and_axioms           expected ok   exit 0   PASS
+11_no_shortcuts                    expected fail exit 1   PASS
+12_export                          expected ok   exit 0   PASS
+13_leanchecker                     expected ok   exit 0   PASS
+14_con_leche                       expected ok   exit 0   PASS
+15_con_ron                         expected ok   exit 0   PASS
+21_F1_meetings_never_even_at_the_ends expected fail exit 1   PASS
+22_F2_larger_inward_room           expected fail exit 1   PASS
+23_F3_room_without_the_road_rule   expected fail exit 1   PASS
+24_F4_no_road_rule_at_all          expected fail exit 1   PASS
+25_F5_outward_smaller_than_it_is   expected fail exit 1   PASS
+26_F6_meeting_on_a_line            expected fail exit 1   PASS
+27_F7_smaller_petals_overlap       expected fail exit 1   PASS
+31_hinge                           expected ok   exit 0   PASS
+32_cube_breath                     expected ok   exit 0   PASS
+33_leap_and_meetings               expected ok   exit 0   PASS
+34_single_wheels                   expected ok   exit 0   PASS
+35_four_letters                    expected ok   exit 0   PASS
+ALL CHECKS AS EXPECTED

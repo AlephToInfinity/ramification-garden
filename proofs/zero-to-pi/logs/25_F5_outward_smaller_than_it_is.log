@@ -1,0 +1,12 @@
+$ lean F5_outward_smaller_than_it_is.lean
+F5_outward_smaller_than_it_is.lean:18:2: error: linarith failed to find a contradiction
+s K : ℝ
+hs : 0 < s
+h0 : 0 ≤ K
+h : K = s ^ 2 * (1 - K) * (1 + K) ^ 2
+b : (1 - K) * (1 + K) ^ 2 ≤ 32 / 27
+p : 0 < s ^ 2
+a✝ : 1 * s ^ 2 ≤ K
+⊢ False
+failed
+[exit code 1]

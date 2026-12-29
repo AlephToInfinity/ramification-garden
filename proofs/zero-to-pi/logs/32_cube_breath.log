@@ -1,0 +1,19 @@
+$ python3 $R/checks/cube_breath.py
+D 2 smallest end: outward (1.5, 1.5029296875) inward (0.25, 0.2509765625)
+D 3 smallest end: outward (1.5, 1.546875) inward (0.25, 0.265625)
+road on the wall: [0.25, 0.166666667]
+angle 0 meets (11 ways left)
+angle 0.5 never, settled after 1 steps
+angle 1 never, settled after 1 steps
+angle 5 never, settled after 1 steps
+angle 30 never, settled after 1 steps
+angle 45 never, settled after 1 steps
+angle 60 never, settled after 1 steps
+angle 90 never, settled after 1 steps
+angle 120 never, settled after 1 steps
+angle 150 never, settled after 1 steps
+angle 175 never, settled after 1 steps
+angle 179 never, settled after 1 steps
+angle 179.5 never, settled after 1 steps
+angle 180 meets (11 ways left)
+[exit code 0]

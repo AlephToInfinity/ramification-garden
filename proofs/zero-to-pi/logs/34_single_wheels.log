@@ -1,0 +1,15 @@
+$ python3 $R/checks/single_wheels.py
+n, collides above (angle 0), safe below (every angle after)
+7 0.33603 0.18325 not decided here
+8 0.21685 0.17157 not decided here
+9 0.15644 0.16152 leaps
+10 0.11973 0.15272 leaps
+11 0.09521 0.14494 leaps
+12 0.07782 0.13799 leaps
+13 0.06495 0.13172 leaps
+22 0.02112 0.09425 leaps
+60 0.00275 0.04364 leaps
+231 0.00019 0.01291 leaps
+leaps for every n from 9 to 20000: True | n*size at angle 0 for n = 10^6: 9.869604401251708e-06
+drawn circles agree with the formula: True
+[exit code 0]

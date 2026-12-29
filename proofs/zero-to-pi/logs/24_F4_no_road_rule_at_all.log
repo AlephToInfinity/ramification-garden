@@ -1,0 +1,33 @@
+$ lean F4_no_road_rule_at_all.lean
+F4_no_road_rule_at_all.lean:177:39: error: Function expected at
+  L
+but this term has type
+  True
+
+Note: Expected a function because this term is being applied to the argument
+  1
+F4_no_road_rule_at_all.lean:168:82: error: unsolved goals
+case false.true.true
+D : ℕ
+r : Road D
+L : True
+key : ∀ (k : Fin D), 3 / 4 ≤ |sg (r 0 k) + sg (r 1 k) / 2 + sg (r 2 k) / 4| → 1 / 4 ≤ ‖place (1 / 2) r k‖
+k : Fin D
+⊢ ?m.232 k = ?m.233 k
+
+case true.false.false
+D : ℕ
+r : Road D
+L : True
+key : ∀ (k : Fin D), 3 / 4 ≤ |sg (r 0 k) + sg (r 1 k) / 2 + sg (r 2 k) / 4| → 1 / 4 ≤ ‖place (1 / 2) r k‖
+k : Fin D
+⊢ ?m.232 k = ?m.233 k
+F4_no_road_rule_at_all.lean:184:33: error: Application type mismatch: The argument
+  L
+has type
+  Legal r
+but is expected to have type
+  True
+in the application
+  inward_room L
+[exit code 1]

@@ -1,0 +1,26 @@
+$ lean F3_room_without_the_road_rule.lean
+F3_room_without_the_road_rule.lean:168:96: error: unsolved goals
+case false.true.true
+D : ℕ
+r : Road D
+L : ∀ (i : ℕ), r i ≠ r (i + 2)
+key : ∀ (k : Fin D), 3 / 4 ≤ |sg (r 0 k) + sg (r 1 k) / 2 + sg (r 2 k) / 4| → 1 / 4 ≤ ‖place (1 / 2) r k‖
+k : Fin D
+⊢ r 3 k = true
+
+case true.false.false
+D : ℕ
+r : Road D
+L : ∀ (i : ℕ), r i ≠ r (i + 2)
+key : ∀ (k : Fin D), 3 / 4 ≤ |sg (r 0 k) + sg (r 1 k) / 2 + sg (r 2 k) / 4| → 1 / 4 ≤ ‖place (1 / 2) r k‖
+k : Fin D
+⊢ r 3 k = false
+F3_room_without_the_road_rule.lean:184:33: error: Application type mismatch: The argument
+  L
+has type
+  Legal r
+but is expected to have type
+  ∀ (i : ℕ), ?m.40 i ≠ ?m.40 (i + 2)
+in the application
+  inward_room L
+[exit code 1]

@@ -1,0 +1,54 @@
+$ lean Audit.lean > a.txt; cat a.txt; ! grep "depends on axioms" a.txt | grep -vE "\[(propext|Classical.choice|Quot.sound)(, (propext|Classical.choice|Quot.sound))*\]" && [ $(grep -c "axioms" a.txt) = 20 ]
+@no_meetings_between : ∀ {D : ℕ} {c : ℂ},
+  ‖c‖ = 1 / 2 → c.im ≠ 0 → ∀ {r s : Road D}, (∀ (k : Fin D), place c r k = place c s k) → r = s
+'CubeBreath.no_meetings_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+@not_both_ends : ∀ {D : ℕ} {r s : Road D},
+  (∀ (k : Fin D), place (-(1 / 2)) r k = place (-(1 / 2)) s k) →
+    (∀ (k : Fin D), place (1 / 2) r k = place (1 / 2) s k) → r = s
+'CubeBreath.not_both_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+@centre_open : ∀ {D : ℕ} {c : ℂ},
+  ‖c‖ = 1 / 2 → c ≠ 1 / 2 → ∀ {r : Road D}, Legal r → 1 / 2 < ‖1 - c‖ ∧ ∃ k, ‖1 - c‖ * (‖1 - c‖ - 1 / 2) ≤ ‖place c r k‖
+'CubeBreath.centre_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+@inward_room : ∀ {D : ℕ} {r : Road D}, Legal r → ∃ k, 1 / 4 ≤ ‖place (1 / 2) r k‖
+'CubeBreath.inward_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+@centre_never : ∀ {D : ℕ} {c : ℂ}, ‖c‖ = 1 / 2 → ∀ {r : Road D}, Legal r → ∃ k, place c r k ≠ 0
+'CubeBreath.centre_never' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall_legal : ∀ (D : ℕ), Legal (wall D)
+'CubeBreath.wall_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall_touched : ∀ (D : ℕ) (k : Fin (D + 2)), ‖place (1 / 2) (wall D) k‖ ≤ 1 / 4
+'CubeBreath.wall_touched' depends on axioms: [propext, Classical.choice, Quot.sound]
+turning_size : ∀ (θ : ℝ), ‖turning θ‖ = 1 / 2
+'CubeBreath.turning_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+outward_end : turning 0 = -(1 / 2)
+'CubeBreath.outward_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+@meetings_only_at_the_ends : ∀ {D : ℕ} {θ : ℝ} {r s : Road D},
+  r ≠ s → (∀ (k : Fin D), place (turning θ) r k = place (turning θ) s k) → Real.sin θ = 0
+'CubeBreath.meetings_only_at_the_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+@home_stays_open : ∀ {D : ℕ} (θ : ℝ) {r : Road D}, Legal r → ∃ k, place (turning θ) r k ≠ 0
+'CubeBreath.home_stays_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+inward_end : turning Real.pi = 1 / 2
+'CubeBreath.inward_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+@inward_room_at_pi : ∀ {D : ℕ} {r : Road D}, Legal r → ∃ k, 1 / 4 ≤ ‖place (turning Real.pi) r k‖
+'CubeBreath.inward_room_at_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@outward_below : ∀ {s K : ℝ}, 0 < s → 0 ≤ K → K = s ^ 2 * (1 - K) * (1 + K) ^ 2 → K < 6 / 5 * s ^ 2
+'CubeBreath.outward_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+@finite_leap_sizes : ∀ {s t : ℝ},
+  0 < s →
+    s ≤ 31 / 100 →
+      s ≤ t →
+        have K := 6 / 5 * s ^ 2;
+        K < 1 / 3 ∧ K * (1 + K) / (1 - 3 * K) < t ∧ K * (1 + K) / (1 - K) ^ 2 < s
+'CubeBreath.finite_leap_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+twin_legal : ∀ (D : ℕ) (b : Bool), Legal (twin D b)
+'CubeBreath.twin_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+twin_differ : ∀ (D : ℕ), twin D true ≠ twin D false
+'CubeBreath.twin_differ' depends on axioms: [propext]
+meeting_at_pi : ∀ (D : ℕ),
+  ∃ r s, Legal r ∧ Legal s ∧ r ≠ s ∧ ∀ (k : Fin (D + 2)), place (turning Real.pi) r k = place (turning Real.pi) s k
+'CubeBreath.meeting_at_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@petal_overlaps : ∀ {K c : ℝ},
+  0 < K → (1 - c) / 2 * (1 + K) ^ 2 < K → (1 + K) ^ 2 * (1 - 2 * K * c + K ^ 2) < (1 + K ^ 2) ^ 2
+'CubeBreath.petal_overlaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+@overlap_size : ∀ {s : ℝ}, 0 < s → s ≤ 7 / 25 → s ^ 2 * (1 + 6 / 5 * s ^ 2) ^ 2 < 6 / 5 * s ^ 2
+'CubeBreath.overlap_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit code 0]

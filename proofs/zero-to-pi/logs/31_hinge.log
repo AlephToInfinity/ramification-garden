@@ -1,0 +1,18 @@
+$ python3 $R/checks/hinge.py
+open largest difference 0.0 1456
+folded largest difference 9.567553118338697e-17 1456
+four letters, K=1/2: angle, nearest road-end, nearest finite centre (search, keeps the best 4000 at each depth)
+0 1.06066 1.06066
+15 1.04802 1.04802
+30 1.01444 1.01421
+45 0.96857 0.96704
+60 0.91714 0.91713
+75 0.84823 0.84823
+90 0.738 0.738
+105 0.65011 0.64862
+120 0.56897 0.56897
+135 0.43787 0.43787
+150 0.37928 0.37928
+165 0.2952 0.28407
+180 0.18634 0.18634
+[exit code 0]

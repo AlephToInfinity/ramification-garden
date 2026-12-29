@@ -1,0 +1,9 @@
+$ lean F7_smaller_petals_overlap.lean
+F7_smaller_petals_overlap.lean:9:2: error: linarith failed to find a contradiction
+K c : ℝ
+hK : 0 < K
+h : (1 - c) / 2 * (1 + K) ^ 2 < 2 * K
+a✝ : (1 + K ^ 2) ^ 2 ≤ (1 + K) ^ 2 * (1 - 2 * K * c + K ^ 2)
+⊢ False
+failed
+[exit code 1]

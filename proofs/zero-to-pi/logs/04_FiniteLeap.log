@@ -1,0 +1,3 @@
+$ lean -o FiniteLeap.olean FiniteLeap.lean && echo compiled
+compiled
+[exit code 0]

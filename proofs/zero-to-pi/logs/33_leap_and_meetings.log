@@ -1,0 +1,21 @@
+$ python3 $R/checks/leap_and_meetings.py
+6 outward limit 0.295598 safe for every angle between 0.197105 times n 1.1826
+8 outward limit 0.166056 safe for every angle between 0.171573 times n 1.3726
+10 outward limit 0.104304 safe for every angle between 0.152725 times n 1.5272
+12 outward limit 0.071405 safe for every angle between 0.137988 times n 1.6559
+14 outward limit 0.051947 safe for every angle between 0.126047 times n 1.7647
+22 outward limit 0.020663 safe for every angle between 0.094245 times n 2.0734
+60 outward limit 0.002747 safe for every angle between 0.043642 times n 2.6185
+231 outward limit - safe for every angle between 0.012908 times n 2.9816
+1000 outward limit 1e-05 safe for every angle between 0.003103 times n 3.1027
+100000 outward limit 0.0 safe for every angle between 3.1e-05 times n 3.1412
+first even n from which the finite wheel itself must jump: 8
+20000 circles, smallest height (scaled) 0.08869322978471274 below the plane 0
+n=22 angle 0 K 0.02 gap to HOME of the two kinds of neighbour 0.03919 4.3e-05
+n=22 angle 0 K 0.0207 gap to HOME of the two kinds of neighbour 0.040561 1.7e-05
+n=22 angle 0 K 0.03 gap to HOME of the two kinds of neighbour 0.058784 -0.00051
+inward, D 1 [0, 1]
+inward, D 2 [0, 1, 2]
+inward, D 3 [0, 1, 2, 3, 4]
+inward, D 4 [0, 1, 2, 3, 4, 6, 7, 8]
+[exit code 0]

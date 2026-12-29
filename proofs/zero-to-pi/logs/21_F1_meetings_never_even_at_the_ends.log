@@ -1,0 +1,22 @@
+$ lean F1_meetings_never_even_at_the_ends.lean
+F1_meetings_never_even_at_the_ends.lean:101:43: error: Application type mismatch: The argument
+  hi
+has type
+  c ≠ 0
+but is expected to have type
+  c.im ≠ 0
+in the application
+  digits_vanish hc hi
+F1_meetings_never_even_at_the_ends.lean:234:92: error: linarith failed to find a contradiction
+case h1
+D : ℕ
+θ : ℝ
+r s : Road D
+ne : r ≠ s
+h : ∀ (k : Fin D), place (turning θ) r k = place (turning θ) s k
+q : ¬Real.sin θ = 0
+e : { re := -(Real.cos θ / 2), im := -(Real.sin θ / 2) } = 0
+a✝ : Real.sin θ < 0
+⊢ False
+failed
+[exit code 1]
