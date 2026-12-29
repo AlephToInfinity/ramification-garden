@@ -28,9 +28,10 @@ select{width:100%;min-height:48px;font:600 18px Assistant,sans-serif;background:
 <p id="say" aria-live="polite" style="margin-top:12px"></p>
 
 <section><h2>A letter that meets itself</h2>
-<p>In this garden no address has the same letter twice in a row. So what happens if you choose the letter you have just used? <strong>You step back.</strong> The letter meets itself and folds away, and you stand one circle nearer to home. We call that a step <strong>homeward</strong>.</p>
+<p>In this garden no address has the same letter twice in a row. So what happens if you choose the last letter of the place where you stand? <strong>You step back.</strong> The letter meets itself and folds away, and you stand one circle nearer to home. We call that a step <strong>homeward</strong>.</p>
+<p>It is not always the letter you used last. Walk <bdi>א</bdi>, <bdi>ב</bdi>, <bdi>ב</bdi> and you stand at <bdi>א</bdi>. From there <bdi>א</bdi> leads homeward, and <bdi>ב</bdi> leads back in.</p>
 <p>That is why the way home is the address in the mirror. At the mirror line the last letter meets itself, then the one before it, and so on, until nothing is left. Nothing left is home.</p>
-<p>Folding tells you where you are, but it forgets the turns you took. So the garden keeps the whole journey, and folds only the road.</p></section>
+<p>Folding tells you where you are, but it forgets the turns you took. So the garden keeps the whole journey, and folds only the road. This page keeps your journey only until you start again or leave.</p></section>
 
 <section><h2>The way home has its own geometry</h2><blockquote>The way back home can have its own address to build its own geometry.<footer>The gardener</footer></blockquote>
 <p>Put a line in the word at the place where you stand. On one side is the road home, on the other the road back in. Choose a place, and step homeward.</p>
@@ -39,19 +40,19 @@ select{width:100%;min-height:48px;font:600 18px Assistant,sans-serif;background:
 <div class="sq"><div><canvas id="ch" role="img" aria-label="The road home, drawn as rooms inside rooms"></canvas><p class="soft">The road home</p></div><div><canvas id="cb" role="img" aria-label="The road back in, drawn as rooms inside rooms"></canvas><p class="soft">The road back in</p></div></div>
 <div class="two"><button id="home" class="main">Step homeward</button><button id="in">Step back in</button></div><p id="tell" aria-live="polite" style="margin-top:12px"></p>
 <p>Each step carries one letter over the line. One room opens by exactly as much as the other closes, so nothing is lost, and every step can be undone.</p>
-<p>The two sides know different things. In front, places that <em>began</em> the same way are close together. Behind, places that <em>ended</em> the same way are close. If each room is less than a third as wide as the one around it, the distance alone tells how many letters two places share.</p></section>
+<p>The two sides know different things. In front, places that <em>began</em> the same way are close together. Behind, places that <em>ended</em> the same way are close. This drawing uses halves. For the next rule, imagine rooms less than a third as wide as the one around them. Then the distance between two different places tells how many letters they share: from the start for whole addresses in front, and from the end for whole addresses behind. Distance here means the larger of two differences, across and up.</p></section>
 
 <section><h2>One word, seen from two sides</h2>
-<p>There is an old picture of this. The Talmud says of the tablets of the Ten Commandments that their writing could be read from inside and from outside, and it gives words that become other words from the back:</p>
+<p>There is an old picture of this. The Talmud says of the tablets of the Ten Commandments that their writing could be read from inside and from outside, and it shows this by reading three groups of letters backwards:</p>
 <table class="tab"><tr><th>From one side</th><th>From the other</th></tr><tr><td><bdi dir="rtl">נבוב</bdi> nevuv, hollow</td><td><bdi dir="rtl">בובן</bdi> buvan</td></tr><tr><td><bdi dir="rtl">בהר</bdi> behar, on the mountain</td><td><bdi dir="rtl">רהב</bdi> rahav</td></tr><tr><td><bdi dir="rtl">סרו</bdi> saru, they turned away</td><td><bdi dir="rtl">ורס</bdi> veras</td></tr></table>
-<p class="soft">Babylonian Talmud, Shabbat 104a. We have read it in extracts only. Another reading says that the words could be read the right way round from both sides.</p>
+<p class="soft">Babylonian Talmud, Shabbat 104a. We have read it in extracts only. The three examples come from elsewhere in the Bible. The passage does not say that they stood on the tablets, and we do not say that the forms on the right have meanings of their own.</p>
 <p>The same passage says that the closed letters, <bdi dir="rtl">ם</bdi> and <bdi dir="rtl">ס</bdi>, stood by a miracle. Cut a closed letter right through stone, and nothing holds the piece in its middle. The garden’s centre is the other way round. Nothing stands there, and that is what makes it <a href="the-breathing-room.html">home</a>.</p>
-<p class="soft">The garden borrows a picture here. It does not say that the Talmud speaks of addresses or of a way home.</p></section>
+<p class="soft">The garden borrows a picture here, and the comparison is ours. We do not say that the Talmud speaks of addresses or of a way home.</p></section>
 
 <section><h2>How sure are we?</h2><ul>
-<li><strong>Folding, and the way home in the mirror:</strong> well-known mathematics. Words in which a letter cancels itself form what is called a universal Coxeter group, and each letter in it is a mirror.</li>
-<li><strong>One side opens as the other closes:</strong> known at its heart. It is close to the “baker’s map”, which stretches one side of a square and squeezes the other. For the garden we have a short written argument, and exact tests on 5,000 random words.</li>
-<li><strong>Less than a third:</strong> a written argument, and exact tests on all 363 addresses of up to five letters.</li>
+<li><strong>Folding, and the way home in the mirror:</strong> well-known mathematics. Words in which a letter cancels itself form what is called a universal Coxeter group, and each letter acts as a reflection. The garden’s closed first door only limits which walks are allowed.</li>
+<li><strong>One side opens as the other closes:</strong> known at its heart. It is close to the “baker’s map”, which stretches one side of a square and squeezes the other. A road in the garden has two ends, and the baker’s map has none. We have a short written argument, and exact tests on 5,000 random words, with rooms of 1/2, 1/3 and 3/10. ChatGPT checked the argument and tested it separately.</li>
+<li><strong>Less than a third:</strong> a written argument, which ChatGPT has reviewed. It also tested home and all 363 addresses of up to five letters, exactly, with rooms of 33/100 and 1/3. At 35/100 the rule failed. Tests at a few sizes cannot cover every size. That is what the argument is for.</li>
 <li>None of this page is machine-checked, and no human mathematician has reviewed it.</li>
 <li>Nothing here shows that it helps people or AIs to remember. In our first small test, an AI that could step back hardly ever did.</li></ul></section>
 

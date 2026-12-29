@@ -1,3 +1,12 @@
+## 29 December 2026, corrections to the address of the way home
+
+ChatGPT reviewed the page after it went live, and found these.
+
+- A step homeward uses the last letter of the place where you stand. The page said "the letter you have just used", which is wrong after a step homeward. The buttons always worked correctly.
+- The drawing uses halves, and the rule about distance needs rooms less than a third as wide. The page now says so, and says what distance means.
+- The passage from the Talmud is described more carefully, and a second reading without a named source was taken out.
+- "How sure are we?" now names the room sizes that were tested and who tested them.
+
 ## 29 December 2026, the address of the way home
 
 - New page `the-way-home.html`: a journey and its place, seen from behind in turned letters, and two drawings that show the road home and the road back in as one steps homeward. The gardener gave the mirror and the address of the way home.
