@@ -1,0 +1,73 @@
+$ lean F10_turning_back_allowed.lean
+F10_turning_back_allowed.lean:38:27: error: Application type mismatch: The argument
+  L
+has type
+  ∀ (c : Door D), h = some c → l 0 ≠ c
+but is expected to have type
+  Legal ?m.60 ?m.61
+in the application
+  goes_on L
+F10_turning_back_allowed.lean:50:48: error: Application type mismatch: The argument
+  L
+has type
+  Legal h l
+but is expected to have type
+  ∀ (c : Door ?m.37), ?m.38 = some c → ?m.41 0 ≠ c
+in the application
+  empty_room h0 ?m.40 L
+F10_turning_back_allowed.lean:54:69: error: Application type mismatch: The argument
+  L
+has type
+  Legal h l
+but is expected to have type
+  ∀ (c : Door ?m.49), ?m.50 = some c → ?m.61 0 ≠ c
+in the application
+  empty_room ?m.59 ?m.60 L
+F10_turning_back_allowed.lean:59:76: error: linarith failed to find a contradiction
+D : ℕ
+h : Option (Door D)
+c : Fin D → ℝ
+l : Road D
+L : Legal h l
+k : Fin D
+r : 1 - 2 * (1 / 2) ^ 2 ≤ |arrive (half D) ?m.61 k|
+e : ratio D (1 / 2) = half D
+this : |c k| * (1 / 2) ≤ |c k| * |arrive (half D) ?m.61 k|
+a✝ : |c k| * |arrive (half D) l k| < |c k| / 2
+⊢ False
+failed
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+F10_turning_back_allowed.lean:113:77: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+F10_turning_back_allowed.lean:113:73: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+F10_turning_back_allowed.lean:113:77: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+F10_turning_back_allowed.lean:165:69: warning: This simp argument is unused:
+  w
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e, ka, sg, hh, Nat.even_iff.1 o]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+F10_turning_back_allowed.lean:167:80: warning: This simp argument is unused:
+  Nat.odd_iff.1 o
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e, ka, w, sg, hh]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+F10_turning_back_allowed.lean:152:55: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+F10_turning_back_allowed.lean:152:51: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+F10_turning_back_allowed.lean:152:55: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+[exit code 1]

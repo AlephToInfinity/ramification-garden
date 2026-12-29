@@ -9,8 +9,9 @@ A project by a simple gardener, with ChatGPT, Claude and Grok.
 | File | What it is |
 |---|---|
 | `index.html` | The way in |
-| `garden.html` | 42 research seeds and 178 formulas, with plain descriptions, evidence labels and links |
-| `proof-map.html` | 22 nested records, 62 formula cards and 24 curated reading links; exact lawful addresses |
+| `garden.html` | 43 research seeds and 187 formulas, with plain descriptions, evidence labels and links |
+| `proof-map.html` | 23 nested records, 71 formula cards and 26 curated reading links; exact lawful addresses |
+| `the-breathing-room.html` | A cube to turn and breathe with, and the empty room at its centre |
 | `walk.html` | Letters walk: step into smaller circles, put the path away, and find it again from one point |
 | `play.html` | Hide and Seek, the first game, with the same 729 rounds |
 | `tree.html` | Grow a tree: open buds, light a leaf's road home, share the tree as a link |
@@ -24,6 +25,7 @@ A project by a simple gardener, with ChatGPT, Claude and Grok.
 | `proofs/sixteen-doors/` | Scope review of the Lean-only four-dimensional open spectrum and arbitrary-dimensional empty centre; real bridge separately checked in Rocq |
 | `proofs/general-hypercube/` | The exact all-dimensional alternating-frame spectrum, minimum dimension and binary recognition theorem; discrete spectrum Lean-checked, real bridge Rocq-checked, binary recognition written |
 | `proofs/general-hypercube/machine-checked/` | The Lean and Rocq files for that theorem, with a script that reruns every check |
+| `proofs/breathing-room/` | The machine-checked proofs, in Lean, of what stays when the cube breathes, and of The Breathing Room |
 | `LICENSE`, `LICENSE-CC-BY-4.0.txt` | How you may reuse everything here. See below |
 | `tests/` | Run `node tests/test.js` |
 
@@ -34,6 +36,7 @@ There is nothing to install or build. Open `index.html`, or serve the folder.
 - Within one mode, folded or open, one exact point has at most one finite address, meaning a road that ends. This is machine-checked in Lean and Rocq. No human mathematician has reviewed it.
 - Endless roads can meet: at most two at one place when folded, at most four when open, never exactly three. Also machine-checked, and also not reviewed by a human mathematician.
 - For the open corner hypercube, the discrete all-dimensional product law, admissibility spectrum and optional closed first-door completeness are machine-checked in Lean; equality of real limits and the discrete meeting criterion is separately checked in Rocq. The sixteen-door finite-table and empty-centre theorems are retained. Binary recognition, factor uniqueness and δ as a single arithmetic function remain written proofs, as does the fixed-frame law. See `proofs/general-hypercube/formal-review.md`.
+- In the open corner cube, the meetings of endless roads stay exactly the same if and only if every direction halves with its own size, none of them 0. Around the centre is an exact empty room, half-width 1 − 2K², where no legal endless road ends, until the ratio K reaches 1/√2. Checked in Lean only. See `proofs/breathing-room`.
 - The other formulas carry their own labels, from "definition" to "tested, not proved".
 - Whether nested geometry helps people or AIs remember better is not known. No test so far has shown that it does.
 

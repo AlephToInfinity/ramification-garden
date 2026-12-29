@@ -1,0 +1,12 @@
+$ lean -o ExactRoom.olean ExactRoom.lean && echo compiled
+ExactRoom.lean:24:49: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+ExactRoom.lean:24:45: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ExactRoom.lean:24:49: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+compiled
+[exit code 0]

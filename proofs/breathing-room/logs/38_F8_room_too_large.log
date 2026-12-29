@@ -1,0 +1,78 @@
+$ lean F8_room_too_large.lean
+F8_room_too_large.lean:46:2: error: linarith failed to find a contradiction
+D : ℕ
+h : Option (Door D)
+K : ℝ
+h0 : 0 < K
+h1 : K < 1
+l : Road D
+L : Legal h l
+k : Fin D
+e : dir l 1 k = dir l 0 k
+t : |arrive (ratio D K) l k - ((1 - K) * dir l 0 k + (1 - K) * K * dir l 0 k)| ≤ K ^ 2
+s : |(1 - K) * dir l 0 k + (1 - K) * K * dir l 0 k| = 1 - K ^ 2
+this :
+  |(1 - K) * dir l 0 k + (1 - K) * K * dir l 0 k| - |arrive (ratio D K) l k| ≤
+    |arrive (ratio D K) l k - ((1 - K) * dir l 0 k + (1 - K) * K * dir l 0 k)|
+a✝ : |arrive (ratio D K) l k| < 1 - K ^ 2
+⊢ False
+failed
+F8_room_too_large.lean:51:26: error: linarith failed to find a contradiction
+D : ℕ
+h : Option (Door D)
+K : ℝ
+h0 : 0 < K
+h2 : 2 * K ^ 2 < 1
+l : Road D
+L : Legal h l
+e : arrive (ratio D K) l = 0
+k : Fin D
+r : 1 ≤ |K|
+⊢ False
+failed
+F8_room_too_large.lean:59:76: error: linarith failed to find a contradiction
+D : ℕ
+h : Option (Door D)
+c : Fin D → ℝ
+l : Road D
+L : Legal h l
+k : Fin D
+r : 1 - (1 / 2) ^ 2 ≤ |arrive (half D) l k|
+e : ratio D (1 / 2) = half D
+this : |c k| * (3 / 4) ≤ |c k| * |arrive (half D) l k|
+a✝ : |c k| * |arrive (half D) l k| < |c k| / 2
+⊢ False
+failed
+F8_room_too_large.lean:113:77: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+F8_room_too_large.lean:113:73: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+F8_room_too_large.lean:113:77: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+F8_room_too_large.lean:165:69: warning: This simp argument is unused:
+  w
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e, ka, sg, hh, Nat.even_iff.1 o]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+F8_room_too_large.lean:167:80: warning: This simp argument is unused:
+  Nat.odd_iff.1 o
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e, ka, w, sg, hh]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+F8_room_too_large.lean:152:55: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+F8_room_too_large.lean:152:51: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+F8_room_too_large.lean:152:55: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+[exit code 1]

@@ -1,0 +1,12 @@
+$ lean F1_rigid_on_a_line.lean
+F1_rigid_on_a_line.lean:140:20: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+F1_rigid_on_a_line.lean:155:78: error: Application type mismatch: The argument
+  hD
+has type
+  2 ≤ D
+but is expected to have type
+  1 ≤ D
+in the application
+  rigid_each_direction hD
+[exit code 1]

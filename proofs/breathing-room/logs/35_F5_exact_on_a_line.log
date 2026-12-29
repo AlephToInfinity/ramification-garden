@@ -1,0 +1,18 @@
+$ lean F5_exact_on_a_line.lean
+F5_exact_on_a_line.lean:45:35: error: Application type mismatch: The argument
+  hD
+has type
+  1 ≤ D
+but is expected to have type
+  2 ≤ D
+in the application
+  rigid_each_direction hD
+F5_exact_on_a_line.lean:70:34: error: Application type mismatch: The argument
+  hD
+has type
+  2 ≤ D
+but is expected to have type
+  1 ≤ D
+in the application
+  exact_iff hD
+[exit code 1]

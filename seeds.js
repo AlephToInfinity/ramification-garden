@@ -204,6 +204,18 @@ window.GARDEN={
    "a": "general-hypercube-theorem",
    "b": "hypercube-multiplicity",
    "why": "Normalizes the earlier pointwise product rule into the exact minimum-dimension theorem."
+  },
+  {
+   "kind": "grew into",
+   "a": "empty-hypercube-centre",
+   "b": "breathing-room",
+   "why": "First one empty point, then the whole empty room around it, and how long it lasts when the steps change."
+  },
+  {
+   "kind": "the same square, from its corners",
+   "a": "breathing-room",
+   "b": "meeting",
+   "why": "Seen along its diagonals, the open garden with four doors is the corner square. However its two directions breathe, the possible numbers of roads to one place stay 0, 1, 2 and 4."
   }
  ],
  "seeds": [
@@ -2328,6 +2340,105 @@ window.GARDEN={
      "evidence": "written proof",
      "source": "ChatGPT, The Hypercube Multiplicity Theorem, 28 December 2026; builds on joint work with Claude and the gardener",
      "proof": "https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/general-hypercube/README.md"
+    }
+   ],
+   "founding": false
+  },
+  {
+   "id": "breathing-room",
+   "parent": "general-hypercube-theorem",
+   "branch": "Geometry",
+   "icon": "◈",
+   "title": "The Breathing Room",
+   "tagline": "An empty room around the centre, where no legal endless road ends. It breathes with the cube.",
+   "status": "Checked in Lean. The definitions and the written argument were reviewed by ChatGPT. No human mathematician has reviewed it.",
+   "body": "The gardener asked whether the cube can breathe, in and out, without losing its relationships. It can, as long as every direction keeps its own halving. Then the gardener said what must never be lost: the empty centre, because it is what makes the home. Around it there is a whole room where no legal endless road ends. The meetings are lost as soon as the half changes. The room stays until the ratio reaches 1/√2. This is about the open corner model, and about where endless roads end. It does not join the outward and inward wheels of circles.",
+   "question": "Is there a Breathing Room in the folded garden, or in a wheel with other numbers of letters?",
+   "try": [
+    "the-breathing-room.html",
+    "Breathe with the cube"
+   ],
+   "formulas": [
+    {
+     "id": "breath.rigid",
+     "name": "The rhythm is rigid",
+     "formula": "meetings unchanged ⇔ w(i,k) = c(k)·2^(−i), every c(k) ≠ 0   (D ≥ 2)",
+     "plain": "Give step i the length w(i,k) in direction k, with a finite sum in every direction. The legal endless roads that meet stay exactly the same, none lost and none new, if and only if every direction halves with its own size, and no size is 0. Positive lengths are not needed.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "ChatGPT's written theorem and exact form; Claude, BreathingBridge.lean: exact_iff, zero_joins",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/breathing-room"
+    },
+    {
+     "id": "breath.free",
+     "name": "The form is free",
+     "formula": "{M} for x(k) = c(k)·Σ 2^(−i) d(i,k) is the same for all c(k) ≠ 0",
+     "plain": "Each direction may have its own size and may even be turned over. The possible numbers of legal roads to one point do not change: 0, 1, 2, 4 in the square and 0, 1, 2, 3, 4, 6, 8 in the cube.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "Claude, BreathingBridge.lean: own_sizes, breathing_spectrum; first question by ChatGPT",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/breathing-room"
+    },
+    {
+     "id": "breath.half",
+     "name": "Only the half keeps every meeting",
+     "formula": "0 < K < 1:   all meetings kept ⇔ K = 1/2   (D ≥ 2)",
+     "plain": "Let every step be K times the last. At one half every meeting is kept. At any other ratio some are lost. Below one half no two different roads meet at all. Which new meetings may appear above one half is not studied.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "ChatGPT's counterexample and bound; Claude, BreathingHypercube.lean: only_the_half, ratio_gap, separation, no_meetings_below_half",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/breathing-room"
+    },
+    {
+     "id": "breath.line",
+     "name": "On a line there is nothing to lose",
+     "formula": "D = 1:   every choice of w keeps all meetings",
+     "plain": "On a line two different legal endless roads never meet in the first place, so there is no rigidity there. Two or more dimensions are needed.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "ChatGPT's remark; Claude, BreathingHypercube.lean: line_not_rigid, line_exact",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/breathing-room"
+    },
+    {
+     "id": "breath.bridge",
+     "name": "Whole numbers and real points say the same",
+     "formula": "(∀ i,n: |Pᵢ(n) − Qᵢ(n)| ≤ 2) ⇔ the two roads end at the same real point",
+     "plain": "The Lean files of the Hypercube Multiplicity Theorem speak of whole-number positions. This proves, in Lean, that their \"meet\" is the same as arriving at one real point. The separate Rocq proof stays as a second witness.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "Suggested by ChatGPT; Claude, BreathingBridge.lean: meet_bridge, legal_bridge, roads_bridge",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/breathing-room"
+    },
+    {
+     "id": "room.empty",
+     "name": "The Breathing Room",
+     "formula": "every legal endless road ends with max |x(k)| ≥ 1 − 2K²",
+     "plain": "Nobody uses the same door twice in a row, so in at least one direction the second step goes on the way the first one went. Those two steps reach 1 − K², and everything after can take back at most K². So no legal endless road ends in the open cube of half-width 1 − 2K² around the centre. True in every dimension, for 0 < K < 1. Roads begin at the centre, and their first steps may lie inside the room. The room is empty of endings.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "Claude, TheBreathingRoom.lean: goes_on, empty_room; argument reviewed by ChatGPT; named by the gardener",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/breathing-room"
+    },
+    {
+     "id": "room.breathes",
+     "name": "The room breathes with the cube",
+     "formula": "halving steps, own sizes c(k):   some k has |x(k)| ≥ |c(k)|/2",
+     "plain": "When each direction halves with its own size, the room is always half as wide as the cube, direction by direction. It is never lost while no size is 0.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "Claude, TheBreathingRoom.lean: room_breathes, home_breathes",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/breathing-room"
+    },
+    {
+     "id": "room.exact",
+     "name": "The room is exactly that large",
+     "formula": "R(K) = 1 − 2K²   for 0 < K ≤ 1/√2   (D ≥ 2)",
+     "plain": "No larger room would be empty. The road with directions + + − − − − … in one coordinate and + − − + − + − … in the others ends on the wall: at 1 − 2K² in the first, and at (1−K)/(1+K)·(1 − 2K²) in the others.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "ChatGPT's written deduction from Claude's road; Claude, ExactRoom.lean: wall_is_touched, exact_room",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/breathing-room"
+    },
+    {
+     "id": "room.closes",
+     "name": "When the room closes",
+     "formula": "centre empty for K < 1/√2;   reached at K = 1/√2   (D ≥ 2)",
+     "plain": "The empty centre outlives the meetings. It stays empty for every ratio below 1/√2, about 0.707, in every dimension. At 1/√2, in two or more dimensions, a legal endless road ends exactly at the centre.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "Claude, TheBreathingRoom.lean: home_stays_empty, home_is_reached",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/breathing-room"
     }
    ],
    "founding": false

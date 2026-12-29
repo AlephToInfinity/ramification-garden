@@ -1,0 +1,18 @@
+$ lean F3_no_meetings_up_to_three_quarters.lean
+F3_no_meetings_up_to_three_quarters.lean:240:85: error: linarith failed to find a contradiction
+D : ℕ
+K : ℝ
+h0 : 0 < K
+h1 : K < 3 / 4
+u v : Road D
+e : arrive (ratio D K) u = arrive (ratio D K) v
+n : ¬u = v
+this : ∃ i k, u i k ≠ v i k
+j : ℕ := Nat.find this
+k : Fin D
+hk : u (Nat.find this) k ≠ v (Nat.find this) k
+s : 2 * K ^ j * (1 - 2 * K) ≤ 0
+a✝ : 1 - 2 * K ≤ 0
+⊢ False
+failed
+[exit code 1]

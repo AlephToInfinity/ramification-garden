@@ -1,0 +1,19 @@
+$ lean F12_exact_past_the_end.lean
+F12_exact_past_the_end.lean:24:49: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+F12_exact_past_the_end.lean:24:45: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+F12_exact_past_the_end.lean:24:49: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+F12_exact_past_the_end.lean:69:51: error: Application type mismatch: The argument
+  h2
+has type
+  K ^ 2 < 1
+but is expected to have type
+  2 * K ^ 2 ≤ 1
+in the application
+  wall_is_touched hD h h0 h2
+[exit code 1]

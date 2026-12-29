@@ -1,0 +1,2 @@
+$ grep -nE "sorry|admit |^axiom|native_decide|unsafe|implemented_by|debug\." BreathingHypercube.lean BreathingBridge.lean TheBreathingRoom.lean ExactRoom.lean
+[exit code 1]

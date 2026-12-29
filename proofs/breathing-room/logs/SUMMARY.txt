@@ -1,0 +1,25 @@
+00_version                         expected ok   exit 0   PASS
+01_earlier_theorem                 expected ok   exit 0   PASS
+11_breathing                       expected ok   exit 0   PASS
+12_bridge                          expected ok   exit 0   PASS
+13_room                            expected ok   exit 0   PASS
+14_exact_room                      expected ok   exit 0   PASS
+20_statements_and_axioms           expected ok   exit 0   PASS
+21_no_shortcuts                    expected fail exit 1   PASS
+22_export                          expected ok   exit 0   PASS
+23_leanchecker                     expected ok   exit 0   PASS
+24_con_leche                       expected ok   exit 0   PASS
+25_con_ron                         expected ok   exit 0   PASS
+31_F1_rigid_on_a_line              expected fail exit 1   PASS
+32_F2_only_the_third               expected fail exit 1   PASS
+33_F3_no_meetings_up_to_three_quarters expected fail exit 1   PASS
+34_F4_starts_at_the_closed_door    expected fail exit 1   PASS
+35_F5_exact_on_a_line              expected fail exit 1   PASS
+36_F6_zero_size_allowed            expected fail exit 1   PASS
+37_F7_bound_too_small              expected fail exit 1   PASS
+38_F8_room_too_large               expected fail exit 1   PASS
+39_F9_empty_for_longer             expected fail exit 1   PASS
+40_F10_turning_back_allowed        expected fail exit 1   PASS
+41_F11_wall_on_a_line              expected fail exit 1   PASS
+42_F12_exact_past_the_end          expected fail exit 1   PASS
+ALL CHECKS AS EXPECTED

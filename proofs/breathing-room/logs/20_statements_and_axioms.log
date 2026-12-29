@@ -1,0 +1,146 @@
+$ lean Audit.lean > a.txt; cat a.txt; ! grep "depends on axioms" a.txt | grep -vE "\[(propext|Classical.choice|Quot.sound)(, (propext|Classical.choice|Quot.sound))*\]" && [ $(grep -c "axioms" a.txt) = 37 ]
+@test_legal : ∀ {D : ℕ} {a b : Fin D},
+  b ≠ a →
+    ∀ (h : Option (Door D)) (c : Door D),
+      (∀ (x : Door D), h = some x → c b ≠ x b) → ∀ (p : ℕ → Bool) (j : ℕ) (s : Bool), Legal h (test a c p j s)
+'Breath.test_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@test_gap : ∀ {D : ℕ} (a : Fin D) (c : Door D) (p : ℕ → Bool) (j : ℕ) {w : ℕ → Fin D → ℝ},
+  (Summable fun i => w i a) →
+    arrive w (test a c p j true) a - arrive w (test a c p j false) a = 2 * (w j a - ∑' (i : ℕ), w (i + (j + 1)) a)
+'Breath.test_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@test_other : ∀ {D : ℕ} {a k : Fin D},
+  k ≠ a →
+    ∀ (c : Door D) (p : ℕ → Bool) (j : ℕ) (w : ℕ → Fin D → ℝ),
+      arrive w (test a c p j true) k = arrive w (test a c p j false) k
+'Breath.test_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+@test_meet : ∀ {D : ℕ} (a : Fin D) (c : Door D) (p : ℕ → Bool) (j : ℕ),
+  arrive (half D) (test a c p j true) = arrive (half D) (test a c p j false)
+'Breath.test_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@test_meet_iff : ∀ {D : ℕ} (a : Fin D) (c : Door D) (p : ℕ → Bool) (j : ℕ) {w : ℕ → Fin D → ℝ},
+  (Summable fun i => w i a) →
+    (arrive w (test a c p j true) = arrive w (test a c p j false) ↔ w j a = ∑' (i : ℕ), w (i + (j + 1)) a)
+'Breath.test_meet_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@halving : ∀ {w : ℕ → ℝ},
+  Summable w → (∀ (j : ℕ), w j = ∑' (i : ℕ), w (i + (j + 1))) → ∀ (i : ℕ), w i = 2 * w 0 * (1 / 2) ^ (i + 1)
+'Breath.halving' depends on axioms: [propext, Classical.choice, Quot.sound]
+@rigid_each_direction : ∀ {D : ℕ},
+  2 ≤ D →
+    ∀ (h : Option (Door D)) {w : ℕ → Fin D → ℝ},
+      (∀ (k : Fin D), Summable fun i => w i k) →
+        Keeps h w → ∀ (i : ℕ) (k : Fin D), w i k = 2 * w 0 k * (1 / 2) ^ (i + 1)
+'Breath.rigid_each_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@rigid : ∀ {D : ℕ},
+  2 ≤ D →
+    ∀ (h : Option (Door D)) {w : ℕ → ℝ},
+      (∀ (i : ℕ), 0 < w i) → Summable w → (Keeps h (even D w) ↔ ∃ c, 0 < c ∧ ∀ (i : ℕ), w i = c * (1 / 2) ^ (i + 1))
+'Breath.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@even_breathing : ∀ {D : ℕ} {b : ℝ},
+  b ≠ 0 →
+    ∀ (u v : Road D),
+      arrive (fun i x => b * (1 / 2) ^ (i + 1)) u = arrive (fun i x => b * (1 / 2) ^ (i + 1)) v ↔
+        arrive (half D) u = arrive (half D) v
+'Breath.even_breathing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@at_zero : ∀ {D : ℕ} (u v : Road D),
+  arrive (fun i x => 0 * (1 / 2) ^ (i + 1)) u = arrive (fun i x => 0 * (1 / 2) ^ (i + 1)) v
+'Breath.at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ratio_gap : ∀ {D : ℕ} (a : Fin D) (c : Door D) (p : ℕ → Bool) (j : ℕ) {K : ℝ},
+  0 < K →
+    K < 1 →
+      arrive (ratio D K) (test a c p j true) a - arrive (ratio D K) (test a c p j false) a = 2 * K ^ j * (1 - 2 * K)
+'Breath.ratio_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@only_the_half : ∀ {D : ℕ}, 2 ≤ D → ∀ (h : Option (Door D)) {K : ℝ}, 0 < K → K < 1 → (Keeps h (ratio D K) ↔ K = 1 / 2)
+'Breath.only_the_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+@separation : ∀ {D : ℕ} {K : ℝ},
+  0 < K →
+    K < 1 →
+      ∀ (u v : Road D) (k : Fin D) (j : ℕ),
+        (∀ i < j, u i k = v i k) →
+          u j k ≠ v j k → 2 * K ^ j * (1 - 2 * K) ≤ |arrive (ratio D K) u k - arrive (ratio D K) v k|
+'Breath.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@no_meetings_below_half : ∀ {D : ℕ} {K : ℝ}, 0 < K → K < 1 / 2 → Function.Injective (arrive (ratio D K))
+'Breath.no_meetings_below_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+@line_forced : ∀ {h : Option (Door 1)} {u v : Road 1}, Legal h u → Legal h v → u 0 0 = v 0 0 → u = v
+'Breath.line_forced' depends on axioms: [propext, Quot.sound]
+line_not_rigid : ∀ (h : Option (Door 1)) (w : ℕ → Fin 1 → ℝ), Keeps h w
+'Breath.line_not_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@line_exact : ∀ {h : Option (Door 1)} {w : ℕ → Fin 1 → ℝ},
+  ∑' (i : ℕ), w i 0 ≠ 0 → ∀ {u v : Road 1}, Legal h u → Legal h v → (arrive w u = arrive w v ↔ u = v)
+'Breath.line_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@exact_iff : ∀ {D : ℕ},
+  2 ≤ D →
+    ∀ (h : Option (Door D)) {w : ℕ → Fin D → ℝ},
+      (∀ (k : Fin D), Summable fun i => w i k) →
+        (Exact h w ↔ ∃ c, (∀ (k : Fin D), c k ≠ 0) ∧ ∀ (i : ℕ) (k : Fin D), w i k = c k * (1 / 2) ^ (i + 1))
+'Breath.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@own_sizes : ∀ {D : ℕ} {c : Fin D → ℝ},
+  (∀ (k : Fin D), c k ≠ 0) →
+    ∀ (u v : Road D),
+      arrive (fun i k => c k * (1 / 2) ^ (i + 1)) u = arrive (fun i k => c k * (1 / 2) ^ (i + 1)) v ↔
+        arrive (half D) u = arrive (half D) v
+'Breath.own_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@zero_joins : ∀ {D : ℕ},
+  2 ≤ D →
+    ∀ (h : Option (Door D)) {w : ℕ → Fin D → ℝ},
+      (∀ (k : Fin D), Summable fun i => w i k) → ∀ {a : Fin D}, (∀ (i : ℕ), w i a = 0) → ¬Exact h w
+'Breath.zero_joins' depends on axioms: [propext, Classical.choice, Quot.sound]
+@steady_legal : ∀ {D : ℕ} {b : Fin D} (h : Option (Door D)) (c : Door D),
+  (∀ (x : Door D), h = some x → c b ≠ x b) → Legal h (steady c)
+'Breath.steady_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@steady_arrives : ∀ {D : ℕ} (c : Door D) (k : Fin D), arrive (half D) (steady c) k = sg (c k)
+'Breath.steady_arrives' depends on axioms: [propext, Classical.choice, Quot.sound]
+@legal_bridge : ∀ {D : ℕ} (h : Option (Door D)) (w : Road D), Cube.legal h w ↔ Legal h w
+'Breath.legal_bridge' does not depend on any axioms
+@pos_bridge : ∀ {D : ℕ} (l : Road D) (k : Fin D) (n : ℕ),
+  ↑(Cube.pos l k n) * (1 / 2) ^ n = ∑ i ∈ Finset.range n, half D i k * dir l i k
+'Breath.pos_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@near : ∀ {D : ℕ} (l : Road D) (k : Fin D) (n : ℕ),
+  |arrive (half D) l k - ↑(Cube.pos l k n) * (1 / 2) ^ n| ≤ (1 / 2) ^ n
+'Breath.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+@meet_bridge : ∀ {D : ℕ} (p q : Road D), Cube.meet p q ↔ arrive (half D) p = arrive (half D) q
+'Breath.meet_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@roads_bridge : ∀ {D : ℕ} (h : Option (Door D)) (w : Road D) (M : ℕ), Cube.exactly h w M ↔ Roads h (half D) w M
+'Breath.roads_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@breathing_spectrum : ∀ {D : ℕ},
+  1 ≤ D →
+    ∀ (h : Option (Door D)) {c : Fin D → ℝ},
+      (∀ (k : Fin D), c k ≠ 0) →
+        ∀ (M : ℕ), (∃ w, Roads h (fun i k => c k * (1 / 2) ^ (i + 1)) w M) ↔ Cube.Law.admissible D M
+'Breath.breathing_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@goes_on : ∀ {D : ℕ} {h : Option (Door D)} {l : Road D}, Legal h l → ∃ k, dir l 1 k = dir l 0 k
+'Breath.goes_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+@empty_room : ∀ {D : ℕ} {h : Option (Door D)} {K : ℝ},
+  0 < K → K < 1 → ∀ {l : Road D}, Legal h l → ∃ k, 1 - 2 * K ^ 2 ≤ |arrive (ratio D K) l k|
+'Breath.empty_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+@home_stays_empty : ∀ {D : ℕ} {h : Option (Door D)} {K : ℝ},
+  0 < K → 2 * K ^ 2 < 1 → ∀ {l : Road D}, Legal h l → arrive (ratio D K) l ≠ 0
+'Breath.home_stays_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@room_breathes : ∀ {D : ℕ} {h : Option (Door D)} (c : Fin D → ℝ) {l : Road D},
+  Legal h l → ∃ k, |c k| / 2 ≤ |arrive (fun i k => c k * (1 / 2) ^ (i + 1)) l k|
+'Breath.room_breathes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@home_breathes : ∀ {D : ℕ} {h : Option (Door D)} {c : Fin D → ℝ},
+  (∀ (k : Fin D), c k ≠ 0) → ∀ {l : Road D}, Legal h l → arrive (fun i k => c k * (1 / 2) ^ (i + 1)) l ≠ 0
+'Breath.home_breathes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@room_is_touched : ∀ {D : ℕ},
+  2 ≤ D →
+    ∀ (h : Option (Door D)) {K : ℝ},
+      0 < K → K + K ^ 2 ≤ 1 → ∃ l, Legal h l ∧ ∀ (k : Fin D), |arrive (ratio D K) l k| ≤ 1 - 2 * K ^ 2
+'Breath.room_is_touched' depends on axioms: [propext, Classical.choice, Quot.sound]
+@home_is_reached : ∀ {D : ℕ},
+  2 ≤ D → ∀ (h : Option (Door D)) {K : ℝ}, 0 < K → 2 * K ^ 2 = 1 → ∃ l, Legal h l ∧ arrive (ratio D K) l = 0
+'Breath.home_is_reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+@wall_is_touched : ∀ {D : ℕ},
+  2 ≤ D →
+    ∀ (h : Option (Door D)) {K : ℝ},
+      0 < K →
+        2 * K ^ 2 ≤ 1 →
+          ∃ l,
+            Legal h l ∧
+              (∀ (k : Fin D), |arrive (ratio D K) l k| ≤ 1 - 2 * K ^ 2) ∧ ∃ k, |arrive (ratio D K) l k| = 1 - 2 * K ^ 2
+'Breath.wall_is_touched' depends on axioms: [propext, Classical.choice, Quot.sound]
+@exact_room : ∀ {D : ℕ},
+  2 ≤ D →
+    ∀ (h : Option (Door D)) {K : ℝ},
+      0 < K →
+        2 * K ^ 2 ≤ 1 → ∀ (r : ℝ), (∀ (l : Road D), Legal h l → ∃ k, r ≤ |arrive (ratio D K) l k|) ↔ r ≤ 1 - 2 * K ^ 2
+'Breath.exact_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit code 0]

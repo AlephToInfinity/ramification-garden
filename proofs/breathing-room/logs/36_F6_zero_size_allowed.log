@@ -1,0 +1,41 @@
+$ lean F6_zero_size_allowed.lean
+F6_zero_size_allowed.lean:37:56: error: Application type mismatch: The argument
+  hc k
+has type
+  0 ≤ c k
+but is expected to have type
+  ?m.106 ≠ 0
+in the application
+  mul_left_cancel₀ (hc k)
+F6_zero_size_allowed.lean:66:31: error: Application type mismatch: The argument
+  hc
+has type
+  ∀ (k : Fin D), c k ≠ 0
+but is expected to have type
+  ∀ (k : Fin D), 0 ≤ c k
+in the application
+  own_sizes hc
+F6_zero_size_allowed.lean:139:44: error: Application type mismatch: The argument
+  hc
+has type
+  ∀ (k : Fin D), c k ≠ 0
+but is expected to have type
+  ∀ (k : Fin ?m.45), 0 ≤ ?m.46 k
+in the application
+  own_sizes hc
+F6_zero_size_allowed.lean:137:94: error: unsolved goals
+D : ℕ
+hD : 1 ≤ D
+h : Option (Door D)
+c : Fin D → ℝ
+hc : ∀ (k : Fin D), c k ≠ 0
+M : ℕ
+⊢ (∃ w L,
+      L.Nodup ∧
+        (∀ (p : Road D),
+            p ∈ L ↔
+              Legal h p ∧
+                arrive (fun i k => c k * (1 / 2) ^ (i + 1)) p = arrive (fun i k => c k * (1 / 2) ^ (i + 1)) w) ∧
+          L.length = M) ↔
+    ∃ w L, L.Nodup ∧ (∀ (p : Road D), p ∈ L ↔ Legal h p ∧ arrive (half D) p = arrive (half D) w) ∧ L.length = M
+[exit code 1]

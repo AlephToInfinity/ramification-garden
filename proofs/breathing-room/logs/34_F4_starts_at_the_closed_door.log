@@ -1,0 +1,26 @@
+$ lean F4_starts_at_the_closed_door.lean
+F4_starts_at_the_closed_door.lean:53:39: error: Function expected at
+  hc x hx
+but this term has type
+  c b = x b
+
+Note: Expected a function because this term is being applied to the argument
+  ?_
+F4_starts_at_the_closed_door.lean:61:2: error: No goals to be solved
+F4_starts_at_the_closed_door.lean:145:81: error: Application type mismatch: The argument
+  hc
+has type
+  ∀ (x : Door D), h = some x → c b ≠ x b
+but is expected to have type
+  ∀ (x : Door D), h = some x → c b = x b
+in the application
+  test_legal ab h c hc
+F4_starts_at_the_closed_door.lean:145:110: error: Application type mismatch: The argument
+  hc
+has type
+  ∀ (x : Door D), h = some x → c b ≠ x b
+but is expected to have type
+  ∀ (x : Door D), h = some x → c b = x b
+in the application
+  test_legal ab h c hc
+[exit code 1]

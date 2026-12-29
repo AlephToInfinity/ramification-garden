@@ -1,0 +1,5 @@
+$ lean -o InfiniteRoads.olean InfiniteRoads.lean && echo compiled; lean -o SixteenDoors.olean SixteenDoors.lean && echo compiled; lean -o HypercubeLaw.olean HypercubeLaw.lean && echo compiled
+compiled
+compiled
+compiled
+[exit code 0]

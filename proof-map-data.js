@@ -295,5 +295,26 @@ window.PROOF_NODES=[
       "products"
     ],
     "note": "Lean: general_spectrum, general_bound and general_realize for every D≥1 and optional closed first corner. Rocq: separate real-point bridge. Binary recognition and δ as a single function remain written."
+  },
+  {
+    "id": "breathing-room",
+    "address": "בדבגא",
+    "title": "The Breathing Room",
+    "formulas": [
+      "breath.rigid",
+      "breath.free",
+      "breath.half",
+      "breath.line",
+      "breath.bridge",
+      "room.empty",
+      "room.breathes",
+      "room.exact",
+      "room.closes"
+    ],
+    "requires": [
+      "general-theorem",
+      "empty-centre"
+    ],
+    "note": "Lean: which changes of the step lengths keep every meeting (exact_iff), and the exact empty room of half-width 1 − 2K² around the centre (exact_room), for the open corner model. Empty of the ends of legal endless roads, not of finite road segments. The outward and inward wheels are not joined."
   }
 ];

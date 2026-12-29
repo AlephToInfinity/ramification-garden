@@ -1,0 +1,47 @@
+$ lean F9_empty_for_longer.lean
+F9_empty_for_longer.lean:51:26: error: linarith failed to find a contradiction
+D : ℕ
+h : Option (Door D)
+K : ℝ
+h0 : 0 < K
+h2 : K ^ 2 < 1
+l : Road D
+L : Legal h l
+e : arrive (ratio D K) l = 0
+k : Fin D
+r : 1 ≤ 2 * K ^ 2
+⊢ False
+failed
+F9_empty_for_longer.lean:113:77: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+F9_empty_for_longer.lean:113:73: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+F9_empty_for_longer.lean:113:77: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+F9_empty_for_longer.lean:165:69: warning: This simp argument is unused:
+  w
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e, ka, sg, hh, Nat.even_iff.1 o]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+F9_empty_for_longer.lean:167:80: warning: This simp argument is unused:
+  Nat.odd_iff.1 o
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e, ka, w, sg, hh]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+F9_empty_for_longer.lean:152:55: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+F9_empty_for_longer.lean:152:51: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+F9_empty_for_longer.lean:152:55: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+[exit code 1]

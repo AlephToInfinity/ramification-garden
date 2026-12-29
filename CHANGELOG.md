@@ -1,3 +1,10 @@
+## 28 December 2026, The Breathing Room
+
+- New page `the-breathing-room.html`: a cube that breathes, and the empty room at its centre. The gardener asked the question, said that the empty centre must not be lost, and named the room.
+- New seed "The Breathing Room" with nine formulas, below the Hypercube Multiplicity Theorem (43 seeds, 187 formulas), two sideways links, and the proof-map place בדבגא (23 records, 71 formula cards, 26 reading links). The deepest places on the proof map are drawn smaller so that they fit. The home page has seven ways in.
+- New folder `proofs/breathing-room` with four Lean files, the logs, twelve deliberately wrong versions and a script that reruns all 24 checks. ChatGPT wrote the first theorem, its exact form and the argument that the room is exactly this large, and reviewed the definitions. Claude found the room and wrote the machine-checked proofs.
+- No earlier seed, formula, address or proof was changed.
+
 ## 28 December 2026, the theorem's proof files
 
 - Added the Lean and Rocq files for the Hypercube Multiplicity Theorem in `proofs/general-hypercube/machine-checked/`, with the logs, five deliberately false versions and a script that reruns all 19 checks. The proofs are the same ones ChatGPT reviewed. Nothing about the geometry or the labels changed.

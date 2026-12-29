@@ -1,0 +1,35 @@
+$ lean -o TheBreathingRoom.olean TheBreathingRoom.lean && echo compiled
+TheBreathingRoom.lean:113:77: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TheBreathingRoom.lean:113:73: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TheBreathingRoom.lean:113:77: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TheBreathingRoom.lean:165:69: warning: This simp argument is unused:
+  w
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e, ka, sg, hh, Nat.even_iff.1 o]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TheBreathingRoom.lean:167:80: warning: This simp argument is unused:
+  Nat.odd_iff.1 o
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e, ka, w, sg, hh]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TheBreathingRoom.lean:152:55: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TheBreathingRoom.lean:152:51: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TheBreathingRoom.lean:152:55: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+compiled
+[exit code 0]

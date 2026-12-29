@@ -1,0 +1,3 @@
+$ leanexport ExactRoom -- $(cat names) > full.ndjson && wc -c full.ndjson
+80618837 full.ndjson
+[exit code 0]

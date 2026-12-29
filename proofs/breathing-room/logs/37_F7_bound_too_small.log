@@ -1,0 +1,89 @@
+$ lean F7_bound_too_small.lean
+F7_bound_too_small.lean:102:2: error: Type mismatch: The rewritten hypothesis
+  this
+has type
+  |∑' (i : ℕ), half D (i + n) k * dir l (i + n) k| ≤ (1 / 2) ^ n
+but is expected to have type
+  |∑' (i : ℕ), half D (i + n) k * dir l (i + n) k| ≤ (1 / 2) ^ (n + 1)
+F7_bound_too_small.lean:118:106: error: linarith failed to find a contradiction
+case left
+D : ℕ
+p q : Road D
+m : Cube.meet p q
+k : Fin D
+ne : ¬arrive (half D) p k = arrive (half D) q k
+P : 0 < |arrive (half D) p k - arrive (half D) q k|
+n : ℕ
+hn : (1 / 2) ^ n < |arrive (half D) p k - arrive (half D) q k| / 4
+a :
+  -(1 / 2) ^ (n + 1) ≤ arrive (half D) p k - ↑(Cube.pos p k n) * (1 / 2) ^ n ∧
+    arrive (half D) p k - ↑(Cube.pos p k n) * (1 / 2) ^ n ≤ (1 / 2) ^ (n + 1)
+b :
+  -(1 / 2) ^ (n + 1) ≤ arrive (half D) q k - ↑(Cube.pos q k n) * (1 / 2) ^ n ∧
+    arrive (half D) q k - ↑(Cube.pos q k n) * (1 / 2) ^ n ≤ (1 / 2) ^ (n + 1)
+T : 0 < (1 / 2) ^ n
+m1 : -2 ≤ ↑(Cube.pos p k n) - ↑(Cube.pos q k n)
+m2 : ↑(Cube.pos p k n) - ↑(Cube.pos q k n) ≤ 2
+c1 : -2 * (1 / 2) ^ n ≤ ↑(Cube.pos p k n) * (1 / 2) ^ n - ↑(Cube.pos q k n) * (1 / 2) ^ n
+c2 : ↑(Cube.pos p k n) * (1 / 2) ^ n - ↑(Cube.pos q k n) * (1 / 2) ^ n ≤ 2 * (1 / 2) ^ n
+a✝ : arrive (half D) p k - arrive (half D) q k < -(4 * (1 / 2) ^ n)
+⊢ False
+failed
+F7_bound_too_small.lean:118:106: error: linarith failed to find a contradiction
+case right
+D : ℕ
+p q : Road D
+m : Cube.meet p q
+k : Fin D
+ne : ¬arrive (half D) p k = arrive (half D) q k
+P : 0 < |arrive (half D) p k - arrive (half D) q k|
+n : ℕ
+hn : (1 / 2) ^ n < |arrive (half D) p k - arrive (half D) q k| / 4
+a :
+  -(1 / 2) ^ (n + 1) ≤ arrive (half D) p k - ↑(Cube.pos p k n) * (1 / 2) ^ n ∧
+    arrive (half D) p k - ↑(Cube.pos p k n) * (1 / 2) ^ n ≤ (1 / 2) ^ (n + 1)
+b :
+  -(1 / 2) ^ (n + 1) ≤ arrive (half D) q k - ↑(Cube.pos q k n) * (1 / 2) ^ n ∧
+    arrive (half D) q k - ↑(Cube.pos q k n) * (1 / 2) ^ n ≤ (1 / 2) ^ (n + 1)
+T : 0 < (1 / 2) ^ n
+m1 : -2 ≤ ↑(Cube.pos p k n) - ↑(Cube.pos q k n)
+m2 : ↑(Cube.pos p k n) - ↑(Cube.pos q k n) ≤ 2
+c1 : -2 * (1 / 2) ^ n ≤ ↑(Cube.pos p k n) * (1 / 2) ^ n - ↑(Cube.pos q k n) * (1 / 2) ^ n
+c2 : ↑(Cube.pos p k n) * (1 / 2) ^ n - ↑(Cube.pos q k n) * (1 / 2) ^ n ≤ 2 * (1 / 2) ^ n
+a✝ : 4 * (1 / 2) ^ n < arrive (half D) p k - arrive (half D) q k
+⊢ False
+failed
+F7_bound_too_small.lean:124:119: error: linarith failed to find a contradiction
+D : ℕ
+p q : Road D
+e : arrive (half D) p = arrive (half D) q
+k : Fin D
+n : ℕ
+a :
+  -(1 / 2) ^ (n + 1) ≤ arrive (half D) q k - ↑(Cube.pos p k n) * (1 / 2) ^ n ∧
+    arrive (half D) q k - ↑(Cube.pos p k n) * (1 / 2) ^ n ≤ (1 / 2) ^ (n + 1)
+b :
+  -(1 / 2) ^ (n + 1) ≤ arrive (half D) q k - ↑(Cube.pos q k n) * (1 / 2) ^ n ∧
+    arrive (half D) q k - ↑(Cube.pos q k n) * (1 / 2) ^ n ≤ (1 / 2) ^ (n + 1)
+T : 0 < (1 / 2) ^ n
+a✝ : ↑(Cube.pos p k n) * (1 / 2) ^ n - ↑(Cube.pos q k n) * (1 / 2) ^ n < -2 * (1 / 2) ^ n
+⊢ False
+failed
+F7_bound_too_small.lean:125:114: error: linarith failed to find a contradiction
+D : ℕ
+p q : Road D
+e : arrive (half D) p = arrive (half D) q
+k : Fin D
+n : ℕ
+a :
+  -(1 / 2) ^ (n + 1) ≤ arrive (half D) q k - ↑(Cube.pos p k n) * (1 / 2) ^ n ∧
+    arrive (half D) q k - ↑(Cube.pos p k n) * (1 / 2) ^ n ≤ (1 / 2) ^ (n + 1)
+b :
+  -(1 / 2) ^ (n + 1) ≤ arrive (half D) q k - ↑(Cube.pos q k n) * (1 / 2) ^ n ∧
+    arrive (half D) q k - ↑(Cube.pos q k n) * (1 / 2) ^ n ≤ (1 / 2) ^ (n + 1)
+T : 0 < (1 / 2) ^ n
+c1 : -2 * (1 / 2) ^ n ≤ (↑(Cube.pos p k n) - ↑(Cube.pos q k n)) * (1 / 2) ^ n
+a✝ : 2 * (1 / 2) ^ n < ↑(Cube.pos p k n) * (1 / 2) ^ n - ↑(Cube.pos q k n) * (1 / 2) ^ n
+⊢ False
+failed
+[exit code 1]
