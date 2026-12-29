@@ -3,25 +3,92 @@
 <title>The Garden of Proofs</title><meta name="description" content="Walk through mathematical definitions, lemmas, proofs and evidence by lawful nested addresses.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap"><link rel="stylesheet" href="style.css?v=3a5ef86c">
 <style>
-main{padding-top:24px}.intro{margin:10px 0 18px;color:var(--soft)}.panel{border:1px solid var(--line);border-radius:18px;background:var(--soil);padding:16px;margin-top:16px}.muted{color:var(--soft);font-size:15px}.breadcrumb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.address{color:var(--gold);font-size:22px;font-family:Georgia,serif}.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.door{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);background:var(--bg);padding:12px;border-radius:12px;text-decoration:none;color:var(--ink);min-height:86px}.door:hover{border-color:var(--gold)}.door b{color:var(--gold);font-size:24px}.door.closed{opacity:.5}.meta{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.pill{border:1px solid var(--line);border-radius:20px;padding:4px 10px;font-size:14px}.status-machine-checked,[class='status-machine-checked-(Lean-only)'],[class='status-machine-checked-(Rocq-only)']{color:var(--sage)}.status-written-proof{color:var(--gold)}.status-counted{color:var(--rose)}#map{display:block;width:100%;height:auto;max-height:460px;margin:8px auto;overflow:visible}.mapnode:focus circle,.mapnode:hover circle{stroke:var(--rose);stroke-width:3px}.formula{padding:14px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.formula .math{color:var(--gold);margin:6px 0;white-space:pre-wrap}.formula p{margin:4px 0}.refs a{display:block;padding:6px 0}.linklist{padding-left:20px}.linklist li{margin:6px 0}#results{margin:10px 0}.searchresult{display:block;padding:8px;border-bottom:1px solid var(--line)}#node h2{margin-top:6px}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--soft)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gold);margin-right:5px}.dot.side{background:var(--rose)}@media(max-width:460px){.doors{grid-template-columns:1fr}.door{min-height:64px;flex-direction:row;align-items:center;gap:14px}}
+main{padding-top:24px}.intro{margin:10px 0 18px;color:var(--soft)}.panel{border:1px solid var(--line);border-radius:18px;background:var(--soil);padding:16px;margin-top:16px}.muted{color:var(--soft);font-size:15px}.breadcrumb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.address{color:var(--gold);font-size:22px;font-family:Georgia,serif}.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.door{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);background:var(--bg);padding:12px;border-radius:12px;text-decoration:none;color:var(--ink);min-height:86px}.door:hover{border-color:var(--gold)}.door b{color:var(--gold);font-size:24px}.door.closed{opacity:.5}.meta{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.pill{border:1px solid var(--line);border-radius:20px;padding:4px 10px;font-size:14px}.status-machine-checked,[class='status-machine-checked-(Lean-only)'],[class='status-machine-checked-(Rocq-only)']{color:var(--sage)}.status-written-proof{color:var(--gold)}.status-counted{color:var(--rose)}#map{display:block;width:100%;height:auto;max-height:460px;margin:8px auto;overflow:visible}.mapnode:focus circle,.mapnode:hover circle{stroke:var(--rose)}.formula{padding:14px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.formula .math{color:var(--gold);margin:6px 0;white-space:pre-wrap}.formula p{margin:4px 0}.refs a{display:block;padding:6px 0}.linklist{padding-left:20px}.linklist li{margin:6px 0}#results{margin:10px 0}.searchresult{display:block;padding:8px;border-bottom:1px solid var(--line)}#node h2{margin-top:6px}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--soft)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gold);margin-right:5px}.dot.side{background:var(--rose)}@media(max-width:460px){.doors{grid-template-columns:1fr}.door{min-height:64px;flex-direction:row;align-items:center;gap:14px}}
+.home-study{margin:18px 0;padding:16px;border-radius:14px;background:var(--bg);overflow-wrap:anywhere}
+.home-study h3,.home-study .math{color:var(--gold)}
+.home-study p{margin:8px 0}
+.faces{display:grid;grid-template-columns:1fr 1fr;text-align:center;margin:14px 0}
+.faces>div+div{border-left:1px solid var(--line);color:var(--sage)}
+.faces b{display:block;font:36px/1.4 "Frank Ruhl Libre",serif;direction:rtl;color:var(--gold)}
+.faces .reflection{transform:scaleX(-1);color:var(--sage)}
+.home-study .row>*{flex:1;justify-content:center;padding-inline:8px}
+.home-study .pill{display:inline-block;color:var(--sage)}
+.home-study ol{padding-left:24px}
+.home-study li a{display:block;padding:5px 0}
+#node .door{overflow-wrap:anywhere}
 </style></head><body>
 <nav id="nav" aria-label="Garden"><div><a href="index.html">Home</a><a href="garden.html#proof-garden">Garden</a><a href="proof-map.html" aria-current="page">Proofs</a><a href="walk.html">Walk</a><a href="play.html">Play</a><a href="tree.html">Tree</a><a href="https://nma-hide-and-seek.sheermyrtle2048.chatgpt.site/flower">Wishes</a></div></nav>
-<main class="wrap"><h1>The Garden of Proofs</h1><p class="intro">Follow a mathematical road inward, open the evidence, or return home. The same three-door rule gives the proof map its shape.</p><details style="margin:12px 0 18px"><summary style="color:var(--gold);cursor:pointer">Guided walk through the proofs</summary><p>A reading order across branches. Each proof keeps its own address.</p><ol><li><a href="#finite">Finite geometry</a></li><li><a href="#rules">Letters and frames</a></li><li><a href="#unique">Recovering an address</a></li><li><a href="#infinite">Endless roads</a></li><li><a href="#limit">Where a road ends</a></li><li><a href="#square">The square</a></li><li><a href="#binary">Two ways to reach a point</a></li><li><a href="#cube-model">Corner doors</a></li><li><a href="#products">Counting combinations</a></li><li><a href="#general-theorem">The hypercube theorem</a></li><li><a href="#empty-centre">The empty centre</a></li><li><a href="#breathing-room">The Breathing Room</a></li><li><a href="#zero-to-pi">The breath from 0 to π</a></li></ol><a href="the-breathing-room.html#four-letters">Return to the four letters</a></details><input id="find" type="search" placeholder="Find a theorem, address or formula" aria-label="Search proofs"><div id="results" aria-live="polite" hidden></div>
+<main class="wrap"><h1>The Garden of Proofs</h1><p class="intro">Follow a mathematical road inward, open the evidence, or return home. The same three-door rule gives the proof map its shape.</p><a class="btn" href="#way-home">Explore The Way Home →</a><details style="margin:12px 0 18px"><summary style="color:var(--gold);cursor:pointer">Guided walk through the proofs</summary><p>A reading order across branches. Each proof keeps its own address.</p><ol><li><a href="#finite">Finite geometry</a></li><li><a href="#rules">Letters and frames</a></li><li><a href="#unique">Recovering an address</a></li><li><a href="#infinite">Endless roads</a></li><li><a href="#limit">Where a road ends</a></li><li><a href="#square">The square</a></li><li><a href="#binary">Two ways to reach a point</a></li><li><a href="#cube-model">Corner doors</a></li><li><a href="#products">Counting combinations</a></li><li><a href="#general-theorem">The hypercube theorem</a></li><li><a href="#empty-centre">The empty centre</a></li><li><a href="#breathing-room">The Breathing Room</a></li><li><a href="#zero-to-pi">The breath from 0 to π</a></li><li><a href="#way-home">The Way Home</a></li><li><a href="#mirror">The Mirror</a></li><li><a href="#road-home">The Road Home</a></li><li><a href="#two-geometries">Two Geometries</a></li><li><a href="#cursor-breath">The Breath</a></li><li><a href="#width-product">The Conservation Law</a></li><li><a href="#drawing-remembers">The Drawing Remembers</a></li><li><a href="#distance-remembers">Distance Remembers</a></li></ol><a href="the-breathing-room.html#four-letters">Return to the four letters</a></details><input id="find" type="search" placeholder="Find a theorem, address or formula" aria-label="Search proofs"><div id="results" aria-live="polite" hidden></div>
 <section class="panel" style="padding:14px;margin-top:16px"><div class="legend"><span><i class="dot"></i>Storage road</span><span><i class="dot side"></i>Reading dependency (selected node)</span></div><svg id="map" viewBox="0 0 420 420" role="group" aria-label="Geometric map of proof addresses"></svg><p class="muted">The points use the garden's exact open-mode coordinates. Only the drawing is rounded. Tap a point or choose a door below.</p></section>
 <article id="node" class="panel" aria-live="polite"></article>
 <section class="panel"><h2>How the proof map works</h2><p class="intro">The address is a place to store a proof, not its logical derivation. Pink links are curated mathematical reading prerequisites; they are not the complete dependency graph extracted from Lean or Rocq. Formula evidence is inherited from the garden's existing records. A machine-checked claim is not automatically a reviewed interpretation or a verified software implementation.</p><p><a href="https://github.com/AlephToInfinity/ramification-garden/blob/main/proofs/proof-map/README.md">Read the map specification and experiment plan</a> · <a href="garden.html#proof-garden">Return to the parent seed</a></p></section></main><footer id="foot">The Ramification Garden<br>Everything keeps a road home.</footer>
-<script src="letters.js?v=5ef97a8b"></script><script src="seeds.js?v=2406fa95"></script><script src="proof-map-data.js?v=77b0a6ff"></script><script>
+<script src="letters.js?v=5ef97a8b"></script><script src="seeds.js?v=2406fa95"></script><script src="proof-map-data.js?v=c4a3b144"></script><script>
 (function(){
 const $=id=>document.getElementById(id),N=window.PROOF_NODES,by=Object.fromEntries(N.map(n=>[n.id,n])),addr=Object.fromEntries(N.map(n=>[n.address,n])),F=Object.fromEntries(window.GARDEN.seeds.flatMap(s=>s.formulas.map(f=>[f.id,{...f,seed:s.id}]))),esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),href=n=>'#'+n.id,link=n=>'<a href="'+href(n)+'">'+esc(n.title)+'</a>',child=n=>N.filter(x=>x.address.length===n.address.length+1&&x.address.startsWith(n.address)),path=n=>[...Array(n.address.length+1).keys()].map(k=>addr[n.address.slice(0,k)]),coords=n=>place(n.address,'open');
 let selected=by['proof-home'];
 function map(n){
+ const local=x=>x.address.startsWith(by['way-home'].address);
+ const zoom=local(n);
+ const visible=zoom?N.filter(x=>local(x)||x.id==='reverse'):N;
+ $('map').setAttribute('viewBox',zoom?'237 260 44 52':'0 0 420 420');
+ $('map').style.overflow='hidden';
+ $('map').nextElementSibling.textContent=zoom?'Magnified view of The Way Home. Select the parent below to see the whole garden.':'The points use the garden’s exact open-mode coordinates. Only the drawing is rounded. Tap a point or choose a door below.';
+
  const points=Object.fromEntries(N.map(x=>{const q=coords(x);return [x.id,[210+Number(q.x)/Number(q.den)*65,210-Number(q.y)/Number(q.den)*65]]})),p=x=>points[x.id].join(','),road=new Set(path(n).map(x=>x.id));
- const lines=N.filter(x=>x.address).map(x=>'<line x1="'+points[addr[x.address.slice(0,-1)].id][0]+'" y1="'+points[addr[x.address.slice(0,-1)].id][1]+'" x2="'+points[x.id][0]+'" y2="'+points[x.id][1]+'" stroke="'+(road.has(x.id)?'#e0ba6c':'#3d6153')+'" stroke-width="'+(road.has(x.id)?3:1.7)+'"/>').join('');
- const deps=n.requires.map(id=>'<polyline points="'+p(n)+' '+p(by[id])+'" fill="none" stroke="#e3a3ae" stroke-width="2" stroke-dasharray="5 4"/>').join('');
- const nodes=N.map(x=>{const [a,b]=points[x.id],on=x.id===n.id;return '<a class="mapnode" href="'+href(x)+'" aria-label="'+esc(x.title)+'"><title>'+esc(x.title+' · '+(x.address||'HOME'))+'</title><circle cx="'+a+'" cy="'+b+'" r="'+(on?12:x.address.length>4?5:8)+'" fill="'+(on?'#e0ba6c':road.has(x.id)?'#c3dbb0':'#0f2a22')+'" stroke="'+(on?'#f3ecd9':'#65977b')+'" stroke-width="1.8"/><text x="'+a+'" y="'+(b+(x.address.length>4&&!on?2:3.5))+'" font-size="'+(x.address.length>4&&!on?6:9)+'" text-anchor="middle" fill="'+(on||road.has(x.id)?'#071a15':'#f3ecd9')+'">'+(x.address.slice(-1)||'H')+'</text></a>'}).join('');
+ const lines=visible.filter(x=>x.address&&(!zoom||local(x))).map(x=>'<line x1="'+points[addr[x.address.slice(0,-1)].id][0]+'" y1="'+points[addr[x.address.slice(0,-1)].id][1]+'" x2="'+points[x.id][0]+'" y2="'+points[x.id][1]+'" stroke="'+(road.has(x.id)?'#e0ba6c':'#3d6153')+'" stroke-width="'+(zoom?0.35:local(x)?0.9:road.has(x.id)?3:1.7)+'"/>').join('');
+ const deps=n.requires.filter(id=>visible.includes(by[id])).map(id=>'<polyline points="'+p(n)+' '+p(by[id])+'" fill="none" stroke="#e3a3ae" stroke-width="'+(zoom?0.28:2)+'" stroke-dasharray="'+(zoom?'0.7 0.6':'5 4')+'"/>').join('');
+ const nodes=visible.map(x=>{const [a,b]=points[x.id],on=x.id===n.id,small=local(x)||zoom;return '<a class="mapnode" href="'+href(x)+'" aria-label="'+esc(x.title)+'"><title>'+esc(x.title+' · '+(x.address||'HOME'))+'</title><circle cx="'+a+'" cy="'+b+'" r="'+(small?(on?2.65:2.1):on?12:x.address.length>4?5:8)+'" fill="'+(on?'#e0ba6c':road.has(x.id)?'#c3dbb0':'#0f2a22')+'" stroke="'+(on?'#f3ecd9':'#65977b')+'" stroke-width="'+(small?0.4:1.8)+'"/><text x="'+a+'" y="'+(b+(small?0.85:x.address.length>4&&!on?2:3.5))+'" font-size="'+(small?2.6:x.address.length>4&&!on?6:9)+'" text-anchor="middle" fill="'+(on||road.has(x.id)?'#071a15':'#f3ecd9')+'">'+(x.address.slice(-1)||'H')+'</text></a>'}).join('');
  $('map').innerHTML='<circle cx="210" cy="210" r="190" fill="#071a15" stroke="#3d6153" stroke-dasharray="3 6"/>'+lines+deps+nodes;
 }
 function card(f){return '<div class="formula"><h3>'+esc(f.name)+'</h3><div class="math" dir="ltr">'+esc(f.formula)+'</div><p>'+esc(f.plain)+'</p><p class="muted"><span class="status-'+f.evidence.replaceAll(' ','-')+'">'+esc(f.evidence)+'</span> · '+esc(f.source)+'</p><div class="refs"><a href="garden.html#'+f.seed+'">Original garden seed</a>'+(f.proof?'<a href="'+esc(f.proof)+'">Open public proof files</a>':'')+'</div></div>'}
+// A view of one fixed word. The cursor holds a position, never an edit to the address.
+function homeBranch(n){
+ const group=by['way-home'], cards=N.filter(x=>x.argument);
+ const box=document.createElement('div');
+ box.className='home-study';
+ const a=n.argument, next=cards[cards.indexOf(n)+1];
+ if(a){
+   box.innerHTML='<span class="pill">'+esc(a.status)+'</span><p class="math">'+esc(a.formula)+'</p><p>'+esc(a.proof)+'</p>';
+ }else{
+   box.innerHTML='<h3>Seven proof cards</h3><ol>'+cards.map(x=>'<li>'+link(x)+'</li>').join('')+'</ol>';
+ }
+ if(!a || ['mirror','road-home','cursor-breath','width-product'].includes(n.id)){
+   const demo=document.createElement('div');
+   demo.innerHTML=`
+     <h3>Look through the mirror</h3>
+     <p>Walk along BDCBA. The left panel shows the address in Hebrew. The right reflects both the shapes and their order. Read the routes below in Latin letters from left to right.</p>
+     <div class="faces">
+       <div>Inward<b lang="he" aria-hidden="true"></b><span dir="ltr"></span></div>
+       <div>Homeward<b lang="he" class="reflection" aria-hidden="true"></b><span dir="ltr"></span></div>
+     </div>
+     <div class="row"><button type="button">Step homeward</button><button type="button">Step back in</button></div>
+     <p class="muted" role="status"></p>`;
+   box.append(demo);
+   const [out,inside]=demo.querySelectorAll('button'), [front,back]=demo.querySelectorAll('span');
+   const word='BDCBA';
+   let m=word.length;
+   function draw(){
+     const place=word.slice(0,m);
+     const glyphs=Array.from(place,c=>'אבגד'['ABCD'.indexOf(c)]).join('');
+     for(const b of demo.querySelectorAll('b')) b.textContent=glyphs||'·';
+     front.textContent=place||'Root';
+     back.textContent=Array.from(place).reverse().join('')||'At home';
+     out.disabled=m===0;
+     inside.disabled=m===word.length;
+     const width=n=>n?'1/'+2**n:'1';
+     demo.querySelector('[role=status]').textContent=
+       'Cursor '+place+' | '+word.slice(m)+' · At K = 1/2 the widths are '+width(m)+' × '+width(word.length-m)+' = 1/32.';
+   }
+   out.onclick=()=>{m--;draw()};
+   inside.onclick=()=>{m++;draw()};
+   draw();
+ }
+ box.insertAdjacentHTML('beforeend','<p><a href="the-way-home.html">Try your own journey in The Address of the Way Home</a></p>'+
+   (a?'<p>'+link(group)+(next?' · Next → '+link(next):'')+'</p>':'')+
+   '<p class="muted">These seven cards have no formal proof checker attached. The exact centre above locates the card on the map. The arguments use the turning corner model.</p>');
+ $('node').querySelector('.meta').after(box);
+}
+
 function show(){
  const n=by[location.hash.slice(1)]||by['proof-home'];selected=n;const q=coords(n),back=wayBack(q,'open'),road=path(n),kids=child(n),last=n.address.slice(-1)||'ד',forms=n.formulas.map(id=>F[id]),dependents=N.filter(x=>x.requires.includes(n.id));
  const stats={};for(const f of forms)stats[f.evidence]=(stats[f.evidence]||0)+1;
@@ -31,9 +98,11 @@ function show(){
  (n.requires.length?'<h3 style="margin-top:20px">Read these first</h3><ul class="linklist">'+n.requires.map(id=>'<li>'+link(by[id])+'</li>').join('')+'</ul>':'')+
  (dependents.length?'<h3 style="margin-top:20px">Used as a reading prerequisite by</h3><ul class="linklist">'+dependents.map(x=>'<li>'+link(x)+'</li>').join('')+'</ul>':'')+
  (forms.length?'<h3 style="margin-top:22px;margin-bottom:10px">Statements and evidence</h3>'+forms.map(card).join(''):'');
+ if(n.id==="way-home" || n.argument) homeBranch(n);
  map(n);document.title=n.title+' · Proof map';
 }
-$('find').addEventListener('input',()=>{const q=$('find').value.trim().toLowerCase();$('results').hidden=!q;if(!q)return;const found=N.filter(n=>[n.id,n.address,n.title,n.note,...n.formulas.flatMap(id=>[id,F[id].name,F[id].formula,F[id].plain,F[id].evidence])].join(' ').toLowerCase().includes(q));$('results').innerHTML=found.length?found.map(n=>'<a class="searchresult" href="'+href(n)+'">'+esc(n.title)+' <span class="muted">'+esc(n.address||'HOME')+'</span></a>').join(''):'No matching proofs.'});$('results').addEventListener('click',e=>{if(e.target.closest('a')){$('find').value='';$('results').hidden=true}});addEventListener('hashchange',show);show();
+$('find').addEventListener('input',()=>{const q=$('find').value.trim().toLowerCase();$('results').hidden=!q;if(!q)return;const found=N.filter(n=>[n.id,n.address,n.title,n.note,...Object.values(n.argument||{}),...n.formulas.flatMap(id=>[id,F[id].name,F[id].formula,F[id].plain,F[id].evidence])].join(' ').toLowerCase().includes(q));$('results').innerHTML=found.length?found.map(n=>'<a class="searchresult" href="'+href(n)+'">'+esc(n.title)+' <span class="muted">'+esc(n.address||'HOME')+'</span></a>').join(''):'No matching proofs.'});$('results').addEventListener('click',e=>{if(e.target.closest('a')){$('find').value='';$('results').hidden=true}});addEventListener('hashchange',show);show();
 })();
-document.querySelector('main details ol').addEventListener('click',e=>{if(e.target.closest('a'))setTimeout(()=>{const n=document.getElementById('node');n.tabIndex=-1;n.scrollIntoView();n.focus({preventScroll:true})},60)});
+document.querySelector('main').addEventListener('click',e=>{if(e.target.closest('a[href^="#"]') && !e.metaKey && !e.ctrlKey && !e.shiftKey)setTimeout(()=>{const n=document.getElementById('node');n.tabIndex=-1;n.scrollIntoView();n.focus({preventScroll:true})},60)});
+if(location.hash) document.getElementById('node').scrollIntoView();
 </script></body></html>

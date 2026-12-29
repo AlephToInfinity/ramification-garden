@@ -16,7 +16,7 @@ The [finite proofs](proofs/only-home/README.md) cover centres of legal four-lett
 |---|---|
 | `index.html` | The way in |
 | `garden.html` | 44 research seeds and 197 formulas, with plain descriptions, evidence labels and links |
-| `proof-map.html` | 24 nested records, 81 formula cards and 28 curated reading links; exact lawful addresses |
+| `proof-map.html` | 32 nested records, 81 seed formulas, seven Way Home cards and 38 curated reading links; exact lawful addresses |
 | `the-breathing-room.html` | A cube to turn and breathe with, and the empty room at its centre |
 | `the-breath.html` | A wheel to fold from 0 to π and out again, with 4, 6 or 22 letters |
 | `the-way-home.html` | A journey seen from behind, in turned letters, and the road home as one steps homeward |

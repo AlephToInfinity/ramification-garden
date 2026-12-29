@@ -28,7 +28,7 @@ select{width:100%;min-height:48px;font:600 18px Assistant,sans-serif;background:
 <p id="say" aria-live="polite" style="margin-top:12px"></p>
 
 <section><h2>A letter that meets itself</h2>
-<p>In this garden no address has the same letter twice in a row. So what happens if you choose the letter you have just used? <strong>You step back.</strong> The letter meets itself and folds away, and you stand one circle nearer to home. We call that a step <strong>homeward</strong>.</p>
+<p>In this garden no address has the same letter twice in a row. Look at the address where you stand. What happens if you choose its last letter? <strong>You step back.</strong> The letter meets itself and folds away, and you stand one circle nearer to home. We call that a step <strong>homeward</strong>. After ABB you stand at A, so choose A to go home.</p>
 <p>That is why the way home is the address in the mirror. At the mirror line the last letter meets itself, then the one before it, and so on, until nothing is left. Nothing left is home.</p>
 <p>Folding tells you where you are, but it forgets the turns you took. So the garden keeps the whole journey, and folds only the road.</p></section>
 
@@ -39,22 +39,23 @@ select{width:100%;min-height:48px;font:600 18px Assistant,sans-serif;background:
 <div class="sq"><div><canvas id="ch" role="img" aria-label="The road home, drawn as rooms inside rooms"></canvas><p class="soft">The road home</p></div><div><canvas id="cb" role="img" aria-label="The road back in, drawn as rooms inside rooms"></canvas><p class="soft">The road back in</p></div></div>
 <div class="two"><button id="home" class="main">Step homeward</button><button id="in">Step back in</button></div><p id="tell" aria-live="polite" style="margin-top:12px"></p>
 <p>Each step carries one letter over the line. One room opens by exactly as much as the other closes, so nothing is lost, and every step can be undone.</p>
-<p>The two sides know different things. In front, places that <em>began</em> the same way are close together. Behind, places that <em>ended</em> the same way are close. If each room is less than a third as wide as the one around it, the distance alone tells how many letters two places share.</p></section>
+<p>The two sides know different things. In front, places that <em>began</em> the same way are close together. Behind, places that <em>ended</em> the same way are close. The drawing uses halves. Imagine instead that each room is less than a third as wide as its parent. For two distinct addresses, the larger of the horizontal and vertical gaps then tells how many initial letters they share, or how many final letters in the reflected view.</p></section>
 
 <section><h2>One word, seen from two sides</h2>
-<p>There is an old picture of this. The Talmud says of the tablets of the Ten Commandments that their writing could be read from inside and from outside, and it gives words that become other words from the back:</p>
+<p>There is an old picture of this. The Talmud says of the tablets of the Ten Commandments that their writing could be read from inside and from outside, and it illustrates the reversal with three examples:</p>
 <table class="tab"><tr><th>From one side</th><th>From the other</th></tr><tr><td><bdi dir="rtl">נבוב</bdi> nevuv, hollow</td><td><bdi dir="rtl">בובן</bdi> buvan</td></tr><tr><td><bdi dir="rtl">בהר</bdi> behar, on the mountain</td><td><bdi dir="rtl">רהב</bdi> rahav</td></tr><tr><td><bdi dir="rtl">סרו</bdi> saru, they turned away</td><td><bdi dir="rtl">ורס</bdi> veras</td></tr></table>
-<p class="soft">Babylonian Talmud, Shabbat 104a. We have read it in extracts only. Another reading says that the words could be read the right way round from both sides.</p>
+<p class="soft"><a href="https://learn.yctorah.org/talmud/shabbat/104/">Babylonian Talmud, Shabbat 104a</a>. We have read it in extracts only.</p>
 <p>The same passage says that the closed letters, <bdi dir="rtl">ם</bdi> and <bdi dir="rtl">ס</bdi>, stood by a miracle. Cut a closed letter right through stone, and nothing holds the piece in its middle. The garden’s centre is the other way round. Nothing stands there, and that is what makes it <a href="the-breathing-room.html">home</a>.</p>
 <p class="soft">The garden borrows a picture here. It does not say that the Talmud speaks of addresses or of a way home.</p></section>
 
 <section><h2>How sure are we?</h2><ul>
-<li><strong>Folding, and the way home in the mirror:</strong> well-known mathematics. Words in which a letter cancels itself form what is called a universal Coxeter group, and each letter in it is a mirror.</li>
+<li><strong>Folding, and the way home in the mirror:</strong> well-known mathematics. With all doors open and only the rule that equal neighbours cancel, the words under joining and folding form a universal Coxeter group. Each letter acts as a reflection. The garden also closes D at home.</li>
 <li><strong>One side opens as the other closes:</strong> known at its heart. It is close to the “baker’s map”, which stretches one side of a square and squeezes the other. For the garden we have a short written argument, and exact tests on 5,000 random words.</li>
 <li><strong>Less than a third:</strong> a written argument, and exact tests on all 363 addresses of up to five letters.</li>
 <li>None of this page is machine-checked, and no human mathematician has reviewed it.</li>
 <li>Nothing here shows that it helps people or AIs to remember. In our first small test, an AI that could step back hardly ever did.</li></ul></section>
 
+<p><a class="btn" href="proof-map.html#way-home">Explore the seven proof cards</a></p>
 <section><h2>Who found what</h2><p>The gardener gave the mirror, the turned letters and the address of the way home. ChatGPT gave the first example, a journey with its place, its way home and its reverse. Claude found the two geometries, and built this page.</p><div class="row" style="margin-top:16px"><a class="btn" href="walk.html">Walk the letters</a><a class="btn" href="the-breathing-room.html">The Breathing Room</a></div></section></main>
 <footer id="foot">The Ramification Garden<br>Everything keeps a road home.</footer>
 <script>
