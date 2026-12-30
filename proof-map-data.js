@@ -455,5 +455,40 @@ window.PROOF_NODES=[
       "formula": "2Kᵈ⁺¹ ≤ distance < 2Kᵈ",
       "proof": "Remove the d common letters, dividing distance by Kᵈ. Two different next corners separate by at least 2(1 − 2K) ≥ 2K on a differing axis. If one word ends, a single remaining letter has norm 1 − K. For two or more, the first two corners differ on some axis, so the alternating signs reinforce there. Even after the tail, the norm is at least 1 − 2K² ≥ 2K. Finite points lie strictly inside the cube, giving the strict upper bound. These bands do not overlap. Use K < 1/3 for endless roads. Exact checks covered all 363 nonempty Garden addresses through five letters plus the root, on both sides at 33/100 and 1/3."
     }
+  },
+  {
+    "id": "body-and-breath",
+    "address": "בדבגאג",
+    "title": "The body and the breath",
+    "formulas": [
+      "golem.inside",
+      "golem.between",
+      "golem.exact",
+      "golem.living",
+      "golem.finished",
+      "golem.share",
+      "golem.twentytwo"
+    ],
+    "requires": [
+      "breathing-room"
+    ],
+    "note": "Lean, for the open corner model: how near and how far two roads can be that part after m letters, and the ratio K that keeps those distances most clearly apart, for roads that may still grow and for roads that have stopped. Two or more directions, with any one door closed at home."
+  },
+  {
+    "id": "home-between",
+    "address": "בדבגאגא",
+    "title": "HOME",
+    "formulas": [
+      "home.white",
+      "home.eight",
+      "home.onespace",
+      "home.crossing",
+      "home.arrives"
+    ],
+    "requires": [
+      "body-and-breath",
+      "breathing-room"
+    ],
+    "note": "Lean: a road that turns straight back once stops 1 − 2K before HOME, and HOME is exactly in the middle of the space between the rooms. That road uses the hidden letter, so it is not a lawful road of the garden. The crossing of all the spaces is a short argument by hand."
   }
 ];

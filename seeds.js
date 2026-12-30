@@ -2568,6 +2568,150 @@ window.GARDEN={
     }
    ],
    "founding": false
+  },
+  {
+   "id": "body-and-breath",
+   "parent": "breathing-room",
+   "branch": "Geometry",
+   "icon": "▦",
+   "title": "The body and the breath",
+   "tagline": "Rooms inside rooms, and how much space to leave between them.",
+   "status": "Checked in Lean. ChatGPT has not reviewed it yet. No human mathematician has reviewed it.",
+   "body": "Between golem and man is only a breath, said the gardener. If the breath is the space between, then the golem is the body: rooms inside rooms. Every room holds smaller rooms, each K times as wide, and no step turns straight back. If the rooms are too wide, distance no longer tells where two roads parted. If they are narrow, the deepest spaces shrink too fast. In between is one best K, and it is proven here from the walking rule up. That the rooms are a body, and the space between them a breath, is a reading and not part of the proof. Distance is measured in the direction in which two places are farthest apart.",
+   "question": "What is the best breath when distance is measured in a straight line instead?",
+   "try": [
+    "the-formulas-of-the-breath.html#body",
+    "Watch the rooms breathe"
+   ],
+   "formulas": [
+    {
+     "id": "golem.inside",
+     "name": "Inside one room",
+     "formula": "distance ≤ 2·Kᵐ   (0 < K < 1)",
+     "plain": "Two endless roads that share their first m letters stay in one room, however far they go.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "Claude, TheBodyAndTheBreath.lean: in_one_room",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/formulas-of-the-breath"
+    },
+    {
+     "id": "golem.between",
+     "name": "Between two rooms",
+     "formula": "distance ≥ 2·Kᵐ·(1 − 2K)   (0 < K < 1)",
+     "plain": "Two endless roads that part after m letters keep at least this much between them. Above K = 1/2 the bound is below 0 and says nothing.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "Claude, TheBodyAndTheBreath.lean: apart",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/formulas-of-the-breath"
+    },
+    {
+     "id": "golem.exact",
+     "name": "Both limits are reached",
+     "formula": "farthest = 2·Kᵐ,   nearest = |2·Kᵐ·(1 − 2K)|   (D ≥ 2)",
+     "plain": "For every m there are lawful roads exactly that far apart, and others exactly that near. This stays true with any one door closed at home.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "Claude, TheBodyAndTheBreath.lean: farthest, nearest",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/formulas-of-the-breath"
+    },
+    {
+     "id": "golem.living",
+     "name": "The breath of the living road",
+     "formula": "K = (n − 1)/(3n)   (n ≥ 2, D ≥ 2)",
+     "plain": "Look at roads that may still grow, to n letters. Between one kind of distance and the next there is a space, and the narrowest of these is as wide as it can be at this K. Every other K between 0 and 1 leaves a narrower one.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "Claude, TheBodyAndTheBreath.lean: the_living_road, from the gardener's question",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/formulas-of-the-breath"
+    },
+    {
+     "id": "golem.finished",
+     "name": "The breath of the finished road",
+     "formula": "K = 1/3,   every space ≥ 4/3ⁿ   (n ≥ 2, D ≥ 2)",
+     "plain": "For roads that stop at n letters, 1/3 is best. Every other K up to 1/2 leaves a narrower space somewhere.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "Claude, TheBodyAndTheBreath.lean: the_finished_road",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/formulas-of-the-breath"
+    },
+    {
+     "id": "golem.share",
+     "name": "One share kept open",
+     "formula": "1/3 − (n − 1)/(3n) = 1/n · 1/3",
+     "plain": "The living road breathes a little smaller than the finished one. The difference is one letter's share, kept open for what is not written yet.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "Claude, TheBodyAndTheBreath.lean: kept_open",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/formulas-of-the-breath"
+    },
+    {
+     "id": "golem.twentytwo",
+     "name": "Twenty-two letters",
+     "formula": "(22 − 1)/(3·22) = 7/22,   1 − 2·7/22 = 8/22",
+     "plain": "For 22 letters each room takes 7 parts, and two rooms leave 8 between them, a little wider than either.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "Claude, TheBodyAndTheBreath.lean: twenty_two",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/formulas-of-the-breath"
+    }
+   ],
+   "founding": false
+  },
+  {
+   "id": "home-between",
+   "parent": "body-and-breath",
+   "branch": "Geometry",
+   "icon": "⌂",
+   "title": "HOME",
+   "tagline": "The room between the rooms is where HOME lives.",
+   "status": "Checked in Lean, except the crossing, which can be checked by hand. ChatGPT has not reviewed it yet. No human mathematician has reviewed it.",
+   "body": "A road that turns straight back once, and then keeps on, points straight at HOME. The gardener saw it walk. It uses the hidden letter once, so it is not a lawful road of the garden. It stops at the corner of its room that faces HOME. The distance that is left has the same formula as the space between two rooms, and here is why: the two are one space. The rooms between cross, and HOME lies right in the middle of the crossing. That HOME lives there is a reading. Where the middle is, is proven.",
+   "question": "What does HOME look like when the rooms do not all breathe alike?",
+   "try": [
+    "the-formulas-of-the-breath.html#home",
+    "See the three white roads"
+   ],
+   "formulas": [
+    {
+     "id": "home.white",
+     "name": "The white road",
+     "formula": "end = (1 − 2K)·a   (0 < K < 1)",
+     "plain": "A road takes a door a, turns straight back at its second step, and then keeps on. It ends on the straight line between that door's corner and HOME, 1 − 2K from HOME when the wall is 1 away and K is at most 1/2.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "Claude, TheBodyAndTheBreath.lean: white_road, white_turns, after the gardener saw the road walk home",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/formulas-of-the-breath"
+    },
+    {
+     "id": "home.eight",
+     "name": "The same eight",
+     "formula": "K = 7/22:   space between = 8/22 = last stretch home",
+     "plain": "At the breath of 22 letters, two rooms leave 8 parts of 22 between them, and the white road stops 8 parts of 22 before HOME. One is measured across the whole width, the other from the wall to HOME.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "Claude, TheBodyAndTheBreath.lean: the_same_eight, from the gardener's question",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/formulas-of-the-breath"
+    },
+    {
+     "id": "home.onespace",
+     "name": "One space",
+     "formula": "x + x′ = 0,   |x − x′| = 2·(1 − 2K)   (0 < K ≤ 1/2)",
+     "plain": "Look along any one direction. The white roads of two opposite doors end at x and x′, and HOME is exactly in the middle between them. So the room between is made of two last stretches home, one from each side.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "Claude, TheBodyAndTheBreath.lean: one_space, from the gardener's wish",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/formulas-of-the-breath"
+    },
+    {
+     "id": "home.crossing",
+     "name": "Where the rooms between cross",
+     "formula": "all D spaces |x(k)| < 1 − 2K meet in one cube around HOME",
+     "plain": "In D directions there are D spaces between, one for each. They all cross in one place, a cube of half-width 1 − 2K with HOME in the middle. It lies inside the Breathing Room, because 1 − 2K is less than 1 − 2K². For 0 < K < 1/2.",
+     "evidence": "elementary",
+     "source": "Claude; not in Lean",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/formulas-of-the-breath"
+    },
+    {
+     "id": "home.arrives",
+     "name": "When the rooms touch",
+     "formula": "K = 1/2:   end = 0",
+     "plain": "There is no space left between the rooms, and the white road arrives at HOME. No lawful endless road does.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "Claude, TheBodyAndTheBreath.lean: white_road_home; the last sentence: TheBreathingRoom.lean, empty_room",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/formulas-of-the-breath"
+    }
+   ],
+   "founding": false
   }
  ]
 };

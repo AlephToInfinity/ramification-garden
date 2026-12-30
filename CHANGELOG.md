@@ -1,3 +1,10 @@
+## 29 December 2026, two new places in the Garden of Proofs
+
+- "The body and the breath" at בדבגאג, beside the breath from 0 to π, and "HOME" at בדבגאגא, one door further in. The gardener asked for them. The map now has 34 places, 93 formulas and 41 reading links. No earlier address changed.
+- Two new seeds with the same names hold their twelve statements (46 seeds, 209 formulas). Eleven are checked in Lean. The crossing of the spaces is marked "elementary" and is not in Lean.
+- Places inside The Breathing Room lie very close together, so the map shows them in a closer view of their own.
+- The gardener chose to put them live before ChatGPT's review, which will follow.
+
 ## 29 December 2026, HOME
 
 - HOME has its own part on `the-formulas-of-the-breath.html`, with a drawing: the room between the rooms is where HOME lives. The gardener asked for it. The two cards about the way home moved there, and a third, "One space", is new.
