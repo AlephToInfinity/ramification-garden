@@ -1,0 +1,9 @@
+three in a ring against two (2,000 random groups of each)
+  listening two doors one traveller visits {2: 0.741, 6: 0.259} | no loop up to 60: 0
+  listening three doors one traveller visits {2: 0.912, 6: 0.087} | no loop up to 60: 0
+  together two doors one traveller visits {2: 0.489, 4: 0.4, 6: 0.112} | no loop up to 60: 0
+  together three doors one traveller visits {6: 1.0} | no loop up to 60: 0
+  room two doors one traveller visits {4: 0.237, 6: 0.762} | no loop up to 60: 0
+  room three doors one traveller visits {6: 1.0} | no loop up to 60: 0
+
+B's tosses read out of A's shape alone (all but the last): 2352 of 2352 | loop of A up to 60: {None: 2352} | doors of A {6: 2352}

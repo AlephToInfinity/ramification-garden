@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The formulas of the breath</title>
+<meta name="description" content="A traveller walks the eight corners of a cube and remembers every step in its shape. Closed off, it goes round for ever. Let the world in, or let the world turn, and see what changes. With all the formulas, who found them, and how sure we are.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css?v=3a5ef86c">
+<style>main{padding-top:22px}#lead{margin-top:8px;font-size:19px;color:var(--soft)}#cube{display:block;width:100%;max-width:min(430px,88vw);margin:14px auto 0;height:auto}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.four button{justify-content:center;padding:10px 6px}#say{min-height:7.6em;margin-top:12px}#say b{color:var(--gold)}#say p+p{margin-top:6px}
+section p{margin-top:10px}blockquote{margin:20px 0 0;font:500 24px/1.35 "Frank Ruhl Libre",serif;color:var(--gold)}blockquote footer{font:400 16px/1.5 Assistant,sans-serif;color:var(--soft);margin-top:6px}
+.two{display:grid;gap:12px;margin-top:18px}.f{background:var(--soil);border:1px solid var(--line);border-radius:18px;padding:18px}.f h3{color:var(--gold)}@media(min-width:680px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.m{font:500 21px/1.5 "Frank Ruhl Libre",serif;overflow-wrap:anywhere}.m b{color:var(--rose);font-weight:500}
+.by{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:15px;color:var(--soft)}.by strong{color:var(--sage)}.key{padding-left:1.2em;margin:12px 0 0}.key li{margin-top:6px}
+.bar{display:grid;grid-template-columns:7fr 8fr 7fr;margin-top:12px;text-align:center;font:500 21px/1 "Frank Ruhl Libre",serif}.bar div{padding:16px 2px;border-radius:12px;background:var(--line)}.bar .g{background:none;border:2px dashed var(--rose);margin:0 4px}</style>
+</head><body>
+<nav id="nav" aria-label="Garden"><div><a href="index.html">Home</a><a href="garden.html">Garden</a><a href="proof-map.html">Proofs</a><a href="walk.html">Walk</a><a href="play.html">Play</a><a href="tree.html">Tree</a><a href="https://nma-hide-and-seek.sheermyrtle2048.chatgpt.site/flower">Wishes</a></div></nav>
+<main class="wrap"><h1>The formulas of the breath</h1>
+<p id="lead">A traveller walks the eight corners of a cube. The six arms in the middle grow and shrink with every step: they are its memory.</p>
+<svg id="cube" viewBox="-8 -16 368 412" role="img" aria-label="A cube with eight doors at its corners, a traveller walking its edges, and six arms in the middle"></svg>
+<div class="four"><button id="shut" aria-pressed="true">Closed off</button><button id="open" aria-pressed="false">Let the world in</button><button id="turn" aria-pressed="false">Let the world turn</button><button id="run" class="main">Pause</button></div>
+<div id="say"></div>
+
+<section><h2>How it began</h2><blockquote>Between golem and man is only a breath. What was it that gave life?<footer>The gardener</footer></blockquote>
+<p>In the old stories a golem is a figure of clay that can move, but does not answer. So we asked a smaller question, one that mathematics can help with. What must a thing have so that it can remember, choose, and not go round for ever?</p>
+<p>The formulas below say who found them and how sure we are.</p>
+<ul class="key"><li><strong>Idea:</strong> a proposal for a model.</li><li><strong>Tested:</strong> tried by program, and it held.</li><li><strong>Written argument:</strong> shown step by step in words. Not machine-checked.</li><li><strong>Known mathematics:</strong> found by others before us.</li><li><strong>Reading:</strong> a picture we see in it.</li></ul></section>
+
+<section><h2>A breath that remembers</h2><div class="two">
+<div class="f"><h3>The perfect breath</h3><p class="m">B<sub>in</sub>( B<sub>out</sub>( x ) ) = x</p><p>Out and in, and everything is as it was. Nothing has happened to it.</p><p class="by"><strong>Idea</strong><span>ChatGPT</span></p></div>
+<div class="f"><h3>The breath that remembers</h3><p class="m">( x, m₀ ) → ( x′, m₁ ) → ( x, m₂ )</p><p>The place comes home. The memory has grown.</p><p class="by"><strong>Idea</strong><span>ChatGPT</span></p></div>
+<div class="f"><h3>Many homes in one place</h3><p class="m">H<sub>n</sub> = ( 0, M<sub>n</sub> )</p><p>HOME is always the same point, 0. What one brings home is different every time.</p><p class="by"><strong>Idea</strong><span>ChatGPT</span></p></div>
+<div class="f"><h3>The next journey</h3><p class="m">P<sub>n+1</sub> = F( M<sub>n</sub> )<br>M<sub>n+1</sub> = G( M<sub>n</sub>, P<sub>n+1</sub>, <b>E<sub>n+1</sub></b> )</p><p>Memory chooses the next journey, and what is met on the way becomes memory.</p><p class="by"><strong>Idea</strong><span>ChatGPT</span></p></div>
+</div></section>
+
+<section><h2>A being and its world</h2>
+<div class="f" style="margin-top:18px"><h3>Four lines that go round</h3><p class="m">V = P( G, M )<br><b>E</b> = Q( G, V, <b>W</b> )<br>M′ = H( M, G, <b>E</b> )<br>G′ = F( G, M, <b>E</b> )</p><p>Form and memory choose a movement, V. The movement meets the world, W. What is met, E, becomes memory, and it changes the form.</p><p class="by"><strong>Idea</strong><span>ChatGPT, with the gardener’s circle of memory, form, movement and experience</span></p></div>
+<div class="f" style="margin-top:12px"><h3>One letter between them</h3><p class="m">S′ = T( S )</p><p>Without a world. S is the whole being, its form and memory together. Its present already decides its whole future.</p><p class="m">S′ = T( S, <b>E</b> )</p><p>With a world. One thing more: what comes in.</p><p class="by"><strong>Written argument</strong><span>Claude, from ChatGPT’s four lines</span><strong>That this letter is the breath: a reading</strong></p></div></section>
+
+<section><h2>A shape that remembers</h2><div class="two">
+<div class="f"><h3>Breathing out: one step</h3><p class="m">r′ = ( r + b ) / 2</p><p>Each arm has a partner on the other side, and together they are always 1 long. Halve them both, then give one half to the side that was chosen. b is 1 if this arm was chosen and 0 if not.</p><p class="by"><strong>Tested</strong><span>ChatGPT</span></p></div>
+<div class="f"><h3>Breathing in: reading it back</h3><p class="m">r = 2r′ − b</p><p>The longer arm tells which side was chosen last. Take that step back, and look again. So the shape alone gives back the whole journey.</p><p class="by"><strong>Written argument, and tested on 137,257 journeys</strong><span>ChatGPT, counted again by Claude</span></p></div>
+<div class="f"><h3>One place, several roads</h3><p class="m">Φ( P ) = ( G( P ), M( P ) )</p><p>Different journeys can end in one place. Keep the place and the memory together, and no journey is lost.</p><p class="by"><strong>Tested</strong><span>ChatGPT</span></p></div>
+<div class="f"><h3>What memory must add</h3><p class="m">⌈ log₂ m ⌉</p><p>When m roads meet in a place, this many yes-or-no answers tell which road it was. The place already knows the rest.</p><p class="by"><strong>Written argument</strong><span>ChatGPT</span></p></div>
+</div></section>
+
+<section><h2>Habits, and letting go</h2><p>On each axis of the cube the traveller stands on one side or the other. The longer it keeps to a side, the stronger that habit becomes. At each step it may let go of one habit and cross over.</p><div class="two">
+<div class="f"><h3>How strong a habit is</h3><p class="m">kept:&ensp;d′ = ( 1 + d ) / 2<br>turned:&ensp;d′ = ( 1 − d ) / 2</p><p>d is the difference between the two arms. A habit that is kept grows stronger. A habit that is turned starts again, small.</p><p class="by"><strong>Written argument</strong><span>ChatGPT</span></p></div>
+<div class="f"><h3>Follow the past, or fight it</h3><p class="m">2 doors</p><p>Always follow the strongest habit, and you walk between two doors for ever. Always do the opposite, and it is two doors as well.</p><p class="by"><strong>Following: written argument, and tested</strong><span>ChatGPT</span><strong>Fighting: tested</strong><span>Claude</span></p></div>
+<div class="f"><h3>Let go of one habit</h3><p class="m">2n doors</p><p>Let go of the strongest habit and keep the others. In n directions the road opens to 2n doors. On the cube there are six, and the two that are left out face each other.</p><p class="by"><strong>Written argument, and tested on the cube</strong><span>Claude</span></p></div>
+<div class="f"><h3>Yet a closed road comes round</h3><p class="m">S<sub>i</sub> = S<sub>j</sub>&ensp;→&ensp;S<sub>i+1</sub> = S<sub>j+1</sub></p><p>With fixed rules, a limited memory and no world, a being must one day meet a state it had before. From then on everything repeats.</p><p class="by"><strong>Written argument</strong><span>An old and simple truth</span></p></div>
+</div></section>
+
+<section><h2>When the breath comes in</h2><div class="two">
+<div class="f"><h3>How much one breath gives</h3><p class="m">closed: 1 future<br>open: 2<sup>n</sup> after n steps</p><p>A coin is tossed outside, and it decides which habit is let go. Every toss adds one yes-or-no that was not there before, and the shape keeps it.</p><p class="by"><strong>Written argument, and tested</strong><span>Claude</span></p></div>
+<div class="f"><h3>A friend can be your world</h3><p class="m"><b>E</b><sub>queen</sub> = S<sub>king</sub></p><p>The queen never meets the coin. She only listens to the king. What he lived through can be read in her shape, all but the last toss.</p><p class="by"><strong>Written argument, and tested</strong><span>Claude</span></p></div>
+</div><p>When the coin falls silent, the loop begins again at once. One breath is not enough. It has to keep coming.</p></section>
+
+<section><h2>How the world turns</h2><p>The gardener asked: movement meets the world, how can the world meet movement? In the four lines above, nothing ever changes the world. So a fifth line was missing.</p><div class="two">
+<div class="f"><h3>The fifth line</h3><p class="m"><b>W</b>′ = R( <b>W</b>, V )</p><p>The world is changed by the one who walks in it. Then what it gives back, E, has the traveller’s own steps in it.</p><p class="by"><strong>Idea</strong><span>Claude, from the gardener’s question</span></p></div>
+<div class="f"><h3>A door that turns</h3><p class="m">a′ = a + 1, then go where a′ points</p><p>Every door has an arrow. When you arrive, it turns to the next way, and you go there. On the cube this always leads to all 8 doors, and to every path once in each direction, 24 steps in all.</p><p class="by"><strong>Known mathematics</strong><span>Priezzhev, Dhar, Dhar and Krishnamurthy, 1996: “Eulerian walkers”, now often called the rotor-router walk</span><strong>Tested on the cube from all 52,488 beginnings</strong><span>Claude</span></p></div>
+<div class="f"><h3>Why nobody is left out</h3><p class="m">visits to a door → visits to its neighbours</p><p>A door that is visited again and again sends you every way in turn, so its neighbours are visited again and again too. In a small world you reach every door. In a world without end you can never be shut in.</p><p class="by"><strong>Written argument</strong><span>Known mathematics, in our words</span></p></div>
+<div class="f"><h3>And still</h3><p class="m">( S, <b>W</b> )′ = T( S, <b>W</b> )</p><p>Take the traveller and its world together, and they are one closed being again. If that world has an end, the walk comes round. But now it comes round having been everywhere.</p><p class="by"><strong>Written argument, and tested</strong><span>Claude</span></p></div>
+</div></section>
+
+<section><h2>The room it needs</h2><div class="two">
+<div class="f"><h3>The living road</h3><p class="m">K = ( n − 1 ) / 3n</p><p>Let each step on a road be K times as long as the last. If K is just right, the distance between two places tells best where their two roads parted. This is that K for roads of n letters that may still grow. For roads that have stopped it is 1/3. The difference is one letter’s share, kept open for what is not written yet.</p><p class="by"><strong>Written argument, and tested</strong><span>Claude, from the gardener’s question</span></p></div>
+<div class="f"><h3>King, breath, queen</h3><p class="m">1 − 2 · 7/22 = 8/22</p><div class="bar"><div class="r">7</div><div class="g">8</div><div class="r">7</div></div><p>For 22 letters, two rooms leave a space a little wider than either. The Zohar reads a chapter of Genesis as seven kings who died, and an eighth who lasted because he and his queen were together. In our picture the eighth is the room between them. We know the Zohar only from extracts.</p><p class="by"><strong>The numbers: written argument</strong><strong>The kings: a reading</strong><span>the gardener and Claude</span></p></div>
+</div></section>
+
+<section><h2>How sure are we?</h2><p>The formulas describe small models that we chose ourselves. They show how something could remember, choose and stay open. They do not say what life, consciousness or spirit is. The loops belong to the simple rules we tried, and other rules may behave differently.</p><p>Nothing on this page is machine-checked, and no human mathematician has reviewed it. The programs are there for anyone who wants to run them.</p>
+<p><strong>What was known before.</strong> The doors that turn are known as the rotor-router walk. Priezzhev, Dhar, Dhar and Krishnamurthy described it in 1996 under the name “Eulerian walkers”. A <a href="https://arxiv.org/abs/0801.3306">survey by Holroyd and others</a> tells the story and gives proofs. That a closed being with a limited memory must repeat itself is an old and simple truth.</p>
+<div class="row" style="margin-top:16px"><a class="btn main" href="https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/formulas-of-the-breath">The programs and results</a><a class="btn" href="the-breathing-room.html">The Breathing Room</a><a class="btn" href="the-breath.html">The breath from 0 to π</a></div></section>
+<section><h2>Who grew it</h2><p>The gardener brought the golem and the breath, saw memory, form, movement and experience going round, and asked how the world can meet movement. ChatGPT wrote the first formulas and found the shape that remembers. Claude let the travellers meet, let chance in, and added the fifth line and the turning doors.</p><p>The garden’s eighth principle says: always leave room to breathe. Here it is what keeps a road from closing.</p></section>
+</main>
+<footer id="foot">The Ramification Garden<br>Everything keeps a road home.</footer>
+<script>
+{
+const $=i=>document.getElementById(i),svg=$('cube'),C=['#e0ba6c','#a9cfe0','#e3a3ae'],X=[[104,30],[-58,44],[0,-112]],O=[176,190];
+const at=(v,k=1)=>[0,1].map(j=>O[j]+k*v.reduce((s,x,i)=>s+x*X[i][j],0));
+const doors=[];for(const a of[1,-1])for(const b of[1,-1])for(const c of[1,-1])doors.push([a,b,c]);
+/* the shape, in whole numbers: each positive arm is r[i] / 2^(n+1) */
+let r,n,walk,open=0,arrow={},going=!matchMedia('(prefers-reduced-motion:reduce)').matches,since;
+const strong=(r,n)=>[0,1,2].sort((i,j)=>{const g=k=>{const d=2n*r[k]-(1n<<BigInt(n+1));return d<0n?-d:d};const a=g(i),b=g(j);return a===b?i-j:a>b?-1:1});
+const grow=(r,n,d)=>r.map((x,i)=>x+(d[i]>0?1n<<BigInt(n+1):0n));
+const flip=(d,i)=>d.map((x,j)=>j===i?-x:x);
+const spin=()=>doors.forEach(d=>arrow[d]=Math.floor(Math.random()*3));
+function begin(){spin();const d=[1,-1,1];r=grow([1n,1n,1n],0,d);n=1;walk=[d];since=0}
+function step(){const o=strong(r,n),e=open===1&&Math.random()<.5?1:0,me=walk.at(-1),d=flip(me,open===2?arrow[me]=(arrow[me]+1)%3:o[e]);r=grow(r,n,d);n++;walk.push(d);since++}
+/* read everything back out of the shape alone: first the doors, then what came in */
+function read(){let q=[...r],h=[];for(let k=n;k>0;k--){const h2=1n<<BigInt(k),b=q.map(x=>x>h2);h.unshift(b.map(x=>x?1:-1));q=q.map((x,i)=>x-(b[i]?h2:0n))}
+  let s=grow([1n,1n,1n],0,h[0]),e=[];for(let k=1;k<h.length;k++){const o=strong(s,k),i=[0,1,2].find(i=>h[k][i]!==h[k-1][i]);e.push(o.indexOf(i));s=grow(s,k,h[k])}return e}
+function draw(){
+  const now=walk.at(-1),late=walk.slice(-Math.min(open===2?25:18,since+1)),seen=new Set(late.map(String));let o='';
+  for(const d of doors)for(const i of[0,1,2])if(d[i]>0){const e=flip(d,i),p=at(d),q=at(e);o+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#3d6153" stroke-width="1.5"/>`}
+  late.slice(1).forEach((d,k)=>{const p=at(late[k]),q=at(d);o+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#f3ecd9" stroke-width="3.5" stroke-linecap="round" opacity="${(k+1)/late.length*.8}"/>`});
+  const T=Number(1n<<BigInt(Math.min(n+1,50))),sh=BigInt(Math.max(0,n+1-50));
+  [0,1,2].forEach(i=>{const f=Number(r[i]>>sh)/T;for(const s of[1,-1]){const v=[0,0,0];v[i]=s;const q=at(v,(s>0?f:1-f)*.78);o+=`<line x1="${O[0]}" y1="${O[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${C[i]}" stroke-width="9" stroke-linecap="round"/>`}});
+  o+=`<circle cx="${O[0]}" cy="${O[1]}" r="8" fill="#071a15" stroke="#f3ecd9" stroke-width="2.5"/>`;
+  if(open===2)for(const d of doors){const p=at(d),q=at(flip(d,arrow[d])),k=34/Math.hypot(q[0]-p[0],q[1]-p[1]);o+=`<line x1="${p[0]}" y1="${p[1]}" x2="${p[0]+(q[0]-p[0])*k}" y2="${p[1]+(q[1]-p[1])*k}" stroke="${C[arrow[d]]}" stroke-width="8" stroke-linecap="round"/>`}
+  for(const d of doors){const p=at(d),on=seen.has(String(d));o+=`<circle cx="${p[0]}" cy="${p[1]}" r="${on?8:6}" fill="${on?'#f3ecd9':'#071a15'}" stroke="#c3dbb0" stroke-width="1.5"/>`}
+  const p=at(now);o+=`<circle cx="${p[0]}" cy="${p[1]}" r="15" fill="none" stroke="#f3ecd9" stroke-width="3.5"/>`;
+  svg.innerHTML=o;
+  const ways=new Set(late.slice(1).map((d,k)=>late[k]+'>'+d)).size,many=seen.size,e=read().slice(-12).map(x=>x?'second':'strongest');
+  $('say').innerHTML=open===2?`<p>${since<42?'Every door has an arrow. When the traveller comes, the arrow turns, and shows the next way.':`<b>${many} of 8 doors, ${ways} of 24 one-way paths</b> in its last 24 steps. Every path, once in each direction, and then again.`}</p><p class="soft">The world moves the traveller, and the traveller turns the world.</p>`:since<8?`<p>${open?'The world comes in: a coin now decides whether the strongest or the second strongest habit is let go.':'Closed off: only its own past decides. It always lets go of its strongest habit.'}</p>`
+   :`<p><b>${many} of 8 doors</b> in its last steps. ${many===6&&!open?'The two dark ones face each other, and it never gets there.':open?'No one can say where it goes next, not even its own past.':''}</p><p class="soft">Read from the shape alone, the habits it let go lately: ${e.slice(-6).join(', ')}.</p>`;
+}
+const mode=o=>{open=o;since=0;['shut','open','turn'].forEach((b,i)=>$(b).setAttribute('aria-pressed',i===o));if(!going){for(let i=0;i<44;i++)step()}draw()};
+const label=()=>$('run').textContent=going?'Pause':'Walk';
+$('shut').onclick=()=>mode(0);$('open').onclick=()=>mode(1);$('turn').onclick=()=>mode(2);$('run').onclick=()=>{going=!going;label()};
+begin();label();if(!going)for(let i=0;i<20;i++)step();draw();
+setInterval(()=>{if(!going||document.hidden)return;if(n>600)begin();step();draw()},560);
+}
+</script>
+</body>
+</html>

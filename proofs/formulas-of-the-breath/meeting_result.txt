@@ -1,0 +1,33 @@
+2394 meetings of two
+
+alone | all histories read back: True | shapes stay different: True
+  length of the shared loop [(6, 2394)]
+  doors each visits [((6, 6), 2394)]
+  doors the two visit together [(6, 562), (8, 1832)]
+  always/never/sometimes in one door Counter({'never': 1818, 'sometimes': 540, 'always': 36})
+
+listening | all histories read back: True | shapes stay different: True
+  length of the shared loop [(2, 1764), (6, 630)]
+  doors each visits [((2, 2), 1764), ((6, 6), 630)]
+  doors the two visit together [(3, 888), (4, 876), (6, 120), (8, 510)]
+  always/never/sometimes in one door Counter({'never': 1916, 'sometimes': 442, 'always': 36})
+
+together | all histories read back: True | shapes stay different: True
+  length of the shared loop [(2, 1224), (4, 918), (6, 252)]
+  doors each visits [((2, 2), 1224), ((4, 4), 918), ((6, 6), 252)]
+  doors the two visit together [(4, 1224), (6, 252), (8, 918)]
+  always/never/sometimes in one door Counter({'never': 2142, 'always': 252})
+
+room | all histories read back: True | shapes stay different: True
+  length of the shared loop [(4, 558), (6, 1836)]
+  doors each visits [((6, 6), 1836), ((4, 4), 558)]
+  doors the two visit together [(6, 342), (8, 2052)]
+  always/never/sometimes in one door Counter({'never': 1818, 'sometimes': 540, 'always': 36})
+
+the three roads of Experiment 001, in a ring
+  alone {'p': 6, 'own': (6, 6, 6), 'all': 8, 'same': 0.0, 'good': True, 'apart': True} [6, 6, 6]
+  listening {'p': 6, 'own': (6, 6, 6), 'all': 8, 'same': 0.0, 'good': True, 'apart': True} [6, 6, 6]
+  together {'p': 18, 'own': (6, 6, 6), 'all': 6, 'same': 0.0, 'good': True, 'apart': True} [2, 4, 4]
+  room {'p': 6, 'own': (6, 6, 6), 'all': 8, 'same': 0.0, 'good': True, 'apart': True} [6, 4, 4]
+
+coin: every toss read back out of the final shape: 343 of 343 | loop up to 60: {None: 343} | doors {8: 343}

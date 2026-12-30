@@ -1,0 +1,18 @@
+0 1 fixed 1 free 1 counts 1 read back 1
+1 7 fixed 7 free 1 counts 7 read back 7
+2 49 fixed 49 free 3 counts 19 read back 49
+3 343 fixed 343 free 13 counts 53 read back 343
+4 2401 fixed 2401 free 71 counts 93 read back 2401
+5 16807 fixed 16807 free 441 counts 178 read back 16807
+6 117649 fixed 117649 free 2923 counts 263 read back 117649
+total read back 137257
+threshold: no way on at depth 6: 45619
+A codes (11, 4, 5) arms (23, 9, 11) /32
+B codes (4, 11, 5) arms (9, 23, 11) /32
+C codes (4, 4, 5) arms (9, 9, 11) /32
+follow the strongest Counter({(2, 2, True): 2800})
+do the opposite Counter({(2, 2, True): 2800})
+let go of the strongest habit Counter({(6, 6, True): 2800})
+go where you were longest ago Counter({(8, 8, True): 2800})
+returns to the door before 20895 of 20895
+let go road ['--+', '-++', '-+-', '++-', '+--', '+-+', '--+', '-++']

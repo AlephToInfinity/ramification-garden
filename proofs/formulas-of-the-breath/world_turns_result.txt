@@ -1,0 +1,4 @@
+all 52488 beginnings on the cube. (length of the loop, doors in it, different one-way paths in it): {(24, 8, 24): 52488} | longest time to settle: 17
+endless grid, mixed arrows 0 : (steps, different places so far) [(100, 44), (1000, 338), (10000, 1792), (100000, 10679), (1000000, 56532)]
+endless grid, mixed arrows 1 : (steps, different places so far) [(100, 53), (1000, 304), (10000, 1873), (100000, 9932), (1000000, 55413)]
+endless grid, mixed arrows 2 : (steps, different places so far) [(100, 40), (1000, 373), (10000, 2178), (100000, 10841), (1000000, 55047)]

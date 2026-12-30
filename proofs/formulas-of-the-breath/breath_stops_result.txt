@@ -1,0 +1,11 @@
+steps after the last toss until the loop of six begins: {0: 343}
+{'the two doors never visited face each other': 343} | whole history still read back: 343 of 343
+4 letters: room 1/4  space between 1/2  room | parts of 4 : 1 2 1
+7 letters: room 2/7  space between 3/7  room | parts of 7 : 2 3 2
+10 letters: room 3/10  space between 2/5  room | parts of 10 : 3 4 3
+13 letters: room 4/13  space between 5/13  room | parts of 13 : 4 5 4
+16 letters: room 5/16  space between 3/8  room | parts of 16 : 5 6 5
+19 letters: room 6/19  space between 7/19  room | parts of 19 : 6 7 6
+22 letters: room 7/22  space between 4/11  room | parts of 22 : 7 8 7
+25 letters: room 8/25  space between 9/25  room | parts of 25 : 8 9 8
+finished road minus growing road, 22 letters: 1/66 which is this share of a finished room: 1/22

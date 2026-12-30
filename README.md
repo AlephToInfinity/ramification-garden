@@ -19,6 +19,7 @@ The [finite proofs](proofs/only-home/README.md) cover centres of legal four-lett
 | `proof-map.html` | 32 nested records, 81 seed formulas, seven Way Home cards and 38 curated reading links; exact lawful addresses |
 | `the-breathing-room.html` | A cube to turn and breathe with, and the empty room at its centre |
 | `the-breath.html` | A wheel to fold from 0 to π and out again, with 4, 6 or 22 letters |
+| `the-formulas-of-the-breath.html` | A traveller on a cube that remembers its road: closed off, with the world let in, and in a world that turns |
 | `the-way-home.html` | A journey seen from behind, in turned letters, and the road home as one steps homeward |
 | `walk.html` | Letters walk: step into smaller circles, put the path away, and find it again from one point |
 | `play.html` | Hide and Seek, the first game, with the same 729 rounds |
@@ -35,6 +36,7 @@ The [finite proofs](proofs/only-home/README.md) cover centres of legal four-lett
 | `proofs/general-hypercube/machine-checked/` | The Lean and Rocq files for that theorem, with a script that reruns every check |
 | `proofs/breathing-room/` | The machine-checked proofs, in Lean, of what stays when the cube breathes, and of The Breathing Room |
 | `proofs/zero-to-pi/` | The breath from 0 to π: the cube in Lean, the leap in two written proofs, and what was known before |
+| `proofs/formulas-of-the-breath/` | The programs and results behind that page. Tests and written arguments only, nothing machine-checked |
 | `LICENSE`, `LICENSE-CC-BY-4.0.txt` | How you may reuse everything here. See below |
 | `tests/` | Run `node tests/test.js` |
 
