@@ -1,3 +1,8 @@
+## 29 December 2026, HOME
+
+- HOME has its own part on `the-formulas-of-the-breath.html`, with a drawing: the room between the rooms is where HOME lives. The gardener asked for it. The two cards about the way home moved there, and a third, "One space", is new.
+- `TheBodyAndTheBreath.lean` now also proves `one_space`: HOME is exactly in the middle of the room between. Its earlier statements are unchanged.
+
 ## 29 December 2026, one formula for two eights
 
 - The golem now shows three white roads, one from each open door. At a size of 1/2 all three meet at HOME.

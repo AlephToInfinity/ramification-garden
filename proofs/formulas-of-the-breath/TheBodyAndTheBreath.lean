@@ -569,6 +569,21 @@ theorem white_road_home (a : Fin D → ℝ) (ha : ∀ k, a k = 1 ∨ a k = -1) (
     (1 - (1 / 2 : ℝ)) * ∑' i, (1 / 2 : ℝ) ^ i * white a i k = 0 := by
   rw [white_road (by norm_num) (by norm_num) a ha k]; norm_num
 
+/-- **One space.** Look along any one direction. The white roads of two opposite doors end at two points.
+HOME, the point 0, is exactly in the middle between them, and the space between them is 1 - 2K of the whole width 2.
+So the space between two rooms and the two last stretches home are the same space. -/
+theorem one_space (h0 : 0 < K) (h1 : K ≤ 1 / 2) (a : Fin D → ℝ) (ha : ∀ k, a k = 1 ∨ a k = -1) (k : Fin D) :
+    ((1 - K) * ∑' i, K ^ i * white a i k) + ((1 - K) * ∑' i, K ^ i * white (-a) i k) = 0 ∧
+      |((1 - K) * ∑' i, K ^ i * white a i k) - ((1 - K) * ∑' i, K ^ i * white (-a) i k)| = (1 - 2 * K) * 2 := by
+  have hb : ∀ k, (-a) k = 1 ∨ (-a) k = -1 := fun k => by
+    rcases ha k with h | h <;> simp [h]
+  rw [white_road h0 (by linarith) a ha k, white_road h0 (by linarith) (-a) hb k, Pi.neg_apply]
+  refine ⟨by ring, ?_⟩
+  have p : 0 ≤ 1 - 2 * K := by linarith
+  rcases ha k with h | h <;> rw [h]
+  · rw [abs_of_nonneg (by linarith)]; ring
+  · rw [abs_of_nonpos (by linarith)]; ring
+
 end Golem
 
 #print axioms Golem.turned
@@ -587,3 +602,4 @@ end Golem
 #print axioms Golem.white_road
 #print axioms Golem.the_same_eight
 #print axioms Golem.white_road_home
+#print axioms Golem.one_space

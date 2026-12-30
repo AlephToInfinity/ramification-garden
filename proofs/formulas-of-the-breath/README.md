@@ -30,8 +30,9 @@ The definitions: a door has a sign, 1 or -1, in each of D directions. No door is
 | `white_road` | A road that takes the hidden letter once, turning straight back at its second step and then keeping on, ends on the straight line toward HOME, 1 - 2K from it. The wall of the cube is 1 from HOME |
 | `the_same_eight` | At 7/22, the space between two rooms and the distance left between that road and HOME are both 8/22 |
 | `white_road_home` | At K = 1/2 that road ends at HOME |
+| `one_space` | In every direction, HOME is exactly in the middle between the ends of the roads from two opposite doors, and the space between those ends is 1 - 2K of the whole width. So the room between two rooms is made of two last stretches home |
 
-That the rooms are the golem's body, and the space between them the breath, is a reading and not part of the proof.
+That the rooms are the golem's body, the space between them the breath, and that HOME lives there, is a reading and not part of the proof.
 
 ## The living road, in Lean
 
