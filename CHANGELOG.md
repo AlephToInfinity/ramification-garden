@@ -1,3 +1,7 @@
+## 29 December 2026, two clearer sentences
+
+- After ChatGPT's review, `everything-all-at-once.html` says how distance is measured in the drawing and that one door is closed at home, and that a place on the line tells the address only for K below 1/3. No result has changed.
+
 ## 29 December 2026, the border at one third
 
 - ChatGPT found why no line can keep the distances of the finished road, although its dimension is exactly 1. `TheBodyAndTheBreath.lean` now proves it as `not_on_a_line`, for K from 1/3 on and below 1/2. Its earlier statements are unchanged.
