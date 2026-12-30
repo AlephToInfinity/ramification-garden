@@ -1,3 +1,9 @@
+## 29 December 2026, another breath
+
+- A companion page, `another-breath.html`, branches from The address of the way home. A reading from the gardener's conversation with ChatGPT: the same memory, a new perspective, another breath.
+- A small written probability example distinguishes keeping original reports from revising their interpretation. It is not a machine-checked proof or a claim about life.
+- No previous seed, address, formula or proof has changed.
+
 ## 29 December 2026, almost a tree
 
 - `TheBodyAndTheBreath.lean` now also proves how close the distances between our roads come to those in a tree: the factor is (1 - 2K)/(1 - K), and it is better than for any distance only when K is below 1/3. Its earlier statements are unchanged.

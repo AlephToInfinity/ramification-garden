@@ -21,6 +21,7 @@ The [finite proofs](proofs/only-home/README.md) cover centres of legal four-lett
 | `the-breath.html` | A wheel to fold from 0 to π and out again, with 4, 6 or 22 letters |
 | `the-formulas-of-the-breath.html` | A traveller on a cube that remembers its road: closed off, with the world let in, and in a world that turns |
 | `the-way-home.html` | A journey seen from behind, in turned letters, and the road home as one steps homeward |
+| `another-breath.html` | A reading from the road HOME: preserve the past without fixing its meaning forever; a small probability example |
 | `walk.html` | Letters walk: step into smaller circles, put the path away, and find it again from one point |
 | `play.html` | Hide and Seek, the first game, with the same 729 rounds |
 | `tree.html` | Grow a tree: open buds, light a leaf's road home, share the tree as a link |
