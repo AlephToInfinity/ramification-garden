@@ -4,6 +4,7 @@
 - The gardener brought the question and asked how the world can meet movement. ChatGPT wrote the first formulas and found the shape that remembers. Claude added the meetings, the coin, the fifth line and the turning doors.
 - The turning doors are known mathematics, the rotor-router walk of 1996, and the page says so. One result, the best breath for the living road and the finished road, is machine-checked in Lean. ChatGPT had noted that it was not verified yet.
 - New folder `proofs/formulas-of-the-breath` with the programs, their results and `TheLivingRoad.lean`.
+- The gardener chose to publish it before ChatGPT’s review, which will follow.
 - The home page has ten ways in. No seed, formula, proof or proof-map place was added or changed.
 
 ## 29 December 2026, the address of the way home
