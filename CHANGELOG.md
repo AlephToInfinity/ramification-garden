@@ -1,3 +1,9 @@
+## 29 December 2026, almost a tree
+
+- `TheBodyAndTheBreath.lean` now also proves how close the distances between our roads come to those in a tree: the factor is (1 - 2K)/(1 - K), and it is better than for any distance only when K is below 1/3. Its earlier statements are unchanged.
+- A new card on `the-formulas-of-the-breath.html`, and one new statement under "The body and the breath" (210 formulas, 94 on the proof map).
+- "What was known before" now names the Bruhat-Tits tree, with two papers as sources, and the Lean library where we met it. The gardener asked for both. ChatGPT's review will follow.
+
 ## 29 December 2026, two new places in the Garden of Proofs
 
 - "The body and the breath" at בדבגאג, beside the breath from 0 to π, and "HOME" at בדבגאגא, one door further in. The gardener asked for them. The map now has 34 places, 93 formulas and 41 reading links. No earlier address changed.

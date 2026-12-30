@@ -16,7 +16,7 @@ Run each with `python3 name.py`. Nothing needs to be installed. The files ending
 
 ## The body and the breath, in Lean
 
-`TheBodyAndTheBreath.lean` proves the formula from the walking rule up. It was checked with Lean 4.34.1 and Mathlib, uses only the three standard axioms, and four deliberately wrong versions are refused. It contains the older file below.
+`TheBodyAndTheBreath.lean` proves the formula from the walking rule up. It was checked with Lean 4.34.1 and Mathlib, uses only the three standard axioms, and five deliberately wrong versions are refused. It contains the older file below.
 
 The definitions: a door has a sign, 1 or -1, in each of D directions. No door is taken twice in a row. The picture turns over at every step, so in the picture no step turns straight back (`turned` proves that these are the same rule). Every step is K times as long as the last. Distance is measured in the direction in which two places are farthest apart.
 
@@ -31,6 +31,9 @@ The definitions: a door has a sign, 1 or -1, in each of D directions. No door is
 | `the_same_eight` | At 7/22, the space between two rooms and the distance left between that road and HOME are both 8/22 |
 | `white_road_home` | At K = 1/2 that road ends at HOME |
 | `one_space` | In every direction, HOME is exactly in the middle between the ends of the roads from two opposite doors, and the space between those ends is 1 - 2K of the whole width. So the room between two rooms is made of two last stretches home |
+| `like_a_tree` | For any three endless roads s, t, u and K up to 1/2, the larger of the distances s to t and t to u is at least (1 - 2K)/(1 - K) times the distance s to u. In a tree-like world, such as the p-adic numbers, the factor would be 1 |
+| `like_a_tree_exactly` | For K up to 1/3 and D at least 2, three lawful roads reach that factor exactly, even with any one door closed at home |
+| `any_distance`, `better_than_any` | Every distance whatever has at least the factor 1/2, and ours is better exactly when K is below 1/3. At 7/22 it is 8/15 (`eight_fifteenths`) |
 
 That the rooms are the golem's body, the space between them the breath, and that HOME lives there, is a reading and not part of the proof.
 
@@ -54,3 +57,7 @@ To check it, put the file into a Lean project with Mathlib and run `lake env lea
 **A listener's shape holds the friend's coin.** The listener turns the axis on which the friend's habit is strongest. If the friend kept that habit, the same axis is strongest again and the listener turns it twice running. If the friend let it go, another axis is strongest. So the listener's turns spell every toss but the last.
 
 **Turning doors leave nobody out.** A corner that is visited again and again sends the traveller every way in turn, so its neighbours are visited again and again too. This is the rotor-router walk, introduced by Priezzhev, Dhar, Dhar and Krishnamurthy in 1996. See the [survey by Holroyd and others](https://arxiv.org/abs/0801.3306).
+
+## What was known before
+
+A tree with four doors at every place is the Bruhat-Tits tree for the prime 3. Every place of the tree for a prime p has p + 1 neighbours ([arXiv 1201.0356](https://arxiv.org/abs/1201.0356), Proposition 2.1), and its places can be described as discs, joined when one lies directly inside another ([arXiv 0707.3536](https://arxiv.org/abs/0707.3536)). Claude noticed the likeness while reading the Lean library [constantterm/gln](https://github.com/constantterm/gln), whose author we do not know. It was read only, its proofs were not run, and nothing here depends on it. Distances that behave almost as in a tree are well studied, and it was not checked whether the exact factor above is already written down. No claim that it is new.

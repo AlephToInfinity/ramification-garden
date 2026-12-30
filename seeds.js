@@ -2646,6 +2646,15 @@ window.GARDEN={
      "evidence": "machine-checked (Lean only)",
      "source": "Claude, TheBodyAndTheBreath.lean: twenty_two",
      "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/formulas-of-the-breath"
+    },
+    {
+     "id": "golem.tree",
+     "name": "Almost a tree",
+     "formula": "max(|st|, |tu|) ≥ (1 − 2K)/(1 − K) · |su|   (0 < K ≤ 1/2)",
+     "plain": "Take any three endless roads s, t and u. If distance told only where two roads part, as in a tree, then the distance from s to u would never be more than the larger of the distances from s to t and from t to u. Here it holds up to this factor, and for K up to 1/3 some lawful roads reach it exactly. Every distance whatever has at least 1/2. Ours does better only when K is below 1/3, so the finished road stands on the border and the living road a little inside it. For 22 letters the factor is 8/15.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "Claude, TheBodyAndTheBreath.lean: like_a_tree, like_a_tree_exactly, better_than_any, any_distance, from the gardener's question",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/formulas-of-the-breath"
     }
    ],
    "founding": false

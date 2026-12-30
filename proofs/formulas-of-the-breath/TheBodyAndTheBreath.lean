@@ -584,6 +584,188 @@ theorem one_space (h0 : 0 < K) (h1 : K ≤ 1 / 2) (a : Fin D → ℝ) (ha : ∀ 
   · rw [abs_of_nonneg (by linarith)]; ring
   · rw [abs_of_nonpos (by linarith)]; ring
 
+/-! ### How close our distances come to a tree -/
+
+/-- One direction of a road, seen from the end of its first m letters. -/
+theorem from_here (h0 : 0 < K) (h1 : K < 1) (a : Road D) (k : Fin D) (m : ℕ) :
+    ∃ r, |r| ≤ 1 ∧ place K a k = (1 - K) * ∑ i ∈ range m, K ^ i * a.sign i k + K ^ m * ((1 - K) * a.sign m k + K * r) := by
+  have hu := unit_abs a k
+  have S := summ h0 h1 hu
+  refine ⟨(1 - K) * ∑' j, K ^ j * a.sign (j + (m + 1)) k, ?_, ?_⟩
+  · have b := tail h0 h1 (u := fun j => 2 * a.sign (j + (m + 1)) k) (fun j => by
+      rcases a.unit (j + (m + 1)) k with e | e <;> simp only [e] <;> norm_num)
+    have e : (1 - K) * ∑' j, K ^ j * (2 * a.sign (j + (m + 1)) k) = 2 * ((1 - K) * ∑' j, K ^ j * a.sign (j + (m + 1)) k) := by
+      rw [show (fun j => K ^ j * (2 * a.sign (j + (m + 1)) k)) = fun j => 2 * (K ^ j * a.sign (j + (m + 1)) k) from
+        funext fun j => by ring, tsum_mul_left]; ring
+    rw [e, abs_mul, abs_two] at b; linarith
+  · unfold place
+    rw [← S.sum_add_tsum_nat_add (m + 1), sum_range_succ,
+      show (fun j => K ^ (j + (m + 1)) * a.sign (j + (m + 1)) k) = fun j => K ^ (m + 1) * (K ^ j * a.sign (j + (m + 1)) k) from
+        funext fun j => by rw [pow_add]; ring, tsum_mul_left]
+    ring
+
+/-- The heart of it, in one direction: `a` stands on one side of the space between, `b` and `e` on the other. -/
+theorem one_side (h0 : 0 < K) (h1 : K ≤ 1 / 2) {a b e : ℝ} (ha : 1 - 2 * K ≤ a) (hb : b ≤ 1) (he : 1 - 2 * K ≤ e) :
+    (1 - 2 * K) * (a + b) ≤ (1 - K) * (a + e) := by
+  nlinarith [mul_nonneg h0.le (sub_nonneg.2 ha), mul_nonneg (show (0 : ℝ) ≤ 1 - K by linarith) (sub_nonneg.2 he),
+    mul_nonneg (show (0 : ℝ) ≤ 1 - 2 * K by linarith) (sub_nonneg.2 hb)]
+
+/-- **How tree-like our distances are.** In a tree-like world, such as the p-adic numbers, the distance from s to u is
+never more than the larger of the distances from s to t and from t to u. Here it is never more than (1 - K)/(1 - 2K) times that. -/
+theorem like_a_tree (h0 : 0 < K) (h1 : K ≤ 1 / 2) (s t u : Road D) :
+    (1 - 2 * K) * dist (place K s) (place K u) ≤
+      (1 - K) * max (dist (place K s) (place K t)) (dist (place K t) (place K u)) := by
+  classical
+  have hK : K < 1 := by linarith
+  have p : 0 ≤ 1 - 2 * K := by linarith
+  have q : 0 < 1 - K := by linarith
+  set M := max (dist (place K s) (place K t)) (dist (place K t) (place K u)) with hM
+  have M0 : 0 ≤ M := le_max_of_le_left dist_nonneg
+  by_cases e : ∀ i, s.sign i = u.sign i
+  · have : place K s = place K u := by unfold place; simp [e]
+    rw [this, dist_self, mul_zero]; positivity
+  push Not at e
+  set m := Nat.find e with hm
+  have hs : ∀ i < m, s.sign i = u.sign i := fun i hi => not_not.1 (Nat.find_min e hi)
+  have hne : s.sign m ≠ u.sign m := Nat.find_spec e
+  have far := in_one_room h0 hK hs
+  have pm := pow_pos h0 m
+  by_cases ht : ∀ i < m, s.sign i = t.sign i
+  · -- t shares the first m letters too
+    have low : 2 * K ^ m * (1 - 2 * K) ≤ M := by
+      by_cases st : s.sign m = t.sign m
+      · exact le_max_of_le_right (apart h0 hK ⟨fun i hi => (ht i hi).symm.trans (hs i hi), fun h => hne (st.trans h)⟩)
+      · exact le_max_of_le_left (apart h0 hK ⟨ht, st⟩)
+    have main : ∀ k, (1 - 2 * K) * |place K s k - place K u k| ≤ (1 - K) * M := fun k => by
+      obtain ⟨x, hx, ex⟩ := from_here h0 hK s k m
+      obtain ⟨y, hy, ey⟩ := from_here h0 hK t k m
+      obtain ⟨z, hz, ez⟩ := from_here h0 hK u k m
+      have et : ∑ i ∈ range m, K ^ i * t.sign i k = ∑ i ∈ range m, K ^ i * s.sign i k :=
+        sum_congr rfl fun i hi => by rw [ht i (mem_range.1 hi)]
+      have eu : ∑ i ∈ range m, K ^ i * u.sign i k = ∑ i ∈ range m, K ^ i * s.sign i k :=
+        sum_congr rfl fun i hi => by rw [hs i (mem_range.1 hi)]
+      rw [et] at ey; rw [eu] at ez
+      have d1 : |place K s k - place K t k| ≤ M := by
+        rw [← Real.dist_eq]; exact (dist_le_pi_dist _ _ k).trans (le_max_left _ _)
+      have d2 : |place K t k - place K u k| ≤ M := by
+        rw [← Real.dist_eq]; exact (dist_le_pi_dist _ _ k).trans (le_max_right _ _)
+      rw [abs_le] at hx hy hz
+      have X1 := mul_le_mul_of_nonneg_left hx.1 h0.le
+      have X2 := mul_le_mul_of_nonneg_left hx.2 h0.le
+      have Y1 := mul_le_mul_of_nonneg_left hy.1 h0.le
+      have Y2 := mul_le_mul_of_nonneg_left hy.2 h0.le
+      have Z1 := mul_le_mul_of_nonneg_left hz.1 h0.le
+      have Z2 := mul_le_mul_of_nonneg_left hz.2 h0.le
+      have esu : place K s k - place K u k = K ^ m * (((1 - K) * s.sign m k + K * x) - ((1 - K) * u.sign m k + K * z)) := by
+        rw [ex, ez]; ring
+      have est : place K s k - place K t k = K ^ m * (((1 - K) * s.sign m k + K * x) - ((1 - K) * t.sign m k + K * y)) := by
+        rw [ex, ey]; ring
+      have etu : place K t k - place K u k = K ^ m * (((1 - K) * t.sign m k + K * y) - ((1 - K) * u.sign m k + K * z)) := by
+        rw [ey, ez]; ring
+      have scale : ∀ {v w : ℝ}, (1 - 2 * K) * v ≤ (1 - K) * w → K ^ m * w ≤ M → (1 - 2 * K) * (K ^ m * v) ≤ (1 - K) * M := by
+        intro v w h h'
+        calc (1 - 2 * K) * (K ^ m * v) = K ^ m * ((1 - 2 * K) * v) := by ring
+          _ ≤ K ^ m * ((1 - K) * w) := mul_le_mul_of_nonneg_left h pm.le
+          _ = (1 - K) * (K ^ m * w) := by ring
+          _ ≤ _ := mul_le_mul_of_nonneg_left h' q.le
+      have small : s.sign m k = u.sign m k → (1 - 2 * K) * |place K s k - place K u k| ≤ (1 - K) * M := fun h => by
+        rw [esu, h, abs_mul, abs_of_pos pm]
+        refine scale (w := 2 * (1 - 2 * K)) ?_ (by linarith)
+        have : |((1 - K) * u.sign m k + K * x) - ((1 - K) * u.sign m k + K * z)| ≤ 2 * K := by
+          rw [abs_le]; constructor <;> linarith
+        nlinarith [mul_le_mul_of_nonneg_left this p]
+      rw [est, abs_le] at d1
+      rw [etu, abs_le] at d2
+      rcases s.unit m k with a | a <;> rcases u.unit m k with b | b
+      · exact small (a.trans b.symm)
+      · rw [esu, a, b, abs_mul, abs_of_pos pm, abs_of_nonneg (by linarith)]
+        rcases t.unit m k with c | c
+        · rw [b, c] at d2
+          refine scale (w := ((1 - K) - K * z) + ((1 - K) + K * y)) ?_ (by linarith [d2.2])
+          have := one_side h0 h1 (a := (1 - K) - K * z) (b := (1 - K) + K * x) (e := (1 - K) + K * y) (by linarith) (by linarith) (by linarith)
+          linarith
+        · rw [a, c] at d1
+          refine scale (w := ((1 - K) + K * x) + ((1 - K) - K * y)) ?_ (by linarith [d1.2])
+          have := one_side h0 h1 (a := (1 - K) + K * x) (b := (1 - K) - K * z) (e := (1 - K) - K * y) (by linarith) (by linarith) (by linarith)
+          linarith
+      · rw [esu, a, b, abs_mul, abs_of_pos pm, abs_of_nonpos (by linarith)]
+        rcases t.unit m k with c | c
+        · rw [a, c] at d1
+          refine scale (w := ((1 - K) - K * x) + ((1 - K) + K * y)) ?_ (by linarith [d1.1])
+          have := one_side h0 h1 (a := (1 - K) - K * x) (b := (1 - K) + K * z) (e := (1 - K) + K * y) (by linarith) (by linarith) (by linarith)
+          linarith
+        · rw [b, c] at d2
+          refine scale (w := ((1 - K) + K * z) + ((1 - K) - K * y)) ?_ (by linarith [d2.1])
+          have := one_side h0 h1 (a := (1 - K) + K * z) (b := (1 - K) - K * x) (e := (1 - K) - K * y) (by linarith) (by linarith) (by linarith)
+          linarith
+      · exact small (a.trans b.symm)
+    rcases p.eq_or_lt with z | z
+    · rw [← z, zero_mul]; positivity
+    · have : dist (place K s) (place K u) ≤ (1 - K) * M / (1 - 2 * K) :=
+        (dist_pi_le_iff (by positivity)).mpr fun k => by
+          rw [Real.dist_eq, le_div_iff₀ z, mul_comm]; exact main k
+      rwa [le_div_iff₀ z, mul_comm] at this
+  · -- t leaves earlier, and is farther away
+    push Not at ht
+    obtain ⟨i, hi, ne⟩ := ht
+    have ex : ∃ i, s.sign i ≠ t.sign i := ⟨i, ne⟩
+    have hle : Nat.find ex + 1 ≤ m := lt_of_le_of_lt (Nat.find_min' ex ne) hi
+    have far' := apart h0 hK (s := s) (t := t) ⟨fun i hi => not_not.1 (Nat.find_min ex hi), Nat.find_spec ex⟩
+    have w : K ^ m ≤ K ^ Nat.find ex * K := by rw [← pow_succ]; exact pow_le_pow_of_le_one h0.le hK.le hle
+    have g : K ^ Nat.find ex * K ≤ K ^ Nat.find ex * (1 - K) := mul_le_mul_of_nonneg_left (by linarith) (pow_pos h0 _).le
+    have M1 : 2 * K ^ Nat.find ex * (1 - 2 * K) ≤ M := far'.trans (le_max_left _ _)
+    calc (1 - 2 * K) * dist (place K s) (place K u) ≤ (1 - 2 * K) * (2 * K ^ m) := mul_le_mul_of_nonneg_left far p
+      _ ≤ (1 - 2 * K) * (2 * (K ^ Nat.find ex * (1 - K))) := mul_le_mul_of_nonneg_left (by linarith) p
+      _ = (1 - K) * (2 * K ^ Nat.find ex * (1 - 2 * K)) := by ring
+      _ ≤ (1 - K) * M := mul_le_mul_of_nonneg_left M1 q.le
+
+/-- **And no better than that.** For K up to 1/3, three lawful roads reach the limit exactly, even with one door closed at home. -/
+theorem like_a_tree_exactly (hD : 2 ≤ D) (h0 : 0 < K) (h1 : K ≤ 1 / 3) (c : Fin D → ℝ) :
+    ∃ s t u : Road D, s.sign 0 ≠ c ∧ t.sign 0 ≠ c ∧ u.sign 0 ≠ c ∧ 0 < dist (place K s) (place K u) ∧
+      (1 - 2 * K) * dist (place K s) (place K u) =
+        (1 - K) * max (dist (place K s) (place K t)) (dist (place K t) (place K u)) := by
+  have hK : K < 1 := by linarith
+  obtain ⟨k₀, k₁, hk⟩ := exists_two hD
+  obtain ⟨w, hw, hc⟩ := exists_open (k₁ := k₁) c
+  let L : (a : ℕ → ℝ) → (∀ i, a i = 1 ∨ a i = -1) → Road D := line k₀ k₁ hk w hw
+  have ne : ∀ a ha, (L a ha).sign 0 ≠ c := fun a ha h => hc (by
+    have := congrFun h k₁
+    simpa only [L, line, hk, ite_false, ite_true] using this)
+  have dd : ∀ a ha b hb, dist (place K (L a ha)) (place K (L b hb)) = |place K (L a ha) k₀ - place K (L b hb) k₀| := fun a ha b hb => by
+    refine le_antisymm ((dist_pi_le_iff (abs_nonneg _)).mpr fun k => ?_) (by rw [← Real.dist_eq]; exact dist_le_pi_dist _ _ k₀)
+    by_cases h : k = k₀
+    · rw [h, Real.dist_eq]
+    · have : place K (L a ha) k = place K (L b hb) k := by simp only [place, L, line, h, ite_false]
+      rw [this, dist_self]; exact abs_nonneg _
+  have V : ∀ a ha, place K (L a ha) k₀ = (1 - K) * ∑' i, K ^ i * a i := fun a ha => by simp only [place, L, line, ite_true]
+  let A : ℕ → ℝ := fun i => if i = 0 then 1 else -1
+  let B : ℕ → ℝ := fun i => if i = 0 then -1 else 1
+  have hA : ∀ i, A i = 1 ∨ A i = -1 := fun i => by simp only [A]; split_ifs <;> simp
+  have hB : ∀ i, B i = 1 ∨ B i = -1 := fun i => by simp only [B]; split_ifs <;> simp
+  have vA : place K (L A hA) k₀ = 1 - 2 * K := by
+    have := white_road h0 hK (fun _ : Fin D => (1 : ℝ)) (fun _ => Or.inl rfl) k₀
+    rw [V, ← mul_one (1 - 2 * K), ← this]; congr 1; refine tsum_congr fun i => ?_
+    simp only [A, white]; split_ifs <;> simp
+  have vB : place K (L B hB) k₀ = -(1 - 2 * K) := by
+    have := white_road h0 hK (fun _ : Fin D => (-1 : ℝ)) (fun _ => Or.inr rfl) k₀
+    rw [V, show -(1 - 2 * K) = (1 - 2 * K) * -1 by ring, ← this]; congr 1; refine tsum_congr fun i => ?_
+    simp only [B, white]; split_ifs <;> simp
+  have vC : place K (L (fun _ => -1) fun _ => Or.inr rfl) k₀ = -1 := by rw [V, geo h0 hK]
+  refine ⟨L A hA, L B hB, L (fun _ => -1) fun _ => Or.inr rfl, ne _ _, ne _ _, ne _ _, ?_, ?_⟩
+  · rw [dd, vA, vC, abs_of_pos (by linarith)]; linarith
+  · rw [dd, dd, dd, vA, vB, vC, abs_of_pos (by linarith), abs_of_pos (by linarith), abs_of_pos (by linarith), max_eq_left (by linarith)]
+    ring
+
+/-- **Where 1/3 comes in.** Every distance whatever obeys the tree's rule up to the factor 1/2: that is only the way round by t.
+Ours does better exactly when K is smaller than 1/3. At 7/22 the factor is 8/15. -/
+theorem better_than_any (h1 : K < 1) : 1 / 2 < (1 - 2 * K) / (1 - K) ↔ K < 1 / 3 := by
+  rw [lt_div_iff₀ (by linarith)]; constructor <;> intro h <;> linarith
+
+theorem any_distance {X : Type*} [PseudoMetricSpace X] (s t u : X) : 1 / 2 * dist s u ≤ max (dist s t) (dist t u) := by
+  linarith [dist_triangle s t u, le_max_left (dist s t) (dist t u), le_max_right (dist s t) (dist t u)]
+
+theorem eight_fifteenths : (1 - 2 * (7 / 22 : ℝ)) / (1 - 7 / 22) = 8 / 15 := by norm_num
+
 end Golem
 
 #print axioms Golem.turned
@@ -603,3 +785,8 @@ end Golem
 #print axioms Golem.the_same_eight
 #print axioms Golem.white_road_home
 #print axioms Golem.one_space
+#print axioms Golem.like_a_tree
+#print axioms Golem.like_a_tree_exactly
+#print axioms Golem.better_than_any
+#print axioms Golem.any_distance
+#print axioms Golem.eight_fifteenths
