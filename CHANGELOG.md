@@ -1,3 +1,10 @@
+## 29 December 2026, Everything All At Once
+
+- New page `everything-all-at-once.html`: a world of four letters, drawn on a plane, lies down on a line. The gardener imagined it and named the page. ChatGPT asked whether dimension is how information relates to itself.
+- `TheBodyAndTheBreath.lean` now also proves `on_a_line` and `one_share_on_the_line`: below K = 1/3 the line keeps every distance up to two fixed factors, and the living road leaves one letter's share open. Its earlier statements are unchanged.
+- Two new statements under "The body and the breath" (212 formulas, 96 on the proof map). The home page has eleven ways in.
+- The dimensions on the page are known mathematics, and the page says so. ChatGPT's review will follow.
+
 ## 29 December 2026, another breath
 
 - A companion page, `another-breath.html`, branches from The address of the way home. A reading from the gardener's conversation with ChatGPT: the same memory, a new perspective, another breath.

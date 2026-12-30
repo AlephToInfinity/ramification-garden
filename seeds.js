@@ -2655,6 +2655,24 @@ window.GARDEN={
      "evidence": "machine-checked (Lean only)",
      "source": "Claude, TheBodyAndTheBreath.lean: like_a_tree, like_a_tree_exactly, better_than_any, any_distance, from the gardener's question",
      "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/formulas-of-the-breath"
+    },
+    {
+     "id": "golem.line",
+     "name": "The world on a line",
+     "formula": "(1 − 3K)/4 · plane ≤ line ≤ plane / (2 − 4K)   (0 < K < 1/3)",
+     "plain": "With four letters there are three ways on at every step. Lay the three rooms side by side on a line, and do the same inside each room. Then every endless road has its own place on the line, and its distance to any other road is the distance in the plane, up to two fixed factors. This is about four letters in two directions, with one door closed at home.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "Claude, TheBodyAndTheBreath.lean: on_a_line, way_apart, from the gardener's idea of a flattened world",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/formulas-of-the-breath"
+    },
+    {
+     "id": "golem.sevens",
+     "name": "Seven, seven, seven, one",
+     "formula": "1 − 3·(n − 1)/(3n) = 1/n",
+     "plain": "On that line, three rooms of the living road leave exactly one letter's share open. For 22 letters: three rooms of 7, and 1 part shared by the two gaps. The finished road, with K = 1/3, leaves nothing.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "Claude, TheBodyAndTheBreath.lean: one_share_on_the_line",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/formulas-of-the-breath"
     }
    ],
    "founding": false

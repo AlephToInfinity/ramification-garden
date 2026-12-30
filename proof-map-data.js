@@ -468,7 +468,9 @@ window.PROOF_NODES=[
       "golem.finished",
       "golem.share",
       "golem.twentytwo",
-      "golem.tree"
+      "golem.tree",
+      "golem.line",
+      "golem.sevens"
     ],
     "requires": [
       "breathing-room"

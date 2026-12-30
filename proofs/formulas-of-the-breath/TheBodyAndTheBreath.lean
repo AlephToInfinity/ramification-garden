@@ -766,6 +766,117 @@ theorem any_distance {X : Type*} [PseudoMetricSpace X] (s t u : X) : 1 / 2 * dis
 
 theorem eight_fifteenths : (1 - 2 * (7 / 22 : ℝ)) / (1 - 7 / 22) = 8 / 15 := by norm_num
 
+/-! ### Laying the world of four letters on a line -/
+
+/-- Which of the three ways on is taken after `v`: straight on, or a turn in one of the two directions. -/
+noncomputable def way (v w : Fin 2 → ℝ) : ℝ := if w = v then 0 else if w 0 = v 0 then 1 else 2
+
+/-- The letter before letter i. Before the first one it is the opposite of the closed door `c`. -/
+def before (c : Fin 2 → ℝ) (s : Road 2) : ℕ → Fin 2 → ℝ
+  | 0 => -c
+  | i + 1 => s.sign i
+
+/-- The place of a road on the line from 0 to 1. -/
+noncomputable def onLine (K : ℝ) (c : Fin 2 → ℝ) (s : Road 2) : ℝ :=
+  (1 - K) * ∑' i, K ^ i * (way (before c s i) (s.sign i) / 2)
+
+theorem way_bounds (v w : Fin 2 → ℝ) : 0 ≤ way v w ∧ way v w ≤ 2 := by
+  unfold way; split_ifs <;> norm_num
+
+/-- Different ways on have different numbers, because turning straight back is not allowed. -/
+theorem way_apart {v w w' : Fin 2 → ℝ} (hv : ∀ k, v k = 1 ∨ v k = -1) (hw : ∀ k, w k = 1 ∨ w k = -1)
+    (hw' : ∀ k, w' k = 1 ∨ w' k = -1) (b : w ≠ -v) (b' : w' ≠ -v) (ne : w ≠ w') : 1 ≤ |way v w - way v w'| := by
+  have e : ∀ {a b : Fin 2 → ℝ}, a = b ↔ a 0 = b 0 ∧ a 1 = b 1 := fun {a b} => by
+    constructor
+    · rintro rfl; exact ⟨rfl, rfl⟩
+    · rintro ⟨h, h'⟩; funext k; fin_cases k <;> assumption
+  rw [Ne, e] at b b' ne
+  simp only [Pi.neg_apply] at b b'
+  unfold way
+  simp only [e]
+  have h1 := hv 0; have h2 := hv 1; have h3 := hw 0; have h4 := hw 1; have h5 := hw' 0; have h6 := hw' 1
+  clear hv hw hw' e
+  generalize v 0 = v0 at *; generalize v 1 = v1 at *; generalize w 0 = w0 at *; generalize w 1 = w1 at *
+  generalize w' 0 = x0 at *; generalize w' 1 = x1 at *
+  rcases h1 with rfl | rfl <;> rcases h2 with rfl | rfl <;> rcases h3 with rfl | rfl <;> rcases h4 with rfl | rfl <;>
+    rcases h5 with rfl | rfl <;> rcases h6 with rfl | rfl <;> norm_num at *
+
+/-- **The flat world.** For K below 1/3 the endless roads of four letters can be laid on a line. Up to two fixed factors,
+the line keeps every distance of the plane. -/
+theorem on_a_line (h0 : 0 < K) (h1 : K < 1 / 3) (c : Fin 2 → ℝ) (hc : ∀ k, c k = 1 ∨ c k = -1) {s t : Road 2}
+    (hs : s.sign 0 ≠ c) (ht : t.sign 0 ≠ c) :
+    (1 - 3 * K) * dist (place K s) (place K t) ≤ 4 * |onLine K c s - onLine K c t| ∧
+      2 * (1 - 2 * K) * |onLine K c s - onLine K c t| ≤ dist (place K s) (place K t) := by
+  classical
+  have hK : K < 1 := by linarith
+  by_cases same : ∀ i, s.sign i = t.sign i
+  · have a : place K s = place K t := by unfold place; simp [same]
+    have b : onLine K c s = onLine K c t := by
+      have : ∀ i, before c s i = before c t i := fun i => by cases i <;> simp [before, same]
+      unfold onLine; simp [same, this]
+    rw [a, b]; simp
+  push Not at same
+  set m := Nat.find same with hm
+  have hz : ∀ i < m, s.sign i = t.sign i := fun i hi => not_not.1 (Nat.find_min same hi)
+  have P : Part m s t := ⟨hz, Nat.find_spec same⟩
+  have near := in_one_room h0 hK hz
+  have far := apart h0 hK P
+  have pm := pow_pos h0 m
+  have hb : ∀ i ≤ m, before c s i = before c t i := fun i hi => by
+    cases i with
+    | zero => rfl
+    | succ i => exact hz i (by omega)
+  have unit : ∀ r : Road 2, ∀ i k, before c r i k = 1 ∨ before c r i k = -1 := fun r i k => by
+    cases i with
+    | zero => rcases hc k with h | h <;> simp [before, h]
+    | succ i => exact r.unit i k
+  have open' : ∀ r : Road 2, r.sign 0 ≠ c → ∀ i, r.sign i ≠ -before c r i := fun r hr i => by
+    cases i with
+    | zero => simpa [before] using hr
+    | succ i => exact r.rule i
+  let u : ℕ → ℝ := fun i => way (before c s i) (s.sign i) - way (before c t i) (t.sign i)
+  have hu : ∀ i, |u i| ≤ 2 := fun i => by
+    have a := way_bounds (before c s i) (s.sign i); have b := way_bounds (before c t i) (t.sign i)
+    rw [abs_le]; constructor <;> simp only [u] <;> linarith
+  have u0 : ∀ i < m, u i = 0 := fun i hi => by simp only [u, hb i hi.le, hz i hi, sub_self]
+  have um : 1 ≤ |u m| := by
+    have := way_apart (unit s m) (s.unit m) (t.unit m) (open' s hs m) (hb m le_rfl ▸ open' t ht m) P.2
+    simpa only [u, ← hb m le_rfl] using this
+  have half : ∀ r : Road 2, Summable fun i => K ^ i * (way (before c r i) (r.sign i) / 2) := fun r =>
+    summ h0 hK fun i => by have a := way_bounds (before c r i) (r.sign i); rw [abs_le]; constructor <;> linarith
+  have eq : onLine K c s - onLine K c t = ((1 - K) * ∑' i, K ^ i * u i) / 2 := by
+    unfold onLine
+    rw [← mul_sub, ← (half s).tsum_sub (half t), mul_div_assoc, ← tsum_div_const]
+    congr 1; refine tsum_congr fun i => ?_
+    simp only [u]; ring
+  have T := tail h0 hK (fun j => hu (j + (m + 1)))
+  have key : 2 * (onLine K c s - onLine K c t) =
+      K ^ m * ((1 - K) * u m + K * ((1 - K) * ∑' j, K ^ j * u (j + (m + 1)))) := by
+    rw [eq, split h0 hK hu u0, pow_succ]; ring
+  have A : 2 * |onLine K c s - onLine K c t| = K ^ m * |(1 - K) * u m + K * ((1 - K) * ∑' j, K ^ j * u (j + (m + 1)))| := by
+    rw [show 2 * |onLine K c s - onLine K c t| = |2 * (onLine K c s - onLine K c t)| by rw [abs_mul, abs_two], key, abs_mul, abs_of_pos pm]
+  set r := (1 - K) * ∑' j, K ^ j * u (j + (m + 1)) with hr
+  have x1 : |(1 - K) * u m| = (1 - K) * |u m| := by rw [abs_mul, abs_of_pos (by linarith)]
+  have x2 : |K * r| ≤ K * 2 := by rw [abs_mul, abs_of_pos h0]; exact mul_le_mul_of_nonneg_left T h0.le
+  have up : |(1 - K) * u m + K * r| ≤ 2 := by
+    have := abs_add_le ((1 - K) * u m) (K * r)
+    nlinarith [mul_le_mul_of_nonneg_left (hu m) (show (0 : ℝ) ≤ 1 - K by linarith)]
+  have low : 1 - 3 * K ≤ |(1 - K) * u m + K * r| := by
+    have := abs_sub_abs_le_abs_sub ((1 - K) * u m) (-(K * r))
+    rw [abs_neg, sub_neg_eq_add] at this
+    nlinarith [mul_le_mul_of_nonneg_left um (show (0 : ℝ) ≤ 1 - K by linarith)]
+  have up' := mul_le_mul_of_nonneg_left up pm.le
+  have low' := mul_le_mul_of_nonneg_left low pm.le
+  constructor
+  · nlinarith [mul_le_mul_of_nonneg_left near (show (0 : ℝ) ≤ 1 - 3 * K by linarith)]
+  · nlinarith [mul_le_mul_of_nonneg_left up' (show (0 : ℝ) ≤ 1 - 2 * K by linarith)]
+
+/-- **What stays open on the line.** Three rooms of size K leave 1 - 3K of the line. For the living road of n letters
+that is 1/n: one letter's share. For 22 letters: 7 + 7 + 7 + 1. -/
+theorem one_share_on_the_line {n : ℕ} (hn : 1 ≤ n) : 1 - 3 * breath n = 1 / n := by
+  have : (n : ℝ) ≠ 0 := by positivity
+  unfold breath; field_simp; ring
+
 end Golem
 
 #print axioms Golem.turned
@@ -790,3 +901,5 @@ end Golem
 #print axioms Golem.better_than_any
 #print axioms Golem.any_distance
 #print axioms Golem.eight_fifteenths
+#print axioms Golem.on_a_line
+#print axioms Golem.one_share_on_the_line

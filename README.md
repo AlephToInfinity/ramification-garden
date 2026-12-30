@@ -15,11 +15,12 @@ The [finite proofs](proofs/only-home/README.md) cover centres of legal four-lett
 | File | What it is |
 |---|---|
 | `index.html` | The way in |
-| `garden.html` | 46 research seeds and 210 formulas, with plain descriptions, evidence labels and links |
-| `proof-map.html` | 34 nested records, 94 seed formulas, seven Way Home cards and 41 curated reading links; exact lawful addresses |
+| `garden.html` | 46 research seeds and 212 formulas, with plain descriptions, evidence labels and links |
+| `proof-map.html` | 34 nested records, 96 seed formulas, seven Way Home cards and 41 curated reading links; exact lawful addresses |
 | `the-breathing-room.html` | A cube to turn and breathe with, and the empty room at its centre |
 | `the-breath.html` | A wheel to fold from 0 to π and out again, with 4, 6 or 22 letters |
 | `the-formulas-of-the-breath.html` | A traveller on a cube that remembers its road: closed off, with the world let in, and in a world that turns |
+| `everything-all-at-once.html` | A world of four letters that can lie down on a line: near stays near, and one letter’s share stays open |
 | `the-way-home.html` | A journey seen from behind, in turned letters, and the road home as one steps homeward |
 | `another-breath.html` | A reading from the road HOME: preserve the past without fixing its meaning forever; a small probability example |
 | `walk.html` | Letters walk: step into smaller circles, put the path away, and find it again from one point |

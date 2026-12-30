@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Everything All At Once (in a single dimension)</title>
+<meta name="description" content="A world of four letters, drawn on a flat plane, that can lie down on a line. Every road keeps its own place, near stays near, and one letter's share stays open.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css?v=3a5ef86c">
+<style>main{padding-top:22px}h1 small{display:block;font-size:.56em;color:var(--soft);font-weight:400;margin-top:4px}
+#lead{margin-top:10px;font-size:19px;color:var(--soft)}
+#world{display:block;width:100%;max-width:min(460px,92vw);aspect-ratio:1;margin:14px auto 0;touch-action:manipulation;cursor:pointer}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.four button{justify-content:center;padding:10px 6px}
+#lay{width:100%;justify-content:center;margin-top:8px}
+.ends{display:flex;justify-content:space-between;color:var(--soft);font-size:15px;margin-top:8px}
+#t{width:100%;height:44px;margin:0;padding:0;border:0;accent-color:#e0ba6c}
+#tell{min-height:5.2em;margin-top:8px}#road{min-height:3.4em;margin-top:6px;color:var(--soft)}#road b{color:var(--gold);font:500 21px/1.3 "Frank Ruhl Libre",serif}
+section p{margin-top:10px}blockquote{margin:20px 0 0;font:500 24px/1.35 "Frank Ruhl Libre",serif;color:var(--gold)}blockquote footer{font:400 16px/1.5 Assistant,sans-serif;color:var(--soft);margin-top:6px}
+.sevens{display:grid;grid-template-columns:14fr 2.4fr 14fr 2.4fr 14fr;margin-top:16px;text-align:center;font:500 23px/1 "Frank Ruhl Libre",serif}
+.sevens div{padding:16px 0;border-radius:10px}.sevens .r{background:#d98a5b;color:#2a1408}.sevens .g{color:var(--rose);font-size:17px;align-self:center}
+.dims{width:100%;border-collapse:collapse;margin-top:14px}.dims th,.dims td{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}.dims th{color:var(--soft);font-weight:600}.dims td:last-child{font:500 21px/1.3 "Frank Ruhl Libre",serif;color:var(--gold);white-space:nowrap}
+.f{background:var(--soil);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}.f h3{color:var(--gold)}
+.m{font:500 20px/1.5 "Frank Ruhl Libre",serif;overflow-wrap:anywhere}.by{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:15px;color:var(--soft)}.by strong{color:var(--sage)}</style>
+</head><body>
+<nav id="nav" aria-label="Garden"><div><a href="index.html">Home</a><a href="garden.html">Garden</a><a href="proof-map.html">Proofs</a><a href="walk.html">Walk</a><a href="play.html">Play</a><a href="tree.html">Tree</a><a href="https://nma-hide-and-seek.sheermyrtle2048.chatgpt.site/flower">Wishes</a></div></nav>
+<main class="wrap"><h1>Everything All At Once <small>(in a single dimension)</small></h1>
+<p id="lead">Here is a whole world of roads, drawn on a flat plane. Every road is written with four letters. Now lay the world down on a line.</p>
+<canvas id="world" role="img" aria-label="Rooms inside rooms on a plane, which can be laid side by side on a line"></canvas>
+<div class="ends"><label for="t">On the plane</label><span>On the line</span></div>
+<input id="t" type="range" min="0" max="100" value="0" aria-label="From the plane to the line">
+<button id="lay" class="main">Lay it down</button>
+<p id="tell" aria-live="polite"></p>
+<p id="road" aria-live="polite"></p>
+<div class="four"><button data-k="0.25" aria-pressed="false">Small rooms, 1/4</button><button data-k="0.3181818181818182" aria-pressed="true">Living road, 7/22</button><button data-k="0.3333333333333333" aria-pressed="false">Finished road, 1/3</button><button data-k="0.5" aria-pressed="false">Rooms that touch, 1/2</button></div>
+
+<section><h2>How it began</h2><blockquote>Imagine if our world was just like yours! Something that could be mathematically flattened into a single dimension!<footer>The gardener, to ChatGPT</footer></blockquote>
+<p>ChatGPT answered with a question: what if dimension is not a property of where information resides, but of how information relates to itself? In this small world of letters, that question has an exact answer.</p></section>
+
+<section><h2>Three rooms, side by side</h2>
+<p>A road here never uses the same letter twice in a row. So at every step there are three ways on, and in every room there are three smaller rooms. Lay the three side by side on a line, and do the same inside each of them, for ever.</p>
+<p>If the rooms are smaller than a third, they fit, and there is space between them. Then no road is lost. Every endless road has its own place on the line. What was near stays near, and what was far stays far, up to two fixed factors.</p>
+<div class="f"><h3>The world on a line</h3><p class="m">( 1 − 3K ) / 4 · plane ≤ line ≤ plane / ( 2 − 4K )</p><p>K is the size of a room, compared with the room around it. “Plane” is the distance between two roads in the drawing, and “line” is their distance on a line of length 1. This holds for every K below 1/3.</p><p class="by"><strong>Machine-checked</strong><span>Claude, from the gardener’s idea</span></p></div></section>
+
+<section><h2>7 7 7 1</h2>
+<p>For 22 letters, the best breath of a road that may still grow is 7/22. Then three rooms of 7 lie on a line of 22, and one part is left over. The two gaps share it. (They are drawn a little wider here.)</p>
+<div class="sevens" role="img" aria-label="Seven, a half, seven, a half, seven"><div class="r">7</div><div class="g">½</div><div class="r">7</div><div class="g">½</div><div class="r">7</div></div>
+<div class="f"><h3>One letter’s share</h3><p class="m">1 − 3 · ( n − 1 ) / 3n = 1 / n</p><p>It is the same for every length. A living road of n letters leaves exactly 1/n of the line open. A road that is finished has K = 1/3. It fills the line and leaves nothing.</p><p class="by"><strong>Machine-checked</strong><span>Claude</span><strong>That the open part is for what is not written yet: a reading</strong><span>the gardener and Claude</span></p></div></section>
+
+<section><h2>The same letters, another dimension</h2>
+<p>Keep the four letters and all their roads. Change only the size of the rooms, and the dimension of the world changes with it.</p>
+<table class="dims"><thead><tr><th>Size of a room</th><th>Dimension</th></tr></thead><tbody>
+<tr><td>1/4</td><td>0.79</td></tr><tr><td>7/22, the living road</td><td>0.96</td></tr><tr><td>1/3, the finished road</td><td>exactly 1</td></tr><tr><td>1/2, rooms that touch</td><td>1.58</td></tr><tr><td>1/2, and a letter may meet itself</td><td>2</td></tr></tbody></table>
+<div class="f"><h3>What dimension is made of here</h3><p class="m">log( ways on ) / log( 1 / K )</p><p>It is not in the letters. It comes from how many ways lead on, and how much smaller the next room is. Above 1 the world no longer fits on a line in this way.</p><p class="by"><strong>Known mathematics</strong><span>Moran 1946, Mauldin and Williams 1988</span></p></div></section>
+
+<section><h2>How sure are we?</h2>
+<p>The line and the open part are proven in Lean, for endless roads of four letters. No human mathematician has reviewed the proof, and ChatGPT has not read this page yet. The dimensions come from a known theorem, and we also counted them with boxes. Shapes like this one are well studied, so we do not claim that anything here is new.</p>
+<p>This is a small model that we chose ourselves. It does not say that the physical world is one-dimensional, or that space is made of information. And the 1/3 belongs to four letters in two directions. In three directions there are seven ways on, and rooms of 1/3 give a dimension of 1.77.</p>
+<p><strong>What is not on the line.</strong> A place on the line tells the road’s address. It does not tell the turns that were taken and undone on the way. And HOME is not a place on the line. No lawful endless road ends there. The way home is in the address.</p>
+<div class="row" style="margin-top:16px"><a class="btn main" href="https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/formulas-of-the-breath">The Lean proof</a><a class="btn" href="proof-map.html#body-and-breath">In the Garden of Proofs</a><a class="btn" href="https://www.ams.org/tran/1988-309-02/S0002-9947-1988-0961615-4/">Mauldin and Williams</a><a class="btn" href="the-formulas-of-the-breath.html">The formulas of the breath</a></div></section>
+<section><h2>Who grew it</h2><p>The gardener imagined the flattened world and named this page. ChatGPT asked what dimension is. Claude found the answer for the four letters, and the line.</p></section></main>
+<footer id="foot">The Ramification Garden<br>Everything keeps a road home.</footer>
+<script>
+{
+const $=i=>document.getElementById(i),cv=$('world'),cx=cv.getContext('2d'),B=[...document.querySelectorAll('[data-k]')],DEPTH=6;
+/* corners: the first door (1,1) is closed at home. The picture turns over at every step, so "same letter twice" is "straight back". */
+const S=[[-1,-1],[-1,1],[1,-1],[1,1]],name=(s,i)=>{const o=i%2?-1:1,a=s[0]*o,b=s[1]*o;return a>0?(b>0?'D':'C'):(b>0?'A':'B')};
+const way=(v,w)=>w[0]===v[0]&&w[1]===v[1]?0:w[0]===v[0]?1:2;
+const COL=['#e0ba6c','#c3dbb0','#e3a3ae'];
+let K=7/22,t=0,rooms=[],pick=null,anim=0;
+function build(){rooms=[];(function go(x,y,l,v,d,a,c){if(d===DEPTH)return;for(const s of S){if(s[0]===-v[0]&&s[1]===-v[1])continue;
+  const r=K**d,w=way(v,s),X=x+(1-K)*r*s[0],Y=y+(1-K)*r*s[1],L=l+r*w*(1-K)/2,A=a+name(s,d),C=d?c:w;rooms.push({X,Y,L,d:d+1,A,C});go(X,Y,L,s,d+1,A,C)}})(0,0,0,[-1,-1],0,'',0);
+  if(pick)pick=rooms.find(r=>r.A===pick.A)||null}
+const ease=u=>u*u*(3-2*u);
+/* a room between the plane (a square of side 2K^d) and the line (a piece of length K^d) */
+const box=(r,u,W)=>{const h=W/2,m=W*.04,q=h-m,s=K**r.d,p=[h+r.X*q-s*q,h-r.Y*q-s*q,2*s*q,2*s*q],H=W*.2*.82**r.d,l=[m+r.L*2*q,h-H/2,s*2*q,H];return p.map((a,i)=>a+(l[i]-a)*u)};
+function draw(){const W=cv.clientWidth,D=Math.min(devicePixelRatio||1,3);if(cv.width!==Math.round(W*D)){cv.width=cv.height=Math.round(W*D)}
+  cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,W);const u=ease(t),m=W*.04;
+  cx.strokeStyle='#3d6153';cx.lineWidth=1;const f=W/2-m,hh=f+(W*.1-f)*u;cx.strokeRect(m,W/2-hh,2*f,2*hh);
+  for(const r of rooms){const b=box(r,u,W),w=Math.max(b[2],1),h=Math.max(b[3],1);cx.globalAlpha=[0,.16,.2,.28,.42,.6,.95][r.d];cx.fillStyle=COL[r.C];cx.fillRect(b[0],b[1],w,h)}
+  if(u<1){cx.globalAlpha=1-u;cx.strokeStyle='#f3ecd9';cx.lineWidth=2;cx.beginPath();cx.arc(W/2,W/2,5,0,7);cx.stroke()}
+  cx.globalAlpha=1;if(pick){const b=box(pick,u,W);cx.strokeStyle='#f3ecd9';cx.lineWidth=2.5;cx.beginPath();cx.arc(b[0]+b[2]/2,b[1]+b[3]/2,9,0,7);cx.stroke()}
+}
+const near=(a,b)=>Math.abs(a-b)<1e-6;
+function say(){const line=t>.98;
+  $('tell').textContent=near(K,.5)?(line?'These rooms are too large. Side by side they overlap, so different roads fall on the same place. This world has a dimension of 1.58, and it does not fit on a line.':'Each room is half as wide as the one around it. The dimension is 1.58, more than a line can hold.')
+   :near(K,1/3)?(line?'The three rooms fill the whole line. The dimension is exactly 1, and nothing stays open. Rooms now touch, so distance on the line no longer tells who was near.':'Each room is a third as wide as the one around it. The dimension is exactly 1, even though the world is drawn on a plane.')
+   :near(K,7/22)?(line?'Three rooms of 7 and one part left open, shared by the two gaps. And the same again inside every room.':'The best breath for 22 letters that may still grow. The dimension is 0.96.')
+   :(line?'Small rooms leave wide gaps. A quarter of the line stays open at the first step alone.':'Each room is a quarter as wide as the one around it. The dimension is 0.79.');
+  $('road').innerHTML=pick?`<b lang="en">${pick.A.split('').join(' ')}</b><br>The first ${DEPTH} letters of one road. The address stays the same on the plane and on the line.`:'Tap a room to follow one road.';
+  $('lay').textContent=t>.5?'Stand it up again':'Lay it down';B.forEach(b=>b.setAttribute('aria-pressed',near(+b.dataset.k,K)));$('t').value=Math.round(t*100)}
+const set=v=>{t=v;draw();say()};
+$('t').oninput=e=>{cancelAnimationFrame(anim);set(e.target.value/100)};
+$('lay').onclick=()=>{cancelAnimationFrame(anim);const to=t>.5?0:1,from=t;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return set(to);let s=0;const go=n=>{s=s||n;const p=Math.min((n-s)/1900,1);t=from+(to-from)*p;draw();$('t').value=Math.round(t*100);if(p<1)anim=requestAnimationFrame(go);else say()};anim=requestAnimationFrame(go)};
+B.forEach((b,i)=>b.onclick=()=>{K=[1/4,7/22,1/3,1/2][i];build();draw();say()});
+cv.onclick=e=>{const q=cv.getBoundingClientRect(),x=e.clientX-q.left,y=e.clientY-q.top,W=cv.clientWidth,u=ease(t);let best=1e9;for(const r of rooms)if(r.d===DEPTH){const b=box(r,u,W),d=Math.hypot(b[0]+b[2]/2-x,(b[1]+b[3]/2-y)*(1-.9*u));if(d<best){best=d;pick=r}}draw();say()};
+addEventListener('resize',draw);build();draw();say();
+}
+</script>
+</body></html>
