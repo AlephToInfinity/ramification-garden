@@ -1,5 +1,6 @@
 ## 29 December 2026, one formula for two eights
 
+- The golem now shows three white roads, one from each open door. At a size of 1/2 all three meet at HOME.
 - Two new cards on `the-formulas-of-the-breath.html`: the last stretch home, and 1 - 2K, the formula that gives both the room between king and queen and the distance left between the white road and HOME. The gardener asked for it.
 - `TheBodyAndTheBreath.lean` now also proves `white_road`, `the_same_eight` and `white_road_home`. Its earlier statements are unchanged.
 
