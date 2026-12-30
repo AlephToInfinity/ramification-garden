@@ -1,0 +1,547 @@
+/-
+The body and the breath: the geometry under the exact formula.
+
+A road is a sequence of doors. A door is a corner of a cube with D directions, so it has a sign, 1 or -1,
+in every direction. No door is taken twice in a row. The picture turns over at every step, so the sign that
+counts at step i is (-1)^i times the sign of the door (`turned`). Every step is K times as long as the last.
+Distance is measured in the direction in which two places are farthest apart.
+Everything is proved from these definitions. Written by Claude for the gardener, 29 December 2026.
+-/
+import Mathlib
+
+open Finset
+
+namespace Golem
+
+variable {D : ℕ} {K : ℝ}
+
+/-- The signs of a road, as they count in the picture. -/
+structure Road (D : ℕ) where
+  sign : ℕ → Fin D → ℝ
+  unit : ∀ i k, sign i k = 1 ∨ sign i k = -1
+  /-- no step turns straight back -/
+  rule : ∀ i, sign (i + 1) ≠ -sign i
+
+/-- The rule of the garden: "no door twice in a row" is the same as "no step turns straight back". -/
+theorem turned (l : ℕ → Fin D → ℝ) (i : ℕ) :
+    ((fun k => (-1) ^ (i + 1) * l (i + 1) k) = -(fun k => (-1) ^ i * l i k)) ↔ l (i + 1) = l i := by
+  constructor
+  · intro h; funext k
+    have := congrFun h k
+    have p : ((-1 : ℝ)) ^ i ≠ 0 := by positivity
+    simp only [Pi.neg_apply, pow_succ] at this
+    apply mul_left_cancel₀ p; linarith
+  · intro h; funext k; simp [h, pow_succ]
+
+/-- Where a road without end leads. The whole cube reaches from -1 to 1 in every direction. -/
+noncomputable def place (K : ℝ) (s : Road D) : Fin D → ℝ := fun k => (1 - K) * ∑' i, K ^ i * s.sign i k
+
+/-- Where a road stands after n letters. -/
+noncomputable def stop (n : ℕ) (K : ℝ) (s : Road D) : Fin D → ℝ :=
+  fun k => (1 - K) * ∑ i ∈ range n, K ^ i * s.sign i k
+
+/-- Two roads share their first m letters and then part. -/
+def Part (m : ℕ) (s t : Road D) : Prop := (∀ i < m, s.sign i = t.sign i) ∧ s.sign m ≠ t.sign m
+
+/-! ### Sums -/
+
+theorem summ (h0 : 0 < K) (h1 : K < 1) {u : ℕ → ℝ} (hu : ∀ i, |u i| ≤ 2) : Summable fun i => K ^ i * u i := by
+  refine Summable.of_norm_bounded ((summable_geometric_of_lt_one h0.le h1).mul_right 2) fun i => ?_
+  rw [norm_mul, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos (pow_pos h0 i)]
+  exact mul_le_mul_of_nonneg_left (hu i) (pow_pos h0 i).le
+
+theorem tail (h0 : 0 < K) (h1 : K < 1) {u : ℕ → ℝ} (hu : ∀ i, |u i| ≤ 2) :
+    |(1 - K) * ∑' i, K ^ i * u i| ≤ 2 := by
+  have g : HasSum (fun i => K ^ i * 2) ((1 - K)⁻¹ * 2) := (hasSum_geometric_of_lt_one h0.le h1).mul_right 2
+  have b : ‖∑' i, K ^ i * u i‖ ≤ (1 - K)⁻¹ * 2 := by
+    refine tsum_of_norm_bounded g fun i => ?_
+    rw [norm_mul, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos (pow_pos h0 i)]
+    exact mul_le_mul_of_nonneg_left (hu i) (pow_pos h0 i).le
+  have p : 0 < 1 - K := by linarith
+  rw [abs_mul, abs_of_pos p]
+  calc (1 - K) * |∑' i, K ^ i * u i| ≤ (1 - K) * ((1 - K)⁻¹ * 2) := mul_le_mul_of_nonneg_left b p.le
+    _ = 2 := by field_simp
+
+theorem split (h0 : 0 < K) (h1 : K < 1) {u : ℕ → ℝ} (hu : ∀ i, |u i| ≤ 2) {m : ℕ} (hz : ∀ i < m, u i = 0) :
+    (1 - K) * ∑' i, K ^ i * u i
+      = K ^ m * ((1 - K) * u m) + K ^ (m + 1) * ((1 - K) * ∑' j, K ^ j * u (j + (m + 1))) := by
+  have s := summ h0 h1 hu
+  rw [← s.sum_add_tsum_nat_add (m + 1), sum_range_succ, sum_eq_zero fun i hi => by rw [hz i (mem_range.mp hi), mul_zero]]
+  have : ∀ j, K ^ (j + (m + 1)) * u (j + (m + 1)) = K ^ (m + 1) * (K ^ j * u (j + (m + 1))) := fun j => by ring
+  simp_rw [this]
+  rw [tsum_mul_left]; ring
+
+theorem tailN (h0 : 0 < K) (h1 : K < 1) {u : ℕ → ℝ} (hu : ∀ i, |u i| ≤ 2) (r : ℕ) :
+    |(1 - K) * ∑ i ∈ range r, K ^ i * u i| ≤ 2 * (1 - K ^ r) := by
+  induction r with
+  | zero => simp
+  | succ r ih =>
+    have p : 0 ≤ (1 - K) * K ^ r := mul_nonneg (by linarith) (pow_pos h0 r).le
+    have a : |(1 - K) * K ^ r * u r| ≤ (1 - K) * K ^ r * 2 := by
+      rw [abs_mul, abs_of_nonneg p]; exact mul_le_mul_of_nonneg_left (hu r) p
+    calc |(1 - K) * ∑ i ∈ range (r + 1), K ^ i * u i|
+        = |(1 - K) * ∑ i ∈ range r, K ^ i * u i + (1 - K) * K ^ r * u r| := by rw [sum_range_succ]; ring_nf
+      _ ≤ 2 * (1 - K ^ r) + (1 - K) * K ^ r * 2 := (abs_add_le _ _).trans (add_le_add ih a)
+      _ = 2 * (1 - K ^ (r + 1)) := by ring
+
+theorem splitN {u : ℕ → ℝ} {m : ℕ} (hz : ∀ i < m, u i = 0) (r : ℕ) :
+    (1 - K) * ∑ i ∈ range (m + 1 + r), K ^ i * u i
+      = K ^ m * ((1 - K) * u m) + K ^ (m + 1) * ((1 - K) * ∑ j ∈ range r, K ^ j * u (m + 1 + j)) := by
+  rw [sum_range_add, sum_range_succ, sum_eq_zero fun i hi => by rw [hz i (mem_range.mp hi), mul_zero]]
+  have : ∀ j, K ^ (m + 1 + j) * u (m + 1 + j) = K ^ (m + 1) * (K ^ j * u (m + 1 + j)) := fun j => by ring
+  simp_rw [this]
+  rw [← mul_sum]; ring
+
+theorem geo (h0 : 0 < K) (h1 : K < 1) (c : ℝ) : (1 - K) * ∑' j : ℕ, K ^ j * c = c := by
+  have p : (1 : ℝ) - K ≠ 0 := by linarith
+  rw [tsum_mul_right, tsum_geometric_of_lt_one h0.le h1]; field_simp
+
+theorem geoN (c : ℝ) (r : ℕ) : (1 - K) * ∑ j ∈ range r, K ^ j * c = c * (1 - K ^ r) := by
+  rw [← sum_mul, ← mul_assoc, mul_neg_geom_sum]; ring
+
+/-! ### One direction of two roads -/
+
+theorem diff_two (s t : Road D) (k : Fin D) (i : ℕ) : |s.sign i k - t.sign i k| ≤ 2 := by
+  rcases s.unit i k with a | a <;> rcases t.unit i k with b | b <;> rw [a, b] <;> norm_num
+
+theorem diff_eq (s t : Road D) (k : Fin D) (i : ℕ) (h : s.sign i k ≠ t.sign i k) : |s.sign i k - t.sign i k| = 2 := by
+  rcases s.unit i k with a | a <;> rcases t.unit i k with b | b <;> rw [a, b] at h ⊢ <;> first | exact absurd rfl h | norm_num
+
+theorem unit_abs (s : Road D) (k : Fin D) (i : ℕ) : |s.sign i k| ≤ 2 := by
+  rcases s.unit i k with a | a <;> rw [a] <;> norm_num
+
+theorem place_sub (h0 : 0 < K) (h1 : K < 1) (s t : Road D) (k : Fin D) :
+    place K s k - place K t k = (1 - K) * ∑' i, K ^ i * (s.sign i k - t.sign i k) := by
+  have a := summ h0 h1 (unit_abs s k)
+  have b := summ h0 h1 (unit_abs t k)
+  unfold place; rw [← mul_sub, ← a.tsum_sub b]; simp_rw [mul_sub]
+
+theorem stop_sub (n : ℕ) (s t : Road D) (k : Fin D) :
+    stop n K s k - stop n K t k = (1 - K) * ∑ i ∈ range n, K ^ i * (s.sign i k - t.sign i k) := by
+  unfold stop; rw [← mul_sub, ← sum_sub_distrib]; simp_rw [mul_sub]
+
+/-! ### The body: how near and how far two roads can be -/
+
+/-- **The rooms.** Roads that share m letters stay in one room, 2 K^m wide. -/
+theorem in_one_room (h0 : 0 < K) (h1 : K < 1) {m : ℕ} {s t : Road D} (h : ∀ i < m, s.sign i = t.sign i) :
+    dist (place K s) (place K t) ≤ 2 * K ^ m := by
+  have pm := pow_pos h0 m
+  refine (dist_pi_le_iff (by positivity)).mpr fun k => ?_
+  rw [Real.dist_eq, place_sub h0 h1]
+  have hz : ∀ i < m, s.sign i k - t.sign i k = 0 := fun i hi => by rw [h i hi, sub_self]
+  rw [split h0 h1 (diff_two s t k) hz]
+  have a := diff_two s t k m
+  have b := tail h0 h1 (fun j => diff_two s t k (j + (m + 1)))
+  have p1 : 0 < K ^ (m + 1) := pow_pos h0 _
+  rw [abs_le] at a b ⊢
+  have q : 0 < 1 - K := by linarith
+  have a1 := mul_le_mul_of_nonneg_left a.1 (mul_pos pm q).le
+  have a2 := mul_le_mul_of_nonneg_left a.2 (mul_pos pm q).le
+  have b1 := mul_le_mul_of_nonneg_left b.1 p1.le
+  have b2 := mul_le_mul_of_nonneg_left b.2 p1.le
+  have e : K ^ (m + 1) = K ^ m * K := pow_succ K m
+  constructor <;> nlinarith
+
+/-- **The space between.** Roads that part after m letters are at least this far apart. -/
+theorem apart (h0 : 0 < K) (h1 : K < 1) {m : ℕ} {s t : Road D} (h : Part m s t) :
+    2 * K ^ m * (1 - 2 * K) ≤ dist (place K s) (place K t) := by
+  obtain ⟨k, hk⟩ := Function.ne_iff.mp h.2
+  refine le_trans ?_ (dist_le_pi_dist _ _ k)
+  rw [Real.dist_eq, place_sub h0 h1]
+  have hz : ∀ i < m, s.sign i k - t.sign i k = 0 := fun i hi => by rw [h.1 i hi, sub_self]
+  rw [split h0 h1 (diff_two s t k) hz]
+  have b := tail h0 h1 (fun j => diff_two s t k (j + (m + 1)))
+  have pm := pow_pos h0 m
+  have p1 : 0 < K ^ (m + 1) := pow_pos h0 _
+  have q : 0 < 1 - K := by linarith
+  have a : |K ^ m * ((1 - K) * (s.sign m k - t.sign m k))| = 2 * K ^ m * (1 - K) := by
+    rw [abs_mul, abs_mul, abs_of_pos pm, abs_of_pos q, diff_eq s t k m hk]; ring
+  have c : |K ^ (m + 1) * ((1 - K) * ∑' j, K ^ j * (s.sign (j + (m + 1)) k - t.sign (j + (m + 1)) k))| ≤ K ^ (m + 1) * 2 := by
+    rw [abs_mul, abs_of_pos p1]; exact mul_le_mul_of_nonneg_left b p1.le
+  have tri := abs_sub_abs_le_abs_sub (K ^ m * ((1 - K) * (s.sign m k - t.sign m k)))
+    (-(K ^ (m + 1) * ((1 - K) * ∑' j, K ^ j * (s.sign (j + (m + 1)) k - t.sign (j + (m + 1)) k))))
+  rw [abs_neg, sub_neg_eq_add, a] at tri
+  have e : K ^ (m + 1) = K ^ m * K := pow_succ K m
+  nlinarith
+
+/-! ### Roads that reach these limits -/
+
+/-- A road that moves only in one direction and holds still in a second one. -/
+noncomputable def line (k₀ k₁ : Fin D) (hk : k₁ ≠ k₀) (w : ℝ) (hw : w = 1 ∨ w = -1) (a : ℕ → ℝ) (ha : ∀ i, a i = 1 ∨ a i = -1) :
+    Road D where
+  sign i k := if k = k₀ then a i else if k = k₁ then w else 1
+  unit i k := by split_ifs <;> [exact ha i; exact hw; exact Or.inl rfl]
+  rule i h := by
+    have := congrFun h k₁
+    simp only [Pi.neg_apply, hk, ite_false, ite_true] at this
+    rcases hw with r | r <;> rw [r] at this <;> norm_num at this
+
+/-- Every sign the same. -/
+def same (_ : ℕ) : ℝ := 1
+/-- The same up to letter m, and from there on the other sign. -/
+noncomputable def turnAt (m i : ℕ) : ℝ := if i < m then 1 else -1
+
+theorem same_unit (i : ℕ) : same i = 1 ∨ same i = -1 := Or.inl rfl
+theorem turnAt_unit (m i : ℕ) : turnAt m i = 1 ∨ turnAt m i = -1 := by unfold turnAt; split_ifs <;> simp
+
+/-- One letter m of its own, and then back. -/
+noncomputable def lone (m i : ℕ) : ℝ := if i = m then -1 else 1
+theorem lone_unit (m i : ℕ) : lone m i = 1 ∨ lone m i = -1 := by unfold lone; split_ifs <;> simp
+
+theorem exists_two (hD : 2 ≤ D) : ∃ k₀ k₁ : Fin D, k₁ ≠ k₀ :=
+  ⟨⟨0, by omega⟩, ⟨1, by omega⟩, by simp [Fin.ext_iff]⟩
+
+theorem exists_open {k₁ : Fin D} (c : Fin D → ℝ) : ∃ w : ℝ, (w = 1 ∨ w = -1) ∧ w ≠ c k₁ := by
+  by_cases h : c k₁ = 1
+  · exact ⟨-1, Or.inr rfl, by rw [h]; norm_num⟩
+  · exact ⟨1, Or.inl rfl, fun e => h e.symm⟩
+
+/-- **The farthest pair.** Even with one door `c` closed at home, two lawful roads that part after m letters
+stand 2 K^m apart. -/
+theorem farthest (hD : 2 ≤ D) (h0 : 0 < K) (h1 : K < 1) (c : Fin D → ℝ) (m : ℕ) :
+    ∃ s t : Road D, s.sign 0 ≠ c ∧ t.sign 0 ≠ c ∧ Part m s t ∧ dist (place K s) (place K t) = 2 * K ^ m ∧
+      ∀ n, m < n → dist (stop n K s) (stop n K t) = 2 * (K ^ m - K ^ n) := by
+  obtain ⟨k₀, k₁, hk⟩ := exists_two hD
+  obtain ⟨w, hw, hc⟩ := exists_open (k₁ := k₁) c
+  set s := line k₀ k₁ hk w hw same same_unit with hs
+  set t := line k₀ k₁ hk w hw (turnAt m) (turnAt_unit m) with ht
+  have sv : ∀ i k, s.sign i k = if k = k₀ then 1 else if k = k₁ then w else 1 := fun i k => rfl
+  have tv : ∀ i k, t.sign i k = if k = k₀ then turnAt m i else if k = k₁ then w else 1 := fun i k => rfl
+  have d0 : ∀ i, s.sign i k₀ - t.sign i k₀ = if i < m then 0 else 2 := fun i => by
+    rw [sv, tv, ite_eq_left rfl, ite_eq_left rfl]; unfold turnAt; split_ifs <;> norm_num
+  have dk : ∀ i k, k ≠ k₀ → s.sign i k - t.sign i k = 0 := fun i k h => by rw [sv, tv, ite_eq_right h, ite_eq_right h, sub_self]
+  have P : Part m s t := by
+    refine ⟨fun i hi => funext fun k => ?_, fun h => ?_⟩
+    · by_cases hh : k = k₀
+      · have := d0 i; rw [ite_eq_left hi] at this; rw [hh]; linarith
+      · linarith [dk i k hh]
+    · have := d0 m; rw [ite_eq_right (lt_irrefl m), h, sub_self] at this; norm_num at this
+  have hz : ∀ i < m, s.sign i k₀ - t.sign i k₀ = 0 := fun i hi => by rw [d0, ite_eq_left hi]
+  have dm : s.sign m k₀ - t.sign m k₀ = 2 := by rw [d0, ite_eq_right (lt_irrefl m)]
+  refine ⟨s, t, fun h => hc ?_, fun h => hc ?_, P, le_antisymm (in_one_room h0 h1 P.1) ?_, fun n hn => ?_⟩
+  · have := congrFun h k₁; rwa [sv, ite_eq_right hk, ite_eq_left rfl] at this
+  · have := congrFun h k₁; rwa [tv, ite_eq_right hk, ite_eq_left rfl] at this
+  · refine le_trans (le_of_eq ?_) (dist_le_pi_dist _ _ k₀)
+    have ts : ∀ j, s.sign (j + (m + 1)) k₀ - t.sign (j + (m + 1)) k₀ = 2 := fun j => by rw [d0, ite_eq_right (by omega)]
+    rw [Real.dist_eq, place_sub h0 h1, split h0 h1 (diff_two s t k₀) hz, dm]
+    simp_rw [ts]
+    rw [geo h0 h1, abs_of_nonneg] <;> [ring; (have := pow_pos h0 m; have := pow_pos h0 (m + 1); nlinarith)]
+  · obtain ⟨r, rfl⟩ : ∃ r, n = m + 1 + r := ⟨n - (m + 1), by omega⟩
+    have ts : ∀ j, s.sign (m + 1 + j) k₀ - t.sign (m + 1 + j) k₀ = 2 := fun j => by rw [d0, ite_eq_right (by omega)]
+    have v : stop (m + 1 + r) K s k₀ - stop (m + 1 + r) K t k₀ = 2 * (K ^ m - K ^ (m + 1 + r)) := by
+      rw [stop_sub, splitN hz, dm]; simp_rw [ts]; rw [geoN]; ring
+    have pos : 0 ≤ 2 * (K ^ m - K ^ (m + 1 + r)) := by
+      have := pow_le_pow_of_le_one h0.le h1.le (show m ≤ m + 1 + r by omega); linarith
+    refine le_antisymm ((dist_pi_le_iff pos).mpr fun k => ?_) ?_
+    · by_cases hh : k = k₀
+      · rw [hh, Real.dist_eq, v, abs_of_nonneg pos]
+      · rw [Real.dist_eq, stop_sub]; simp_rw [dk _ k hh]; simpa using pos
+    · refine le_trans (le_of_eq ?_) (dist_le_pi_dist _ _ k₀); rw [Real.dist_eq, v, abs_of_nonneg pos]
+
+/-- **The nearest pair.** Two lawful roads that part after m letters and then lean toward each other. -/
+theorem nearest (hD : 2 ≤ D) (h0 : 0 < K) (h1 : K < 1) (c : Fin D → ℝ) (m : ℕ) :
+    ∃ s t : Road D, s.sign 0 ≠ c ∧ t.sign 0 ≠ c ∧ Part m s t ∧
+      dist (place K s) (place K t) = |2 * K ^ m * (1 - 2 * K)| ∧
+      ∀ n, m < n → dist (stop n K s) (stop n K t) = |2 * K ^ m * (1 - 2 * K) + 2 * K ^ n| := by
+  obtain ⟨k₀, k₁, hk⟩ := exists_two hD
+  obtain ⟨w, hw, hc⟩ := exists_open (k₁ := k₁) c
+  set s := line k₀ k₁ hk w hw (turnAt (m + 1)) (turnAt_unit _) with hs
+  set t := line k₀ k₁ hk w hw (lone m) (lone_unit m) with ht
+  have sv : ∀ i k, s.sign i k = if k = k₀ then turnAt (m + 1) i else if k = k₁ then w else 1 := fun i k => rfl
+  have tv : ∀ i k, t.sign i k = if k = k₀ then lone m i else if k = k₁ then w else 1 := fun i k => rfl
+  have d0 : ∀ i, s.sign i k₀ - t.sign i k₀ = if i < m then 0 else if i = m then 2 else -2 := fun i => by
+    rw [sv, tv, ite_eq_left rfl, ite_eq_left rfl]; unfold turnAt lone
+    split_ifs <;> first | omega | norm_num
+  have dk : ∀ i k, k ≠ k₀ → s.sign i k - t.sign i k = 0 := fun i k h => by rw [sv, tv, ite_eq_right h, ite_eq_right h, sub_self]
+  have hz : ∀ i < m, s.sign i k₀ - t.sign i k₀ = 0 := fun i hi => by rw [d0, ite_eq_left hi]
+  have dm : s.sign m k₀ - t.sign m k₀ = 2 := by rw [d0, ite_eq_right (lt_irrefl m), ite_eq_left rfl]
+  have P : Part m s t := by
+    refine ⟨fun i hi => funext fun k => ?_, fun h => ?_⟩
+    · by_cases hh : k = k₀
+      · rw [hh]; linarith [hz i hi]
+      · linarith [dk i k hh]
+    · rw [h, sub_self] at dm; norm_num at dm
+  refine ⟨s, t, fun h => hc ?_, fun h => hc ?_, P, ?_, fun n hn => ?_⟩
+  · have := congrFun h k₁; rwa [sv, ite_eq_right hk, ite_eq_left rfl] at this
+  · have := congrFun h k₁; rwa [tv, ite_eq_right hk, ite_eq_left rfl] at this
+  · have ts : ∀ j, s.sign (j + (m + 1)) k₀ - t.sign (j + (m + 1)) k₀ = -2 := fun j => by
+      rw [d0, ite_eq_right (by omega), ite_eq_right (by omega)]
+    have v : place K s k₀ - place K t k₀ = 2 * K ^ m * (1 - 2 * K) := by
+      rw [place_sub h0 h1, split h0 h1 (diff_two s t k₀) hz, dm]; simp_rw [ts]; rw [geo h0 h1]; ring
+    refine le_antisymm ((dist_pi_le_iff (abs_nonneg _)).mpr fun k => ?_) ?_
+    · by_cases hh : k = k₀
+      · rw [hh, Real.dist_eq, v]
+      · rw [Real.dist_eq, place_sub h0 h1]; simp_rw [dk _ k hh]; simp only [mul_zero, tsum_zero, abs_zero]; exact abs_nonneg _
+    · refine le_trans (le_of_eq ?_) (dist_le_pi_dist _ _ k₀); rw [Real.dist_eq, v]
+  · obtain ⟨r, rfl⟩ : ∃ r, n = m + 1 + r := ⟨n - (m + 1), by omega⟩
+    have ts : ∀ j, s.sign (m + 1 + j) k₀ - t.sign (m + 1 + j) k₀ = -2 := fun j => by
+      rw [d0, ite_eq_right (by omega), ite_eq_right (by omega)]
+    have v : stop (m + 1 + r) K s k₀ - stop (m + 1 + r) K t k₀ = 2 * K ^ m * (1 - 2 * K) + 2 * K ^ (m + 1 + r) := by
+      rw [stop_sub, splitN hz, dm]; simp_rw [ts]; rw [geoN]; ring
+    refine le_antisymm ((dist_pi_le_iff (abs_nonneg _)).mpr fun k => ?_) ?_
+    · by_cases hh : k = k₀
+      · rw [hh, Real.dist_eq, v]
+      · rw [Real.dist_eq, stop_sub]; simp_rw [dk _ k hh]; simp only [mul_zero, sum_const_zero, abs_zero]; exact abs_nonneg _
+    · refine le_trans (le_of_eq ?_) (dist_le_pi_dist _ _ k₀); rw [Real.dist_eq, v]
+
+/-! ### Roads that have stopped -/
+
+theorem in_one_room_stop (h0 : 0 < K) (h1 : K < 1) {m n : ℕ} (hn : m ≤ n) {s t : Road D} (h : ∀ i < m, s.sign i = t.sign i) :
+    dist (stop n K s) (stop n K t) ≤ 2 * (K ^ m - K ^ n) := by
+  obtain ⟨r, rfl⟩ : ∃ r, n = m + r := ⟨n - m, by omega⟩
+  have pm := pow_pos h0 m
+  have q : K ^ r ≤ 1 := pow_le_one₀ h0.le h1.le
+  have e : 2 * (K ^ m - K ^ (m + r)) = K ^ m * (2 * (1 - K ^ r)) := by rw [pow_add]; ring
+  rw [e]
+  refine (dist_pi_le_iff (mul_nonneg pm.le (by linarith))).mpr fun k => ?_
+  rw [Real.dist_eq, stop_sub, sum_range_add,
+    sum_eq_zero fun i hi => by rw [h i (mem_range.mp hi), sub_self, mul_zero], zero_add]
+  have : ∀ j, K ^ (m + j) * (s.sign (m + j) k - t.sign (m + j) k) = K ^ m * (K ^ j * (s.sign (m + j) k - t.sign (m + j) k)) :=
+    fun j => by ring
+  simp_rw [this]
+  rw [← mul_sum, mul_left_comm, abs_mul, abs_of_pos pm]
+  exact mul_le_mul_of_nonneg_left (tailN h0 h1 (fun j => diff_two s t k (m + j)) r) pm.le
+
+theorem apart_stop (h0 : 0 < K) (h1 : K < 1) {m n : ℕ} (hn : m < n) {s t : Road D} (h : Part m s t) :
+    2 * K ^ m * (1 - 2 * K) + 2 * K ^ n ≤ dist (stop n K s) (stop n K t) := by
+  obtain ⟨r, rfl⟩ : ∃ r, n = m + 1 + r := ⟨n - (m + 1), by omega⟩
+  obtain ⟨k, hk⟩ := Function.ne_iff.mp h.2
+  refine le_trans ?_ (dist_le_pi_dist _ _ k)
+  rw [Real.dist_eq, stop_sub]
+  have hz : ∀ i < m, s.sign i k - t.sign i k = 0 := fun i hi => by rw [h.1 i hi, sub_self]
+  rw [splitN hz]
+  have pm := pow_pos h0 m
+  have p1 : 0 < K ^ (m + 1) := pow_pos h0 _
+  have q : 0 < 1 - K := by linarith
+  have a : |K ^ m * ((1 - K) * (s.sign m k - t.sign m k))| = 2 * K ^ m * (1 - K) := by
+    rw [abs_mul, abs_mul, abs_of_pos pm, abs_of_pos q, diff_eq s t k m hk]; ring
+  have c : |K ^ (m + 1) * ((1 - K) * ∑ j ∈ range r, K ^ j * (s.sign (m + 1 + j) k - t.sign (m + 1 + j) k))|
+      ≤ K ^ (m + 1) * (2 * (1 - K ^ r)) := by
+    rw [abs_mul, abs_of_pos p1]
+    exact mul_le_mul_of_nonneg_left (tailN h0 h1 (fun j => diff_two s t k (m + 1 + j)) r) p1.le
+  have tri := abs_sub_abs_le_abs_sub (K ^ m * ((1 - K) * (s.sign m k - t.sign m k)))
+    (-(K ^ (m + 1) * ((1 - K) * ∑ j ∈ range r, K ^ j * (s.sign (m + 1 + j) k - t.sign (m + 1 + j) k))))
+  rw [abs_neg, sub_neg_eq_add, a] at tri
+  have e : K ^ (m + 1) = K ^ m * K := pow_succ K m
+  have e2 : K ^ (m + 1 + r) = K ^ (m + 1) * K ^ r := pow_add K (m + 1) r
+  rw [e2]; nlinarith
+
+/-! ### The breath -/
+
+/-- The narrowest space of a road of `n` letters that may still grow. -/
+noncomputable def space (n : ℕ) (K : ℝ) : ℝ := 2 * K ^ (n - 1) * (1 - 3 * K)
+
+/-- The breath of the living road. -/
+noncomputable def breath (n : ℕ) : ℝ := ((n : ℝ) - 1) / (3 * n)
+
+theorem key_strict (m : ℕ) {x : ℝ} (hx : 0 ≤ x) (h1 : x ≠ 1) :
+    ((m + 1 : ℕ) + 1 : ℝ) * x ^ (m + 1) < 1 + (m + 1 : ℕ) * x ^ (m + 2) := by
+  induction m with
+  | zero =>
+    have : 0 < (x - 1) ^ 2 := by have := sub_ne_zero.mpr h1; positivity
+    norm_num; nlinarith
+  | succ m ih =>
+    have h : 0 ≤ ((m : ℝ) + 2) * x ^ (m + 1) * (x - 1) ^ 2 := by positivity
+    have e : 1 + ((m : ℝ) + 1 + 1) * x ^ (m + 1 + 2) - ((m : ℝ) + 1 + 1 + 1) * x ^ (m + 1 + 1)
+        = (1 + ((m : ℝ) + 1) * x ^ (m + 2) - ((m : ℝ) + 1 + 1) * x ^ (m + 1))
+          + ((m : ℝ) + 2) * x ^ (m + 1) * (x - 1) ^ 2 := by ring
+    push_cast at ih ⊢
+    linarith
+
+/-- **The formula of the breath.** For every road of at least two letters that may still grow,
+no breath leaves a wider narrowest space than `(n - 1) / (3n)`, and every other breath leaves a narrower one. -/
+theorem breath_is_best {n : ℕ} (hn : 2 ≤ n) {K : ℝ} (hK : 0 ≤ K) (hne : K ≠ breath n) :
+    space n K < space n (breath n) := by
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by omega⟩
+  have hb : breath (m + 2) = ((m : ℝ) + 1) / (3 * (m + 2)) := by
+    unfold breath; push_cast; ring_nf
+  have h0 : 0 < breath (m + 2) := by rw [hb]; positivity
+  have hx : 0 ≤ K / breath (m + 2) := by positivity
+  have h1 : K / breath (m + 2) ≠ 1 := by
+    intro h; exact hne ((div_eq_one_iff_eq h0.ne').mp h)
+  have k := key_strict m hx h1
+  set b := breath (m + 2) with hbd
+  set x := K / b with hxd
+  have hKx : K = x * b := by rw [hxd]; field_simp
+  have h3 : 3 * b * ((m : ℝ) + 2) = m + 1 := by rw [hb]; field_simp
+  have hp : 0 < b ^ (m + 1) := by positivity
+  have e : space (m + 2) K * ((m : ℝ) + 2) = 2 * b ^ (m + 1) * (((m : ℝ) + 2) * x ^ (m + 1) - (m + 1) * x ^ (m + 2)) := by
+    have : m + 2 - 1 = m + 1 := by omega
+    rw [space, this, hKx, mul_pow]
+    linear_combination (-2 * x ^ (m + 1) * b ^ (m + 1) * x) * h3
+  have e1 : space (m + 2) b * ((m : ℝ) + 2) = 2 * b ^ (m + 1) := by
+    have : m + 2 - 1 = m + 1 := by omega
+    rw [space, this]
+    linear_combination (-2 * b ^ (m + 1)) * h3
+  have hm : (0 : ℝ) < (m : ℝ) + 2 := by positivity
+  push_cast at k
+  have : space (m + 2) K * ((m : ℝ) + 2) < space (m + 2) b * ((m : ℝ) + 2) := by
+    rw [e, e1]; nlinarith
+  exact lt_of_mul_lt_mul_right this hm.le
+
+/-- What the living road keeps open is one letter's share of the finished room. -/
+theorem kept_open {n : ℕ} (hn : 1 ≤ n) : (1 / 3 : ℝ) - breath n = (1 / n) * (1 / 3) := by
+  have : (n : ℝ) ≠ 0 := by positivity
+  unfold breath; field_simp; ring
+
+/-- Twenty-two letters: the breath is 7/22, and two rooms leave 8/22 between them. -/
+theorem twenty_two : breath 22 = 7 / 22 ∧ 1 - 2 * breath 22 = 8 / 22 := by
+  unfold breath; norm_num
+
+theorem powers {K : ℝ} (h1 : 1 / 3 ≤ K) (h2 : K ≤ 1 / 2) {n : ℕ} (hn : 1 ≤ n) :
+    K ^ n - (1 / 3) ^ n ≤ K - 1 / 3 := by
+  induction n, hn using Nat.le_induction with
+  | base => simp
+  | succ n hn ih =>
+    have a : (0 : ℝ) ≤ (1 / 3) ^ n := by positivity
+    have b : ((1 : ℝ) / 3) ^ n ≤ 1 / 3 := by
+      calc ((1 : ℝ) / 3) ^ n ≤ (1 / 3) ^ 1 := pow_le_pow_of_le_one (by norm_num) (by norm_num) hn
+        _ = 1 / 3 := by norm_num
+    have e : K ^ (n + 1) - (1 / 3) ^ (n + 1) = K * (K ^ n - (1 / 3) ^ n) + (1 / 3) ^ n * (K - 1 / 3) := by ring
+    rw [e]
+    have c1 : K * (K ^ n - (1 / 3) ^ n) ≤ K * (K - 1 / 3) := mul_le_mul_of_nonneg_left ih (by linarith)
+    have c2 : K * (K - 1 / 3) ≤ 1 / 2 * (K - 1 / 3) := mul_le_mul_of_nonneg_right h2 (by linarith)
+    have c3 : (1 / 3 : ℝ) ^ n * (K - 1 / 3) ≤ 1 / 3 * (K - 1 / 3) := mul_le_mul_of_nonneg_right b (by linarith)
+    linarith
+
+/-- A road that has stopped at `n` letters: at a breath of 1/3 all its spaces are equal. -/
+theorem finished_equal {n : ℕ} (hn : 2 ≤ n) :
+    (∀ d ≤ n - 2, 2 * (1 / 3 : ℝ) ^ d * (1 - 3 * (1 / 3) + 2 * (1 / 3) ^ (n - d)) = 4 / 3 ^ n) ∧
+      2 * (1 / 3 : ℝ) ^ (n - 1) * (1 - 1 / 3) = 4 / 3 ^ n := by
+  constructor
+  · intro d hd
+    have h : (1 / 3 : ℝ) ^ d * (1 / 3) ^ (n - d) = (1 / 3) ^ n := by
+      rw [← pow_add]; congr 1; omega
+    have e : (1 / 3 : ℝ) ^ n = 1 / 3 ^ n := by rw [div_pow, one_pow]
+    calc _ = 4 * ((1 / 3 : ℝ) ^ d * (1 / 3) ^ (n - d)) := by ring
+      _ = 4 / 3 ^ n := by rw [h, e]; ring
+  · obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+    have e : (1 / 3 : ℝ) ^ m = 1 / 3 ^ m := by rw [div_pow, one_pow]
+    simp only [Nat.add_sub_cancel]
+    rw [e, pow_succ]; field_simp; norm_num
+
+/-- And no other breath up to one half does as well: one of its spaces is narrower. -/
+theorem finished_best {n : ℕ} (hn : 2 ≤ n) {K : ℝ} (hK : 0 ≤ K) (h2 : K ≤ 1 / 2) (hne : K ≠ 1 / 3) :
+    2 * K ^ (n - 1) * (1 - K) < 4 / 3 ^ n ∨ 2 * (1 - 3 * K + 2 * K ^ n) < 4 / 3 ^ n := by
+  have e : (4 : ℝ) / 3 ^ n = 4 * (1 / 3) ^ n := by rw [div_pow, one_pow]; ring
+  rcases lt_or_gt_of_ne hne with h | h
+  · left
+    obtain ⟨m, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by omega⟩
+    have : m + 2 - 1 = m + 1 := by omega
+    rw [this, e]
+    have p : K ^ m ≤ (1 / 3 : ℝ) ^ m := pow_le_pow_left₀ hK h.le m
+    have q : K * (1 - K) < 1 / 3 * (2 / 3) := by nlinarith
+    have q0 : 0 ≤ K * (1 - K) := by nlinarith
+    have r0 : (0 : ℝ) < (1 / 3) ^ m := by positivity
+    calc 2 * K ^ (m + 1) * (1 - K) = 2 * (K ^ m * (K * (1 - K))) := by ring
+      _ ≤ 2 * ((1 / 3) ^ m * (K * (1 - K))) := by nlinarith [mul_le_mul_of_nonneg_right p q0]
+      _ < 2 * ((1 / 3) ^ m * (1 / 3 * (2 / 3))) := by nlinarith [mul_lt_mul_of_pos_left q r0]
+      _ = 4 * (1 / 3) ^ (m + 2) := by ring
+  · right
+    have p := powers h.le h2 (show 1 ≤ n by omega)
+    rw [e]; linarith
+
+
+/-! ### The body and the breath together -/
+
+/-- `g` is a space between two distances: one pair of roads parts after m letters, with m below n,
+and another pair still shares one letter more. All four roads are lawful, and none begins with the closed door `c`. -/
+def Gap (n : ℕ) (K : ℝ) (c : Fin D → ℝ) (g : ℝ) : Prop :=
+  ∃ m < n, ∃ s t s' t' : Road D, (s.sign 0 ≠ c ∧ t.sign 0 ≠ c ∧ s'.sign 0 ≠ c ∧ t'.sign 0 ≠ c) ∧
+    Part m s t ∧ (∀ i < m + 1, s'.sign i = t'.sign i) ∧
+    g = dist (place K s) (place K t) - dist (place K s') (place K t')
+
+/-- The same for roads that have stopped at n letters. Here the distances themselves count too:
+two different places must also be told apart. -/
+def GapStop (n : ℕ) (K : ℝ) (c : Fin D → ℝ) (g : ℝ) : Prop :=
+  (∃ m, m + 1 < n ∧ ∃ s t s' t' : Road D, (s.sign 0 ≠ c ∧ t.sign 0 ≠ c ∧ s'.sign 0 ≠ c ∧ t'.sign 0 ≠ c) ∧
+    Part m s t ∧ (∀ i < m + 1, s'.sign i = t'.sign i) ∧
+    g = dist (stop n K s) (stop n K t) - dist (stop n K s') (stop n K t')) ∨
+  ∃ m < n, ∃ s t : Road D, (s.sign 0 ≠ c ∧ t.sign 0 ≠ c) ∧ Part m s t ∧ g = dist (stop n K s) (stop n K t)
+
+/-- For 1 - 3K at least 0, every space is at least the one in the formula. -/
+theorem gap_ge {n : ℕ} (h0 : 0 < K) (h1 : K ≤ 1 / 3) {c : Fin D → ℝ} {g : ℝ} (h : Gap n K c g) : space n K ≤ g := by
+  obtain ⟨m, hm, s, t, s', t', -, P, Q, rfl⟩ := h
+  have a := apart h0 (by linarith) P
+  have b := in_one_room h0 (by linarith) Q
+  have p : K ^ (n - 1) ≤ K ^ m := pow_le_pow_of_le_one h0.le (by linarith) (by omega)
+  have e : K ^ (m + 1) = K ^ m * K := pow_succ K m
+  unfold space
+  nlinarith [mul_le_mul_of_nonneg_right p (show 0 ≤ 1 - 3 * K by linarith)]
+
+/-- And that space really occurs, between lawful roads. -/
+theorem gap_occurs (hD : 2 ≤ D) {n : ℕ} (hn : 1 ≤ n) (h0 : 0 < K) (h1 : K ≤ 1 / 2) (c : Fin D → ℝ) :
+    Gap n K c (space n K) := by
+  obtain ⟨s, t, a, b, P, d, -⟩ := nearest hD h0 (by linarith) c (n - 1)
+  obtain ⟨s', t', a', b', P', d', -⟩ := farthest hD h0 (by linarith) c (n - 1 + 1)
+  refine ⟨n - 1, by omega, s, t, s', t', ⟨a, b, a', b'⟩, P, P'.1, ?_⟩
+  have p := pow_pos h0 (n - 1)
+  rw [d, d', abs_of_nonneg (mul_nonneg (by positivity) (by linarith)), pow_succ]; unfold space; ring
+
+/-- **The living road, from the ground up.** In two or more directions, with one door closed at home, look at the first
+n letters of roads without end. At K = (n - 1)/(3n) every space between two kinds of distance is at least
+`space n (breath n)`, and this one occurs. At every other K between 0 and 1 some space is narrower. -/
+theorem the_living_road (hD : 2 ≤ D) {n : ℕ} (hn : 2 ≤ n) (c : Fin D → ℝ) :
+    (∀ g, Gap n (breath n) c g → space n (breath n) ≤ g) ∧ Gap n (breath n) c (space n (breath n)) ∧
+      ∀ K, 0 < K → K < 1 → K ≠ breath n → ∃ g, Gap n K c g ∧ g < space n (breath n) := by
+  have n2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  have b0 : 0 < breath n := by unfold breath; exact div_pos (by linarith) (by linarith)
+  have b1 : breath n ≤ 1 / 3 := by unfold breath; rw [div_le_iff₀ (by linarith)]; linarith
+  refine ⟨fun g h => gap_ge b0 b1 h, gap_occurs hD (by omega) b0 (by linarith) c, fun K h0 h1 hne => ?_⟩
+  by_cases h2 : K ≤ 1 / 2
+  · exact ⟨_, gap_occurs hD (by omega) h0 h2 c, breath_is_best hn h0.le hne⟩
+  · have pos : 0 ≤ space n (breath n) := by
+      unfold space; exact mul_nonneg (by positivity) (by linarith)
+    push Not at h2
+    obtain ⟨s, t, a, b, P, d, -⟩ := nearest hD h0 h1 c 0
+    obtain ⟨s', t', a', b', P', d', -⟩ := farthest hD h0 h1 c (0 + 1)
+    refine ⟨_, ⟨0, by omega, s, t, s', t', ⟨a, b, a', b'⟩, P, P'.1, rfl⟩, lt_of_lt_of_le ?_ pos⟩
+    rw [d, d', abs_of_nonpos (by simp only [pow_zero]; linarith)]; simp only [pow_zero, zero_add, pow_one]; linarith
+
+/-- **The finished road, from the ground up.** For roads that stop at n letters every space is at least 4/3^n at K = 1/3,
+and at every other K up to 1/2 some space is narrower. -/
+theorem the_finished_road (hD : 2 ≤ D) {n : ℕ} (hn : 2 ≤ n) (c : Fin D → ℝ) :
+    (∀ g, GapStop n (1 / 3) c g → 4 / 3 ^ n ≤ g) ∧ GapStop n (1 / 3) c (4 / 3 ^ n) ∧
+      ∀ K, 0 < K → K ≤ 1 / 2 → K ≠ 1 / 3 → ∃ g, GapStop n K c g ∧ g < 4 / 3 ^ n := by
+  have e : (4 : ℝ) / 3 ^ n = 4 * (1 / 3) ^ n := by rw [div_pow, one_pow]; ring
+  have last : ∀ K : ℝ, 0 < K → K ≤ 1 / 2 → GapStop n K c (2 * K ^ (n - 1) * (1 - K)) := fun K h0 h1 => by
+    obtain ⟨s, t, a, b, P, -, d⟩ := nearest hD h0 (by linarith) c (n - 1)
+    refine Or.inr ⟨n - 1, by omega, s, t, ⟨a, b⟩, P, ?_⟩
+    have p := pow_pos h0 (n - 1)
+    have q : K ^ n = K ^ (n - 1) * K := by rw [← pow_succ]; congr 1; omega
+    rw [d n (by omega), abs_of_nonneg (add_nonneg (mul_nonneg (by positivity) (by linarith)) (by positivity)), q]; ring
+  refine ⟨fun g h => ?_, ?_, fun K h0 h2 hne => ?_⟩
+  · rw [e]
+    rcases h with ⟨m, hm, s, t, s', t', -, P, Q, rfl⟩ | ⟨m, hm, s, t, -, P, rfl⟩
+    · have a := apart_stop (K := 1 / 3) (by norm_num) (by norm_num) (show m < n by omega) P
+      have b := in_one_room_stop (K := 1 / 3) (by norm_num) (by norm_num) (show m + 1 ≤ n by omega) Q
+      rw [pow_succ] at b; linarith
+    · have a := apart_stop (K := 1 / 3) (by norm_num) (by norm_num) hm P
+      have p : (1 / 3 : ℝ) ^ (n - 1) ≤ (1 / 3) ^ m := pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)
+      have q : (1 / 3 : ℝ) ^ n = (1 / 3) ^ (n - 1) * (1 / 3) := by rw [← pow_succ]; congr 1; omega
+      linarith
+  · have := last (1 / 3) (by norm_num) (by norm_num)
+    rwa [(finished_equal hn).2] at this
+  · rcases finished_best hn h0.le h2 hne with h | h
+    · exact ⟨_, last K h0 h2, h⟩
+    · obtain ⟨s, t, a, b, P, -, d⟩ := nearest hD h0 (by linarith) c 0
+      obtain ⟨s', t', a', b', P', -, d'⟩ := farthest hD h0 (by linarith) c (0 + 1)
+      refine ⟨_, Or.inl ⟨0, by omega, s, t, s', t', ⟨a, b, a', b'⟩, P, P'.1, rfl⟩, ?_⟩
+      have p := pow_pos h0 n
+      rw [d n (by omega), d' n (by omega), abs_of_nonneg (by simp only [pow_zero]; linarith)]
+      simp only [pow_zero, zero_add, pow_one]; linarith
+
+end Golem
+
+#print axioms Golem.turned
+#print axioms Golem.in_one_room
+#print axioms Golem.apart
+#print axioms Golem.farthest
+#print axioms Golem.nearest
+#print axioms Golem.in_one_room_stop
+#print axioms Golem.apart_stop
+#print axioms Golem.breath_is_best
+#print axioms Golem.kept_open
+#print axioms Golem.twenty_two
+#print axioms Golem.the_living_road
+#print axioms Golem.the_finished_road

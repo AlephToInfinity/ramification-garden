@@ -36,7 +36,7 @@ The [finite proofs](proofs/only-home/README.md) cover centres of legal four-lett
 | `proofs/general-hypercube/machine-checked/` | The Lean and Rocq files for that theorem, with a script that reruns every check |
 | `proofs/breathing-room/` | The machine-checked proofs, in Lean, of what stays when the cube breathes, and of The Breathing Room |
 | `proofs/zero-to-pi/` | The breath from 0 to π: the cube in Lean, the leap in two written proofs, and what was known before |
-| `proofs/formulas-of-the-breath/` | The programs and results behind that page. Tests, written arguments, and one small Lean proof about the living road |
+| `proofs/formulas-of-the-breath/` | The programs and results behind that page. Tests, written arguments, and a Lean proof of the exact breath from the walking rule up |
 | `LICENSE`, `LICENSE-CC-BY-4.0.txt` | How you may reuse everything here. See below |
 | `tests/` | Run `node tests/test.js` |
 

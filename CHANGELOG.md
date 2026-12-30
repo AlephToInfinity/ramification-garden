@@ -1,3 +1,9 @@
+## 29 December 2026, the body and the breath
+
+- A new part on `the-formulas-of-the-breath.html`: rooms inside rooms, drawn in two directions, with a slider for their size. The gardener asked for the shape of the golem, the geometry under the formula of the breath.
+- New Lean file `proofs/formulas-of-the-breath/TheBodyAndTheBreath.lean`. It proves the best breath for the living road and the finished road from the walking rule up. Before, the geometry was a written argument.
+- No seed, earlier formula, earlier proof or proof-map place was changed.
+
 ## 29 December 2026, the formulas of the breath
 
 - New page `the-formulas-of-the-breath.html`: a traveller on a cube whose shape remembers every step. Closed off it goes round for ever, and two buttons let the world in or let the world turn. Below it stand the formulas, each with who found it and how sure we are.
