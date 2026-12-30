@@ -1,6 +1,6 @@
 # The formulas of the breath: programs and results
 
-[See the traveller walk](https://alephtoinfinity.github.io/ramification-garden/the-formulas-of-the-breath.html). These are tests and written arguments. Nothing here is machine-checked, and no human mathematician has reviewed it.
+[See the traveller walk](https://alephtoinfinity.github.io/ramification-garden/the-formulas-of-the-breath.html). These are tests, written arguments and one small Lean proof. No human mathematician has reviewed them.
 
 A traveller stands at one of the eight corners of a cube. Its shape has three pairs of arms, each pair 1 long in all. At every step both arms of a pair are halved, and one half is added to the arm on the side of the new corner. The longer arm shows the last side, so the shape can be read back step by step. The difference between two arms shows how strong a habit is.
 
@@ -13,6 +13,19 @@ A traveller stands at one of the eight corners of a cube. Its shape has three pa
 | `world_turns.py` | Doors with turning arrows, on the cube from all 52,488 beginnings, and a million steps on an endless grid |
 
 Run each with `python3 name.py`. Nothing needs to be installed. The files ending in `_result.txt` hold what they print. In the programs, "experiments 001 and 002" are ChatGPT's first tests of the shape that remembers. Claude wrote these programs separately and found the same numbers.
+
+## The living road, in Lean
+
+`TheLivingRoad.lean` was checked with Lean 4.34.1 and Mathlib. It uses only the three standard axioms, and a deliberately wrong version is refused. It proves:
+
+- `breath_is_best`: for a road of n letters that may still grow, with n at least 2, (n - 1)/(3n) leaves the widest narrowest space, and every other breath leaves a narrower one.
+- `kept_open`: the difference from 1/3 is exactly 1/n of that room.
+- `twenty_two`: for 22 letters the breath is 7/22, and two rooms leave 8/22 between them.
+- `finished_equal` and `finished_best`: for a road that has stopped, all spaces are equal at 1/3, and no other breath up to 1/2 does as well.
+
+The file takes the expressions for the spaces as given. That these are the right expressions for the roads is a written argument with exact tests, and not part of the Lean proof.
+
+To check it, put the file into a Lean project with Mathlib and run `lake env lean TheLivingRoad.lean`.
 
 ## The arguments in short
 

@@ -2,8 +2,8 @@
 
 - New page `the-formulas-of-the-breath.html`: a traveller on a cube whose shape remembers every step. Closed off it goes round for ever, and two buttons let the world in or let the world turn. Below it stand the formulas, each with who found it and how sure we are.
 - The gardener brought the question and asked how the world can meet movement. ChatGPT wrote the first formulas and found the shape that remembers. Claude added the meetings, the coin, the fifth line and the turning doors.
-- The turning doors are known mathematics, the rotor-router walk of 1996, and the page says so. Nothing on the page is machine-checked.
-- New folder `proofs/formulas-of-the-breath` with the programs and their results.
+- The turning doors are known mathematics, the rotor-router walk of 1996, and the page says so. One result, the best breath for the living road and the finished road, is machine-checked in Lean. ChatGPT had noted that it was not verified yet.
+- New folder `proofs/formulas-of-the-breath` with the programs, their results and `TheLivingRoad.lean`.
 - The home page has ten ways in. No seed, formula, proof or proof-map place was added or changed.
 
 ## 29 December 2026, the address of the way home
