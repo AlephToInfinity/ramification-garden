@@ -470,7 +470,8 @@ window.PROOF_NODES=[
       "golem.twentytwo",
       "golem.tree",
       "golem.line",
-      "golem.sevens"
+      "golem.sevens",
+      "golem.border"
     ],
     "requires": [
       "breathing-room"

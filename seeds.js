@@ -2669,9 +2669,18 @@ window.GARDEN={
      "id": "golem.sevens",
      "name": "Seven, seven, seven, one",
      "formula": "1 − 3·(n − 1)/(3n) = 1/n",
-     "plain": "On that line, three rooms of the living road leave exactly one letter's share open. For 22 letters: three rooms of 7, and 1 part shared by the two gaps. The finished road, with K = 1/3, leaves nothing.",
+     "plain": "On that line, the three rooms of the living road leave exactly one letter's share open, at every step and in every room. For 22 letters: three rooms of 7, and 1 part shared by the two gaps. The finished road, with K = 1/3, leaves nothing.",
      "evidence": "machine-checked (Lean only)",
      "source": "Claude, TheBodyAndTheBreath.lean: one_share_on_the_line",
+     "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/formulas-of-the-breath"
+    },
+    {
+     "id": "golem.border",
+     "name": "The border at one third",
+     "formula": "1/3 ≤ K < 1/2:   no line keeps all distances up to fixed factors",
+     "plain": "At K = 1/3 the dimension is exactly 1, and still the endless roads of four letters cannot be laid on a line in any way that keeps every distance up to two fixed factors. In any order along the line, neighbours must cross between rooms at every depth, and each depth asks for at least the same length. There are endlessly many depths.",
+     "evidence": "machine-checked (Lean only)",
+     "source": "ChatGPT, written argument (critical boundary); Claude, TheBodyAndTheBreath.lean: not_on_a_line",
      "proof": "https://github.com/AlephToInfinity/ramification-garden/tree/main/proofs/formulas-of-the-breath"
     }
    ],

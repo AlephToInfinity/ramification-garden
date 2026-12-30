@@ -1,3 +1,9 @@
+## 29 December 2026, the border at one third
+
+- ChatGPT found why no line can keep the distances of the finished road, although its dimension is exactly 1. `TheBodyAndTheBreath.lean` now proves it as `not_on_a_line`, for K from 1/3 on and below 1/2. Its earlier statements are unchanged.
+- A new card on `everything-all-at-once.html`, and one new statement under "The body and the breath" (213 formulas, 97 on the proof map).
+- Corrected: the living road leaves 1/n open at every step and in every room, not 1/n of the line once and for all. ChatGPT noticed it.
+
 ## 29 December 2026, Everything All At Once
 
 - New page `everything-all-at-once.html`: a world of four letters, drawn on a plane, lies down on a line. The gardener imagined it and named the page. ChatGPT asked whether dimension is how information relates to itself.

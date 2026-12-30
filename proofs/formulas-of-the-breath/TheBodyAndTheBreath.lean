@@ -877,6 +877,201 @@ theorem one_share_on_the_line {n : ℕ} (hn : 1 ≤ n) : 1 - 3 * breath n = 1 / 
   have : (n : ℝ) ≠ 0 := by positivity
   unfold breath; field_simp; ring
 
+/-! ### The critical boundary: at 1/3 and above, no line keeps the distances. The argument is ChatGPT's. -/
+
+/-- The next step after `v`, for each of the three ways on. -/
+def nxt (v : Fin 2 → ℝ) (d : Fin 3) : Fin 2 → ℝ := if d = 0 then v else if d = 1 then ![v 0, -v 1] else ![-v 0, v 1]
+
+/-- The road that takes the ways `t 0, t 1, t 2, ...`. -/
+def walk (c : Fin 2 → ℝ) (t : ℕ → Fin 3) : ℕ → Fin 2 → ℝ
+  | 0 => nxt (-c) (t 0)
+  | i + 1 => nxt (walk c t i) (t (i + 1))
+
+theorem nxt_unit {v : Fin 2 → ℝ} (hv : ∀ k, v k = 1 ∨ v k = -1) (d : Fin 3) (k : Fin 2) : nxt v d k = 1 ∨ nxt v d k = -1 := by
+  have h0 := hv 0; have h1 := hv 1
+  unfold nxt; split_ifs <;> fin_cases k <;> simp <;> first | exact h0 | exact h1 | (rcases h0 with h | h <;> simp [h]) | (rcases h1 with h | h <;> simp [h])
+
+theorem nxt_rule {v : Fin 2 → ℝ} (hv : ∀ k, v k = 1 ∨ v k = -1) (d : Fin 3) : nxt v d ≠ -v := by
+  intro h
+  have h0 := congrFun h 0; have h1 := congrFun h 1
+  have a := hv 0; have b := hv 1
+  unfold nxt at h0 h1
+  split_ifs at h0 h1 <;> simp at h0 h1 <;> rcases a with a | a <;> rcases b with b | b <;>
+    first | (rw [a] at h0; norm_num at h0) | (rw [b] at h1; norm_num at h1)
+
+theorem nxt_inj {v : Fin 2 → ℝ} (hv : ∀ k, v k = 1 ∨ v k = -1) {d e : Fin 3} (h : nxt v d = nxt v e) : d = e := by
+  have h0 := congrFun h 0; have h1 := congrFun h 1
+  have a := hv 0; have b := hv 1
+  unfold nxt at h0 h1
+  fin_cases d <;> fin_cases e <;> simp at h0 h1 ⊢ <;> rcases a with a | a <;> rcases b with b | b <;>
+    first | (rw [a] at h0; norm_num at h0) | (rw [b] at h1; norm_num at h1)
+
+theorem walk_unit {c : Fin 2 → ℝ} (hc : ∀ k, c k = 1 ∨ c k = -1) (t : ℕ → Fin 3) : ∀ i k, walk c t i k = 1 ∨ walk c t i k = -1
+  | 0 => nxt_unit (fun k => by rcases hc k with h | h <;> simp [h]) _
+  | i + 1 => nxt_unit (walk_unit hc t i) _
+
+/-- Every choice of ways is a lawful road. -/
+def road (c : Fin 2 → ℝ) (hc : ∀ k, c k = 1 ∨ c k = -1) (t : ℕ → Fin 3) : Road 2 where
+  sign := walk c t
+  unit := walk_unit hc t
+  rule i := nxt_rule (walk_unit hc t i) _
+
+theorem road_open (c : Fin 2 → ℝ) (hc : ∀ k, c k = 1 ∨ c k = -1) (t : ℕ → Fin 3) : (road c hc t).sign 0 ≠ c := by
+  have := nxt_rule (v := -c) (fun k => by rcases hc k with h | h <;> simp [h]) (t 0)
+  rwa [neg_neg] at this
+
+theorem road_part (c : Fin 2 → ℝ) (hc : ∀ k, c k = 1 ∨ c k = -1) {t u : ℕ → Fin 3} {m : ℕ} (h : ∀ i < m, t i = u i) (ne : t m ≠ u m) :
+    Part m (road c hc t) (road c hc u) := by
+  have eq : ∀ i < m, walk c t i = walk c u i := fun i => by
+    induction i with
+    | zero => intro hi; simp only [walk, h 0 hi]
+    | succ i ih => intro hi; simp only [walk, h (i + 1) hi, ih (by omega)]
+  refine ⟨eq, fun e => ne ?_⟩
+  change walk c t m = walk c u m at e
+  cases m with
+  | zero => exact nxt_inj (v := -c) (fun k => by rcases hc k with h | h <;> simp [h]) e
+  | succ m => simp only [walk, eq m (by omega)] at e; exact nxt_inj (walk_unit hc u m) e
+
+/-- A list that visits many classes must change class often. -/
+theorem changes {α : Type*} [DecidableEq α] (p : ℕ → α) (n : ℕ) :
+    ((range (n + 1)).image p).card ≤ 1 + ((range n).filter fun i => p i ≠ p (i + 1)).card := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [range_add_one (n := n + 1), image_insert, range_add_one (n := n), filter_insert]
+    by_cases h : p n = p (n + 1)
+    · rw [ite_eq_right (by simpa using h), insert_eq_of_mem (mem_image.2 ⟨n, by simp, h⟩)]
+      rw [← range_add_one]; exact ih
+    · rw [ite_eq_left h]
+      have e : (insert n ((range n).filter fun i => p i ≠ p (i + 1))).card = ((range n).filter fun i => p i ≠ p (i + 1)).card + 1 :=
+        card_insert_of_notMem (by simp)
+      have e' := card_insert_le (p (n + 1)) ((insert n (range n)).image p)
+      rw [← range_add_one (n := n)] at e' ⊢
+      omega
+
+/-- The parts of one distance, shared out over the scales, never add up to more than it. -/
+theorem shares (h0 : 0 < K) (j N : ℕ) : ∑ m ∈ (range N).filter (fun m => j ≤ m), (1 - K) * K ^ m ≤ K ^ j := by
+  have : ∀ N, j ≤ N → ∑ m ∈ (range N).filter (fun m => j ≤ m), (1 - K) * K ^ m = K ^ j - K ^ N := fun N hN => by
+    induction N, hN using Nat.le_induction with
+    | base => rw [filter_eq_empty_iff.2 fun m hm => by simp at hm; omega]; simp
+    | succ N hN ih => rw [range_add_one, filter_insert, ite_eq_left hN, sum_insert (by simp), ih, pow_succ]; ring
+  rcases le_total j N with h | h
+  · rw [this N h]; linarith [pow_pos h0 N]
+  · rw [filter_eq_empty_iff.2 fun m hm => by simp at hm; omega]; simpa using (pow_pos h0 j).le
+
+/-- **The critical boundary.** For K from 1/3 on, and below 1/2, the endless roads of four letters cannot be laid on a line
+in any way that keeps every distance up to two fixed factors. At K = 1/3 their dimension is exactly 1, and still it is impossible. -/
+theorem not_on_a_line (h1 : 1 / 3 ≤ K) (h2 : K < 1 / 2) (c : Fin 2 → ℝ) (hc : ∀ k, c k = 1 ∨ c k = -1) :
+    ¬ ∃ (f : Road 2 → ℝ) (a b : ℝ), 0 < a ∧ ∀ s t : Road 2, s.sign 0 ≠ c → t.sign 0 ≠ c →
+      a * dist (place K s) (place K t) ≤ |f s - f t| ∧ |f s - f t| ≤ b * dist (place K s) (place K t) := by
+  classical
+  rintro ⟨f, a, b, ha, hf⟩
+  have h0 : 0 < K := by linarith
+  have hK : K < 1 := by linarith
+  set C := a * (2 * (1 - 2 * K)) with hC
+  have C0 : 0 < C := by have : 0 < 1 - 2 * K := by linarith
+                        positivity
+  have main : ∀ N : ℕ, 0 < N → C * (1 - K) * (2 * N) ≤ |b| * 2 := fun N hN => by
+    let ext : (Fin N → Fin 3) → ℕ → Fin 3 := fun w i => if h : i < N then w ⟨i, h⟩ else 0
+    let g : (Fin N → Fin 3) → ℝ := fun w => f (road c hc (ext w))
+    -- two different words part somewhere, and there they are apart
+    have first : ∀ w w', w ≠ w' → ∃ j < N, (∀ i < j, ext w i = ext w' i) ∧ ext w j ≠ ext w' j := fun w w' ne => by
+      obtain ⟨k, hk⟩ := Function.ne_iff.1 ne
+      have ex : ∃ j, ext w j ≠ ext w' j := ⟨k, by simpa [ext, k.2] using hk⟩
+      exact ⟨Nat.find ex, lt_of_le_of_lt (Nat.find_min' ex (by simpa [ext, k.2] using hk)) k.2,
+        fun i hi => not_not.1 (Nat.find_min ex hi), Nat.find_spec ex⟩
+    have low : ∀ w w' j, (∀ i < j, ext w i = ext w' i) → ext w j ≠ ext w' j → C * K ^ j ≤ |g w - g w'| := fun w w' j e ne => by
+      have := apart h0 hK (road_part c hc e ne)
+      refine le_trans ?_ (hf _ _ (road_open c hc _) (road_open c hc _)).1
+      calc C * K ^ j = a * (2 * K ^ j * (1 - 2 * K)) := by rw [hC]; ring
+        _ ≤ _ := mul_le_mul_of_nonneg_left this ha.le
+    have inj : Function.Injective g := fun w w' e => by
+      by_contra ne
+      obtain ⟨j, -, h, h'⟩ := first w w' ne
+      have := low w w' j h h'
+      rw [e, sub_self, abs_zero] at this
+      linarith [mul_pos C0 (pow_pos h0 j)]
+    -- put them in order along the line
+    let S : Finset ℝ := univ.image g
+    have cS : S.card = 3 ^ N := by rw [card_image_of_injective _ inj]; simp
+    have three : 0 < 3 ^ N := by positivity
+    let o := S.orderEmbOfFin cS
+    have pre : ∀ i, ∃ w, g w = o i := fun i => by
+      obtain ⟨w, -, e⟩ := mem_image.1 (S.orderEmbOfFin_mem cS i); exact ⟨w, e⟩
+    choose y hy using pre
+    let x : ℕ → Fin N → Fin 3 := fun i => if h : i < 3 ^ N then y ⟨i, h⟩ else fun _ => 0
+    have gx : ∀ i (h : i < 3 ^ N), g (x i) = o ⟨i, h⟩ := fun i h => by simp only [x, h, dite_true, hy]
+    have up : ∀ i, i + 1 < 3 ^ N → g (x i) < g (x (i + 1)) := fun i h => by
+      rw [gx i (by omega), gx (i + 1) h]; exact o.strictMono (by simp [Fin.lt_def])
+    have all : ∀ w, ∃ i < 3 ^ N, x i = w := fun w => by
+      have : g w ∈ Set.range o := by rw [S.range_orderEmbOfFin cS]; simp [S]
+      obtain ⟨i, hi⟩ := this
+      exact ⟨i, i.2, inj (by rw [gx i i.2]; exact hi)⟩
+    obtain ⟨M, hM⟩ : ∃ M, 3 ^ N = M + 1 := ⟨3 ^ N - 1, by omega⟩
+    -- the beginnings of length m + 1
+    let p : (m : ℕ) → ℕ → Fin (m + 1) → Fin 3 := fun m i j => ext (x i) j
+    let A : ℕ → Finset ℕ := fun m => (range M).filter fun i => p m i ≠ p m (i + 1)
+    have many : ∀ m < N, 3 ^ (m + 1) ≤ 1 + (A m).card := fun m hm => by
+      have : (range (M + 1)).image (p m) = univ := by
+        refine eq_univ_of_forall fun q => ?_
+        obtain ⟨i, hi, e⟩ := all fun k => if h : (k : ℕ) < m + 1 then q ⟨k, h⟩ else 0
+        refine mem_image.2 ⟨i, mem_range.2 (hM ▸ hi), funext fun j => ?_⟩
+        have hj : (j : ℕ) < N := by omega
+        simp only [p, ext, e, hj, dite_true, j.2]
+      have := this ▸ changes (p m) M
+      simpa using this
+    -- each neighbour pays for all the scales it crosses
+    have pay : ∀ i ∈ range M, ∑ m ∈ range N, (if p m i ≠ p m (i + 1) then C * ((1 - K) * K ^ m) else 0) ≤ g (x (i + 1)) - g (x i) := fun i hi => by
+      have hi' : i + 1 < 3 ^ N := by have := mem_range.1 hi; omega
+      have lt := up i hi'
+      obtain ⟨j, -, h, h'⟩ := first (x i) (x (i + 1)) fun e => by rw [e] at lt; exact lt.false
+      have d := low _ _ j h h'
+      rw [abs_sub_comm, abs_of_pos (by linarith)] at d
+      refine le_trans ?_ d
+      rw [← sum_filter]
+      have sub : (range N).filter (fun m => p m i ≠ p m (i + 1)) ⊆ (range N).filter fun m => j ≤ m := fun m hm => by
+        rw [mem_filter] at hm ⊢
+        refine ⟨hm.1, not_lt.1 fun lt => hm.2 (funext fun k => h k (by omega))⟩
+      calc _ ≤ ∑ m ∈ (range N).filter (fun m => j ≤ m), C * ((1 - K) * K ^ m) :=
+            sum_le_sum_of_subset_of_nonneg sub fun m _ _ => by have := pow_pos h0 m; have : 0 < 1 - K := by linarith
+                                                               positivity
+        _ = C * ∑ m ∈ (range N).filter (fun m => j ≤ m), (1 - K) * K ^ m := by rw [mul_sum]
+        _ ≤ _ := mul_le_mul_of_nonneg_left (shares h0 j N) C0.le
+    have total : ∑ i ∈ range M, (g (x (i + 1)) - g (x i)) ≤ |b| * 2 := by
+      rw [sum_range_sub fun i => g (x i)]
+      have B := (hf _ _ (road_open c hc (ext (x M))) (road_open c hc (ext (x 0)))).2
+      have D := in_one_room h0 hK (m := 0) (s := road c hc (ext (x M))) (t := road c hc (ext (x 0))) (by simp)
+      rw [pow_zero, mul_one] at D
+      calc _ ≤ _ := le_abs_self _
+        _ ≤ _ := B
+        _ ≤ |b| * dist (place K (road c hc (ext (x M)))) (place K (road c hc (ext (x 0)))) := mul_le_mul_of_nonneg_right (le_abs_self b) dist_nonneg
+        _ ≤ _ := mul_le_mul_of_nonneg_left D (abs_nonneg b)
+    refine le_trans ?_ ((sum_le_sum pay).trans total)
+    rw [sum_comm]
+    have each : ∀ m ∈ range N, C * (1 - K) * 2 ≤ ∑ i ∈ range M, (if p m i ≠ p m (i + 1) then C * ((1 - K) * K ^ m) else 0) := fun m hm => by
+      rw [← sum_filter, sum_const, nsmul_eq_mul]
+      have cnt : (3 : ℝ) ^ (m + 1) ≤ 1 + ((A m).card : ℝ) := by exact_mod_cast many m (mem_range.1 hm)
+      have g1 : 1 ≤ (3 * K) ^ m := one_le_pow₀ (by linarith)
+      have g2 : K ^ m ≤ 1 := pow_le_one₀ h0.le hK.le
+      have g3 := pow_pos h0 m
+      have two : 2 ≤ ((A m).card : ℝ) * K ^ m := by
+        have : ((3 : ℝ) ^ (m + 1) - 1) * K ^ m ≤ (A m).card * K ^ m := mul_le_mul_of_nonneg_right (by linarith) g3.le
+        rw [mul_pow] at g1
+        have e : ((3 : ℝ) ^ (m + 1) - 1) * K ^ m = 3 * (3 ^ m * K ^ m) - K ^ m := by ring
+        linarith
+      have pos : 0 ≤ C * (1 - K) := mul_nonneg C0.le (by linarith)
+      calc C * (1 - K) * 2 ≤ C * (1 - K) * ((A m).card * K ^ m) := mul_le_mul_of_nonneg_left two pos
+        _ = _ := by simp only [A]; ring
+    calc C * (1 - K) * (2 * N) = ∑ _m ∈ range N, C * (1 - K) * 2 := by rw [sum_const, card_range, nsmul_eq_mul]; ring
+      _ ≤ _ := sum_le_sum each
+  have pos : 0 < C * (1 - K) := mul_pos C0 (by linarith)
+  obtain ⟨N, hN⟩ := exists_nat_gt (|b| / (C * (1 - K)))
+  have N0 : 0 < N := by
+    have : (0 : ℝ) < N := lt_of_le_of_lt (div_nonneg (abs_nonneg b) pos.le) hN
+    exact_mod_cast this
+  rw [div_lt_iff₀ pos] at hN
+  linarith [main N N0]
+
 end Golem
 
 #print axioms Golem.turned
@@ -903,3 +1098,4 @@ end Golem
 #print axioms Golem.eight_fifteenths
 #print axioms Golem.on_a_line
 #print axioms Golem.one_share_on_the_line
+#print axioms Golem.not_on_a_line
