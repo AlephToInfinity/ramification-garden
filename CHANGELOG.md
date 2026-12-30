@@ -1,3 +1,8 @@
+## 29 December 2026, one formula for two eights
+
+- Two new cards on `the-formulas-of-the-breath.html`: the last stretch home, and 1 - 2K, the formula that gives both the room between king and queen and the distance left between the white road and HOME. The gardener asked for it.
+- `TheBodyAndTheBreath.lean` now also proves `white_road`, `the_same_eight` and `white_road_home`. Its earlier statements are unchanged.
+
 ## 29 December 2026, the body and the breath
 
 - A new part on `the-formulas-of-the-breath.html`: rooms inside rooms, drawn in two directions, with a slider for their size. The gardener asked for the shape of the golem, the geometry under the formula of the breath.

@@ -531,6 +531,44 @@ theorem the_finished_road (hD : 2 ≤ D) {n : ℕ} (hn : 2 ≤ n) (c : Fin D →
       rw [d n (by omega), d' n (by omega), abs_of_nonneg (by simp only [pow_zero]; linarith)]
       simp only [pow_zero, zero_add, pow_one]; linarith
 
+/-! ### The white road -/
+
+/-- The road that uses the hidden letter once: it takes a door `a`, turns straight back, and then keeps on.
+It breaks the walking rule at its second step, so it is not a `Road`. -/
+def white (a : Fin D → ℝ) (i : ℕ) : Fin D → ℝ := if i = 0 then a else -a
+
+/-- It really turns straight back, and only once. -/
+theorem white_turns (a : Fin D → ℝ) : white a 1 = -white a 0 ∧ ∀ i, 1 ≤ i → white a (i + 1) = white a i := by
+  refine ⟨by simp [white], fun i hi => ?_⟩
+  have : i ≠ 0 := by omega
+  simp [white, this]
+
+/-- **The white road.** It ends on the straight line between its first door and HOME, 1 - 2K from HOME,
+where the wall of the whole cube is 1 from HOME. -/
+theorem white_road (h0 : 0 < K) (h1 : K < 1) (a : Fin D → ℝ) (ha : ∀ k, a k = 1 ∨ a k = -1) (k : Fin D) :
+    (1 - K) * ∑' i, K ^ i * white a i k = (1 - 2 * K) * a k := by
+  have hu : ∀ i, |white a i k| ≤ 2 := fun i => by
+    unfold white; split_ifs <;> rcases ha k with h | h <;> simp only [Pi.neg_apply, h] <;> norm_num
+  rw [split h0 h1 hu (m := 0) (fun i hi => absurd hi (Nat.not_lt_zero i))]
+  have w0 : white a 0 k = a k := by simp [white]
+  have wj : ∀ j, white a (j + (0 + 1)) k = -a k := fun j => by simp [white]
+  simp_rw [wj]
+  rw [geo h0 h1, w0]; ring
+
+/-- **The same eight.** At the breath of 22 letters, what two rooms leave between them, and what is left
+between the end of the white road and HOME, are both 1 - 2K = 8/22. -/
+theorem the_same_eight (a : Fin D → ℝ) (ha : ∀ k, a k = 1 ∨ a k = -1) (k : Fin D) :
+    1 - 2 * breath 22 = 8 / 22 ∧ |(1 - breath 22) * ∑' i, breath 22 ^ i * white a i k| = 8 / 22 := by
+  have b := twenty_two.1
+  refine ⟨twenty_two.2, ?_⟩
+  rw [white_road (by rw [b]; norm_num) (by rw [b]; norm_num) a ha k, twenty_two.2]
+  rcases ha k with h | h <;> rw [h] <;> norm_num [abs_of_pos]
+
+/-- When the rooms touch, the white road arrives. -/
+theorem white_road_home (a : Fin D → ℝ) (ha : ∀ k, a k = 1 ∨ a k = -1) (k : Fin D) :
+    (1 - (1 / 2 : ℝ)) * ∑' i, (1 / 2 : ℝ) ^ i * white a i k = 0 := by
+  rw [white_road (by norm_num) (by norm_num) a ha k]; norm_num
+
 end Golem
 
 #print axioms Golem.turned
@@ -545,3 +583,7 @@ end Golem
 #print axioms Golem.twenty_two
 #print axioms Golem.the_living_road
 #print axioms Golem.the_finished_road
+#print axioms Golem.white_turns
+#print axioms Golem.white_road
+#print axioms Golem.the_same_eight
+#print axioms Golem.white_road_home

@@ -16,7 +16,7 @@ Run each with `python3 name.py`. Nothing needs to be installed. The files ending
 
 ## The body and the breath, in Lean
 
-`TheBodyAndTheBreath.lean` proves the formula from the walking rule up. It was checked with Lean 4.34.1 and Mathlib, uses only the three standard axioms, and three deliberately wrong versions are refused. It contains the older file below.
+`TheBodyAndTheBreath.lean` proves the formula from the walking rule up. It was checked with Lean 4.34.1 and Mathlib, uses only the three standard axioms, and four deliberately wrong versions are refused. It contains the older file below.
 
 The definitions: a door has a sign, 1 or -1, in each of D directions. No door is taken twice in a row. The picture turns over at every step, so in the picture no step turns straight back (`turned` proves that these are the same rule). Every step is K times as long as the last. Distance is measured in the direction in which two places are farthest apart.
 
@@ -27,6 +27,9 @@ The definitions: a door has a sign, 1 or -1, in each of D directions. No door is
 | `farthest`, `nearest` | Both limits are reached by lawful roads, for D at least 2, even with any one door closed at home |
 | `the_living_road` | For roads without end, looked at to n letters (n at least 2), K = (n - 1)/(3n) leaves the widest narrowest space between two kinds of distance. Every other K between 0 and 1 leaves a narrower one |
 | `the_finished_road` | For roads that stop at n letters, every space is at least 4/3^n at K = 1/3, and every other K up to 1/2 leaves a narrower one |
+| `white_road` | A road that takes the hidden letter once, turning straight back at its second step and then keeping on, ends on the straight line toward HOME, 1 - 2K from it. The wall of the cube is 1 from HOME |
+| `the_same_eight` | At 7/22, the space between two rooms and the distance left between that road and HOME are both 8/22 |
+| `white_road_home` | At K = 1/2 that road ends at HOME |
 
 That the rooms are the golem's body, and the space between them the breath, is a reading and not part of the proof.
 
