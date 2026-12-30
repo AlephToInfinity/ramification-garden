@@ -1,6 +1,7 @@
 ## 29 December 2026, the body and the breath
 
 - A new part on `the-formulas-of-the-breath.html`: rooms inside rooms, drawn in two directions, with a slider for their size. The gardener asked for the shape of the golem, the geometry under the formula of the breath.
+- A "Hidden letter" button lets a letter meet itself, so that a step may turn straight back. At a size of 1/2 the clay then fills the three open quarters, and the empty centre is gone. The gardener saw that this is the same shape as in an earlier drawing.
 - New Lean file `proofs/formulas-of-the-breath/TheBodyAndTheBreath.lean`. It proves the best breath for the living road and the finished road from the walking rule up. Before, the geometry was a written argument.
 - No seed, earlier formula, earlier proof or proof-map place was changed.
 
